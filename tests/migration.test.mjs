@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 
 const root = new URL('../', import.meta.url);
 const adapted = new Set([
-  'package.json', 'docusaurus.config.ts', 'sidebars.ts',
+  'package.json', 'docusaurus.config.ts', 'sidebars.ts', 'amplify.yml',
   'src/lib/sub2api-auth.ts', 'src/lib/courses.ts', 'src/lib/docLibrary.ts',
   'src/pages/index.tsx', 'src/pages/resources/index.tsx', 'src/pages/resources/detail/index.tsx', 'src/pages/membership/index.tsx', 'src/pages/account/index.tsx',
   'src/pages/qrcode.tsx', 'src/lib/resources.ts', 'src/lib/types.ts',
@@ -30,7 +30,9 @@ const adapted = new Set([
   'src/theme/DocRoot/Layout/Main/styles.module.css',
   'src/components/courses/CourseSidebarMenu.module.css',
   'src/components/workshops/WorkshopShell.tsx',
+  'src/components/workshops/PrivateWorkshopImage.tsx',
   'src/components/workshops/styles.module.css',
+  'src/pages/login/index.tsx',
   'src/components/workshops/workspace.module.css',
   'src/components/docs/DocLibraryIndex.tsx', 'src/theme/Root/index.tsx', 'src/theme/DocItem/Layout/index.tsx',
   'plugins/hackstart-courses-manifest/index.ts',
@@ -57,8 +59,10 @@ test('Amplify uses the pnpm lockfile and Docusaurus build directory', async () =
   const yaml = await readFile(new URL('amplify.yml', root), 'utf8');
   assert.match(yaml, /pnpm install --frozen-lockfile/);
   assert.match(yaml, /baseDirectory: build/);
+  assert.match(yaml, /DOCUSAURUS_NO_PERSISTENT_CACHE=1/);
+  assert.doesNotMatch(yaml, /node_modules\/\*\*\/\*/);
   const pkg = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
   assert.equal(pkg.dependencies['@docusaurus/core'], '3.10.1');
-  assert.equal(pkg.scripts.build, 'docusaurus build');
+  assert.equal(pkg.scripts.build, 'DOCUSAURUS_NO_PERSISTENT_CACHE=1 docusaurus build');
   assert.equal(pkg.dependencies.vite, undefined);
 });

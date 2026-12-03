@@ -6,7 +6,7 @@
     "docusaurus": "docusaurus",
     "start": "docusaurus start --host 127.0.0.1 --port 3010",
     "dev": "pnpm start",
-    "build": "docusaurus build",
+    "build": "DOCUSAURUS_NO_PERSISTENT_CACHE=1 docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",

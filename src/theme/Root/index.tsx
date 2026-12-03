@@ -13,10 +13,14 @@ export default function Root({children}: Props): ReactNode {
   const {pathname} = useLocation();
   const isPublicApiTutorial = ['/docs/integration/', '/docs/usecase/', '/docs/plugin-skill-handbook/']
     .some((prefix) => pathname.startsWith(prefix));
+  configureSub2ApiAuth(
+    String(siteConfig.customFields?.authApiUrl || ''),
+    String(siteConfig.customFields?.sub2ApiBaseUrl || ''),
+    String(siteConfig.customFields?.hackadminApiBaseUrl || ''),
+  );
   if (!isPublicApiTutorial) {
-    configureSub2ApiAuth(String(siteConfig.customFields?.authApiUrl || ''), String(siteConfig.customFields?.sub2ApiBaseUrl || ''));
     configureMemberApi(String(siteConfig.customFields?.hackadminApiBaseUrl || ''), String(siteConfig.customFields?.sub2ApiBaseUrl || ''));
-    consumeAuthTokenFromFragment();
   }
+  consumeAuthTokenFromFragment();
   return <><LearningProgressTracker />{children}</>;
 }

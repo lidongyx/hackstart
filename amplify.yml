@@ -8,12 +8,12 @@ frontend:
         - pnpm install --frozen-lockfile
     build:
       commands:
-        - pnpm build
+        - pnpm clear
+        - DOCUSAURUS_NO_PERSISTENT_CACHE=1 pnpm build
   artifacts:
     baseDirectory: build
     files:
       - '**/*'
   cache:
     paths:
-      - node_modules/**/*
       - .pnpm-store/**/*

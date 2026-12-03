@@ -23,6 +23,55 @@ const DEFAULT_AUTH_API_URL = 'https://hackstart.org/api/v1/auth/me';
 let authApiURL = DEFAULT_AUTH_API_URL;
 let refreshApiURL = 'https://hackstart.org/api/v1/auth/refresh';
 let sub2ApiBaseURL = 'https://hackstart.org/api/v1';
+const trustedAuthOrigins = new Set<string>([
+  'https://hackstart.org',
+  'https://www.hackstart.org',
+  'https://i.hackstart.org',
+  'https://hackadmin.hackweek.org',
+]);
+const trustedSsoReferrerOrigins = new Set<string>([
+  'https://hackstart.org',
+  'https://www.hackstart.org',
+  'https://i.hackstart.org',
+]);
+
+function registerTrustedOrigin(urlValue?: string): void {
+  const normalized = urlValue?.trim();
+  if (!normalized) return;
+  try {
+    const parsed = new URL(normalized, typeof window !== 'undefined' ? window.location.origin : 'https://i.hackstart.org');
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      trustedAuthOrigins.add(parsed.origin);
+    }
+  } catch {
+    // Ignore invalid URL strings.
+  }
+}
+
+function isTrustedAuthRequest(input: RequestInfo | URL): boolean {
+  const raw = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+  const currentOrigin = typeof window !== 'undefined' && window.location?.origin ? window.location.origin : 'https://i.hackstart.org';
+  try {
+    const target = new URL(raw, currentOrigin);
+    if (target.origin === currentOrigin) return true;
+    return trustedAuthOrigins.has(target.origin);
+  } catch {
+    return false;
+  }
+}
+
+function isTrustedSsoReferrer(): boolean {
+  if (typeof document === 'undefined' || !document.referrer) return false;
+  try {
+    const refOrigin = new URL(document.referrer).origin;
+    if (typeof window !== 'undefined' && window.location?.origin && refOrigin === window.location.origin) {
+      return true;
+    }
+    return trustedSsoReferrerOrigins.has(refOrigin);
+  } catch {
+    return false;
+  }
+}
 let refreshPromise: Promise<boolean> | null = null;
 let currentUserPromise: Promise<Sub2ApiUser | null> | null = null;
 let cachedUser: Sub2ApiUser | null | undefined = undefined;
@@ -38,12 +87,19 @@ function resetCurrentUserCache(): void {
   cachedUserAt = 0;
 }
 
-export function configureSub2ApiAuth(url?: string, baseURL?: string): void {
+export function configureSub2ApiAuth(url?: string, baseURL?: string, hackadminBaseURL?: string): void {
   const normalized = url?.trim();
-  if (normalized) authApiURL = normalized;
+  if (normalized) {
+    authApiURL = normalized;
+    registerTrustedOrigin(normalized);
+  }
   if (baseURL) {
     sub2ApiBaseURL = baseURL.replace(/\/$/, '');
     refreshApiURL = `${sub2ApiBaseURL}/auth/refresh`;
+    registerTrustedOrigin(sub2ApiBaseURL);
+  }
+  if (hackadminBaseURL) {
+    registerTrustedOrigin(hackadminBaseURL);
   }
 }
 
@@ -99,6 +155,18 @@ export function consumeAuthTokenFromFragment(): void {
   const token = (params.get(AUTH_TOKEN_KEY) || params.get('access_token'))?.trim();
   if (!token) return;
 
+  const returnHash = params.get(RETURN_HASH_KEY)?.trim() || '';
+  const restoredHash = returnHash.startsWith('#') ? returnHash : '';
+  window.history.replaceState(
+    window.history.state,
+    document.title,
+    `${window.location.pathname}${window.location.search}${restoredHash}`,
+  );
+
+  // Reject fragment tokens from untrusted/absent referrers to prevent
+  // session fixation (e.g., an attacker linking a victim to /membership/#access_token=...).
+  if (!isTrustedSsoReferrer()) return;
+
   window.localStorage.setItem(AUTH_TOKEN_KEY, token);
   window.localStorage.removeItem(AUTH_USER_KEY);
   window.localStorage.removeItem(REFRESH_TOKEN_KEY);
@@ -109,13 +177,6 @@ export function consumeAuthTokenFromFragment(): void {
   if (Number.isFinite(expiresIn) && expiresIn > 0) {
     window.localStorage.setItem(TOKEN_EXPIRES_AT_KEY, String(Date.now() + expiresIn * 1000));
   }
-  const returnHash = params.get(RETURN_HASH_KEY)?.trim() || '';
-  const restoredHash = returnHash.startsWith('#') ? returnHash : '';
-  window.history.replaceState(
-    window.history.state,
-    document.title,
-    `${window.location.pathname}${window.location.search}${restoredHash}`,
-  );
 }
 
 export function notifySub2ApiAuthChanged(): void {
@@ -183,14 +244,15 @@ async function refreshAccessToken(): Promise<boolean> {
 }
 
 export async function sub2ApiFetch(input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> {
-  const token = getSub2ApiToken();
+  const trusted = isTrustedAuthRequest(input);
+  const token = trusted ? getSub2ApiToken() : null;
   const send = () => fetch(input, {
     ...init,
     credentials: 'omit',
-    headers: getSub2ApiAuthHeaders(init.headers),
+    headers: trusted ? getSub2ApiAuthHeaders(init.headers) : new Headers(init.headers),
   });
   const response = await send();
-  if (response.status !== 401 || !token || init.signal?.aborted) return response;
+  if (!trusted || response.status !== 401 || !token || init.signal?.aborted) return response;
   if (getSub2ApiToken() !== token) return getSub2ApiToken() ? send() : response;
   if (typeof window === 'undefined' || !window.localStorage.getItem(REFRESH_TOKEN_KEY)) return response;
   refreshPromise ??= refreshAccessToken().catch(() => false).finally(() => {refreshPromise = null;});

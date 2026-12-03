@@ -7,8 +7,22 @@ export default function PrivateWorkshopImage({hackadminBase, src, alt, onOpen}: 
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
-    void fetchWorkshopAsset(hackadminBase, src, controller.signal).then((value) => active && setObjectURL(value)).catch(() => undefined);
-    return () => {active = false; controller.abort();};
+    let createdURL = '';
+    void fetchWorkshopAsset(hackadminBase, src, controller.signal)
+      .then((value) => {
+        if (!active) {
+          URL.revokeObjectURL(value);
+          return;
+        }
+        createdURL = value;
+        setObjectURL(value);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+      controller.abort();
+      if (createdURL) URL.revokeObjectURL(createdURL);
+    };
   }, [hackadminBase, src]);
   if (!objectURL) return <span className="hs-workshop-image-placeholder" aria-label="正在加载图片" />;
   return <button type="button" className="hs-workshop-image-button" onClick={() => onOpen?.(objectURL)}><img src={objectURL} alt={alt} /></button>;

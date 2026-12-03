@@ -9,9 +9,9 @@ const auth = await import(`data:text/javascript;base64,${Buffer.from(compiled).t
 const storage = new Map();
 const events = new EventTarget();
 let replaced;
-globalThis.document = {title: 'HackStart'};
+globalThis.document = {title: 'HackStart', referrer: 'https://hackstart.org/login'};
 globalThis.window = {
-  location: {hash: '', pathname: '/account/', search: '?from=test'},
+  location: {origin: 'https://i.hackstart.org', hash: '', pathname: '/account/', search: '?from=test'},
   history: {state: null, replaceState: (_state, _title, url) => {replaced = url;}},
   localStorage: {getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, String(value)), removeItem: key => storage.delete(key)},
   dispatchEvent: event => events.dispatchEvent(event),
@@ -81,6 +81,7 @@ test('wrapped login response stores credentials and returns the login payload', 
 });
 
 test('concurrent 401s refresh once and retry with the rotated bearer', async () => {
+  auth.configureSub2ApiAuth(undefined, undefined, 'https://mock.test');
   storage.set('auth_token', 'expired'); storage.set('refresh_token', 'refresh');
   let refreshes = 0;
   globalThis.fetch = async (input, init) => {
@@ -114,4 +115,36 @@ test('login redirect keeps the new site and deep document URL', () => {
   const url = new URL(auth.buildSub2ApiLoginURL('https://hackstart.org/login', 'https://i.hackstart.org/docs/codexstart/first/#intro'));
   assert.equal(url.origin, 'https://hackstart.org');
   assert.equal(url.searchParams.get('redirect'), 'https://i.hackstart.org/docs/codexstart/first/#intro');
+});
+
+test('fragment token from untrusted or absent referrer is rejected and scrubbed', () => {
+  storage.clear();
+  storage.set('auth_token', 'victim-token');
+  const prevReferrer = globalThis.document.referrer;
+  try {
+    globalThis.document.referrer = 'https://evil.example/phish';
+    window.location.hash = '#access_token=attacker-token&refresh_token=attacker-refresh';
+    auth.consumeAuthTokenFromFragment();
+    assert.equal(storage.get('auth_token'), 'victim-token');
+    assert.equal(storage.has('refresh_token'), false);
+    assert.equal(replaced, '/account/?from=test');
+
+    globalThis.document.referrer = '';
+    window.location.hash = '#access_token=attacker-token-2';
+    auth.consumeAuthTokenFromFragment();
+    assert.equal(storage.get('auth_token'), 'victim-token');
+  } finally {
+    globalThis.document.referrer = prevReferrer;
+  }
+});
+
+test('sub2ApiFetch does not leak Authorization header to untrusted origins', async () => {
+  storage.set('auth_token', 'secret-member-token');
+  let sentAuth = null;
+  globalThis.fetch = async (_input, init) => {
+    sentAuth = new Headers(init.headers).get('Authorization');
+    return json({ok: true});
+  };
+  await auth.sub2ApiFetch('https://third-party.example/image.png');
+  assert.equal(sentAuth, null);
 });

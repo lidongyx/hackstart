@@ -1,7 +1,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
-import hackstartCoursesManifestPlugin, {secureMemberDocRemarkPlugin} from './plugins/hackstart-courses-manifest';
+import hackstartCoursesManifestPlugin, {isProtectedMemberDoc, secureMemberDocRemarkPlugin} from './plugins/hackstart-courses-manifest';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -65,6 +65,19 @@ const config: Config = {
 
   onBrokenLinks: 'throw',
   markdown: {
+    async parseFrontMatter(params) {
+      const result = await params.defaultParseFrontMatter(params);
+      if (isProtectedMemberDoc(params.filePath)) {
+        return {
+          ...result,
+          frontMatter: {
+            ...result.frontMatter,
+            description: '',
+          },
+        };
+      }
+      return result;
+    },
     hooks: {
       onBrokenMarkdownLinks: 'warn',
     },

@@ -8,22 +8,36 @@ const publicCourseCodes = new Set([
   'plugin-skill-handbook',
 ]);
 
+function protectedDocTarget(sourcePath: string): {courseCode: string; requestPath: string; isCatalogPage: boolean} | null {
+  if (!sourcePath || sourcePath.endsWith(path.join('docs', 'index.mdx'))) return null;
+  const docsMarker = `${path.sep}docs${path.sep}`;
+  const markerIndex = sourcePath.lastIndexOf(docsMarker);
+  if (markerIndex < 0) return null;
+  const relative = path.relative(sourcePath.slice(0, markerIndex + docsMarker.length - 1), sourcePath);
+  const parts = relative.split(path.sep);
+  if (parts.length < 2) return null;
+  const courseCode = parts[0];
+  if (publicCourseCodes.has(courseCode)) return null;
+  if (courseCode === 'workshops' && parts.length === 2) return null;
+  const requestPath = parts.slice(1).join('/');
+  const isCatalogPage =
+    requestPath === 'intro.md' ||
+    requestPath === 'intro.mdx' ||
+    requestPath === 'info.md' ||
+    requestPath === 'info.mdx';
+  return {courseCode, requestPath, isCatalogPage};
+}
+
+export function isProtectedMemberDoc(sourcePath: string): boolean {
+  const target = protectedDocTarget(sourcePath);
+  return Boolean(target && !target.isCatalogPage);
+}
+
 function secureMemberDocRemarkPlugin() {
   return (tree: {children: Array<Record<string, unknown>>}, file: {path?: string; data?: {frontMatter?: {hide_title?: boolean}}}) => {
-    const sourcePath = file.path || '';
-    if (sourcePath.endsWith(path.join('docs', 'index.mdx'))) return;
-    const docsMarker = `${path.sep}docs${path.sep}`;
-    const markerIndex = sourcePath.lastIndexOf(docsMarker);
-    if (markerIndex < 0) return;
-    const relative = path.relative(sourcePath.slice(0, markerIndex + docsMarker.length - 1), sourcePath);
-    const parts = relative.split(path.sep);
-    if (parts.length < 2) return;
-    const courseCode = parts[0];
-    if (publicCourseCodes.has(courseCode)) return;
-    if (courseCode === 'workshops' && parts.length === 2) return;
-
-    const requestPath = parts.slice(1).join('/');
-    if (requestPath === 'intro.md' || requestPath === 'intro.mdx' || requestPath === 'info.md' || requestPath === 'info.mdx') {
+    const target = protectedDocTarget(file.path || '');
+    if (!target) return;
+    if (target.isCatalogPage) {
       tree.children = tree.children.filter((child) =>
         child.type === 'mdxjsEsm' && typeof child.value === 'string' && child.value.includes('DocLibraryIndex') ||
         child.type === 'mdxJsxFlowElement' && child.name === 'DocLibraryIndex',
@@ -35,8 +49,8 @@ function secureMemberDocRemarkPlugin() {
         type: 'mdxJsxFlowElement',
         name: 'RemoteDocBody',
         attributes: [
-          {type: 'mdxJsxAttribute', name: 'course', value: courseCode},
-          {type: 'mdxJsxAttribute', name: 'path', value: requestPath},
+          {type: 'mdxJsxAttribute', name: 'course', value: target.courseCode},
+          {type: 'mdxJsxAttribute', name: 'path', value: target.requestPath},
         ],
         children: [],
       },
@@ -166,8 +180,39 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
         `${JSON.stringify(manifest, null, 2)}\n`,
         'utf8',
       );
+      await verifyBuiltChunksStripped(outDir);
     },
   };
+}
+
+async function verifyBuiltChunksStripped(outDir: string): Promise<void> {
+  const jsDir = path.join(outDir, 'assets', 'js');
+  const entries = await fs.readdir(jsDir);
+  const leaked: string[] = [];
+  for (const name of entries) {
+    if (!name.endsWith('.js')) continue;
+    const content = await fs.readFile(path.join(jsDir, name), 'utf8');
+    const sourceMatch = content.match(/"source":"@site\/docs\/([^"]+)"/);
+    if (!sourceMatch) continue;
+    let relativeDoc = sourceMatch[1];
+    try {
+      relativeDoc = JSON.parse(`"${relativeDoc}"`) as string;
+    } catch {
+      // Keep raw match if not JSON-escaped.
+    }
+    const fakeFullPath = path.join(path.sep, 'docs', ...relativeDoc.split('/'));
+    if (!isProtectedMemberDoc(fakeFullPath)) continue;
+    const hasRemoteBody = content.includes('RemoteDocBody');
+    const hasNonEmptyToc = /toc\s*=\s*\[\s*\{/.test(content);
+    if (!hasRemoteBody || hasNonEmptyToc) {
+      leaked.push(`${name} (${relativeDoc})`);
+    }
+  }
+  if (leaked.length > 0) {
+    throw new Error(
+      `Security check failed: ${leaked.length} protected member doc chunk(s) were not stripped (likely stale webpack cache): ${leaked.slice(0, 10).join(', ')}`,
+    );
+  }
 }
 
 export {secureMemberDocRemarkPlugin};

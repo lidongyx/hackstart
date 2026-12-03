@@ -71,7 +71,13 @@ export default function DocItemLayout({children}: Props): ReactNode {
     return <div className={styles.libraryDetail}>{isDocLibraryIntro(metadata.id) || isPublicCourse ? article : <CourseAccessGate key={metadata.id} course={course} courseStatus={courseStatus}>{article}</CourseAccessGate>}</div>;
   }
 
-  return (
+  const docParts = metadata.id.split('/');
+  const topLevelDir = docParts.length > 1 ? docParts[0] : '';
+  const isRootPublicDoc = metadata.id === 'index' || metadata.id === 'workshops/intro';
+  const isFallbackPublicCourse = ['integration', 'usecase', 'plugin-skill-handbook'].includes(topLevelDir);
+  const isFallbackIntro = docParts.length === 2 && (docParts[1] === 'intro' || docParts[1] === 'info');
+
+  const defaultLayout = (
     <div className="row">
       <div className={clsx('col', !docTOC.hidden && styles.docItemCol)}>
         <ContentVisibility metadata={metadata} />
@@ -90,4 +96,12 @@ export default function DocItemLayout({children}: Props): ReactNode {
       {docTOC.desktop && <div className="col col--3">{docTOC.desktop}</div>}
     </div>
   );
+
+  // Fail-closed: any newly added course directory not listed in docLibrarySections
+  // still requires membership unless it is explicitly a public doc or course intro.
+  if (isRootPublicDoc || isFallbackPublicCourse || isFallbackIntro) {
+    return defaultLayout;
+  }
+
+  return <CourseAccessGate key={metadata.id} course={course} courseStatus={courseStatus}>{defaultLayout}</CourseAccessGate>;
 }

@@ -8,7 +8,16 @@ import {fetchCurrentSub2ApiUser, loginWithSub2Api} from '@site/src/lib/sub2api-a
 import styles from './styles.module.css';
 
 function safeRedirect(value: string | null) {
-  if (!value || !value.startsWith('/') || value.startsWith('//')) return '/';
+  if (!value || !value.startsWith('/') || value.startsWith('//') || value.startsWith('/\\') || value.includes('\\')) return '/';
+  if (typeof window !== 'undefined') {
+    try {
+      const parsed = new URL(value, window.location.origin);
+      if (parsed.origin !== window.location.origin) return '/';
+      return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    } catch {
+      return '/';
+    }
+  }
   return value;
 }
 
