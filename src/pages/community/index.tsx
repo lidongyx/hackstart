@@ -5,7 +5,7 @@ import {useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import {ArrowRight, Bold, Code2, Eye, Heading2, Image, Italic, Link2, List, LoaderCircle, MessageCircle, MessagesSquare, Pin, Plus, Quote, Search, X} from 'lucide-react';
+import {ArrowRight, Bold, Code2, Eye, Heading2, Image, Italic, Link2, List, LoaderCircle, MessageCircle, MessagesSquare, Pin, Plus, Quote, Search, Send, X} from 'lucide-react';
 
 import CommunityAvatar, {communityDisplayName, type CommunityUser} from '@site/src/components/community/CommunityAvatar';
 import ResourceSidebar from '@site/src/components/resources/ResourceSidebar';
@@ -105,6 +105,7 @@ export default function CommunityPage(): React.ReactNode {
   const apiBase = String(siteConfig.customFields?.communityApiBaseUrl || '');
   const [topics, setTopics] = useState<Topic[]>([]);
   const [posts, setPosts] = useState<Post[]>([]);
+  const [totalPosts, setTotalPosts] = useState(0);
   const [selectedTopic, setSelectedTopic] = useState('');
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
@@ -119,11 +120,13 @@ export default function CommunityPage(): React.ReactNode {
   const [error, setError] = useState('');
   const [currentUser, setCurrentUser] = useState<Sub2ApiUser | null>(null);
   const [editorOpen, setEditorOpen] = useState(false);
+  const [editorTab, setEditorTab] = useState<'write' | 'preview'>('write');
   const [editingPost, setEditingPost] = useState<Post | null>(null);
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [topicId, setTopicId] = useState(0);
   const [saving, setSaving] = useState(false);
+  const [editorError, setEditorError] = useState('');
   const [uploadingImage, setUploadingImage] = useState(false);
   const [imageUploadError, setImageUploadError] = useState('');
   const imageInputRef = useRef<HTMLInputElement | null>(null);
@@ -143,8 +146,10 @@ export default function CommunityPage(): React.ReactNode {
     return sub2ApiFetch(`${apiBase}/posts?${params}`, {headers: {Accept: 'application/json'}, signal})
       .then((response) => response.ok ? response.json() as Promise<PostResponse> : Promise.reject(new Error('读取帖子失败')))
       .then((body) => {
-        setPosts(body.items || []);
+        const list = body.items || [];
+        setPosts(list);
         setPages(Math.max(1, body.pagination?.pages || 1));
+        setTotalPosts(typeof body.pagination?.total === 'number' ? body.pagination.total : list.length);
       })
       .catch((reason) => {
         if (!(reason instanceof DOMException && reason.name === 'AbortError')) {
@@ -177,6 +182,32 @@ export default function CommunityPage(): React.ReactNode {
     };
   }, []);
 
+  const hasUnsavedDraft = useMemo(() => {
+    if (!editorOpen) return false;
+    if (editingPost) {
+      return title !== editingPost.title || content !== (editingPost.content || '');
+    }
+    return Boolean(title.trim() || content.trim());
+  }, [content, editingPost, editorOpen, title]);
+
+  function requestCloseEditor() {
+    if (saving) return;
+    if (hasUnsavedDraft && typeof window !== 'undefined' && !window.confirm('当前内容尚未发布，确定要关闭编辑器吗？')) {
+      return;
+    }
+    setEditorOpen(false);
+    setEditorError('');
+  }
+
+  useEffect(() => {
+    if (!editorOpen) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') requestCloseEditor();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [editorOpen, hasUnsavedDraft, saving]);
+
   const selectedTopicObject = useMemo(() => topics.find((topic) => topic.id === topicId), [topicId, topics]);
 
   function openCreate() {
@@ -185,6 +216,8 @@ export default function CommunityPage(): React.ReactNode {
       return;
     }
     setError('');
+    setEditorError('');
+    setEditorTab('write');
     setEditingPost(null);
     setTitle('');
     setContent('');
@@ -194,6 +227,8 @@ export default function CommunityPage(): React.ReactNode {
   }
 
   function openEdit(post: Post) {
+    setEditorError('');
+    setEditorTab('write');
     setEditingPost(post);
     setTitle(post.title);
     setContent(post.content || '');
@@ -275,21 +310,21 @@ export default function CommunityPage(): React.ReactNode {
   async function savePost(event: React.FormEvent) {
     event.preventDefault();
     setSaving(true);
-    setError('');
+    setEditorError('');
     try {
       const path = editingPost ? `${apiBase}/posts/${editingPost.id}` : `${apiBase}/posts`;
       const response = await sub2ApiFetch(path, {
         method: editingPost ? 'PATCH' : 'POST',
         headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-        body: JSON.stringify({title, content, topic_id: topicId}),
+        body: JSON.stringify({title: title.trim(), content, topic_id: topicId}),
       });
-      const body = await response.json().catch(() => ({}));
+      const body = await response.json().catch(() => ({})) as {message?: string};
       if (!response.ok) throw new Error(body.message || '保存帖子失败');
       setEditorOpen(false);
       setPage(1);
       await loadPosts();
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : '保存帖子失败');
+      setEditorError(reason instanceof Error ? reason.message : '保存帖子失败');
     } finally {
       setSaving(false);
     }
@@ -310,8 +345,14 @@ export default function CommunityPage(): React.ReactNode {
         </aside>
         <div className={styles.layout}>
           <section className={styles.feed}>
-            <div className={styles.feedToolbar}><label className={styles.search}><Search /><input value={query} onChange={(event) => {setQuery(event.target.value); setPage(1);}} placeholder="搜索帖子、作者或正文" /></label><span>{loading ? '正在加载' : `${posts.length} 条讨论`}</span></div>
-            {error && <p className={styles.error}>{error}</p>}
+            <div className={styles.feedToolbar}>
+              <label className={styles.search}>
+                <Search />
+                <input value={query} onChange={(event) => {setQuery(event.target.value); setPage(1);}} placeholder="搜索帖子、作者或正文" />
+              </label>
+              <span>{loading ? '正在加载' : `共 ${totalPosts} 条讨论`}</span>
+            </div>
+            {error && <p className={styles.error} role="alert">{error}</p>}
             {loading && posts.length === 0 && <div className={styles.loading}><LoaderCircle className={styles.spin} />正在读取社区内容</div>}
             {!loading && posts.length === 0 && <div className={styles.empty}><MessagesSquare /><strong>还没有相关讨论</strong><span>成为第一个分享经验的人。</span></div>}
             <div className={styles.postList}>
@@ -320,15 +361,78 @@ export default function CommunityPage(): React.ReactNode {
                 <div className={styles.postMain}>
                   <div className={styles.postMeta}><span>{communityDisplayName(post.author)}</span><time>{date(post.created_at)}</time>{post.pinned && <b><Pin />置顶</b>}</div>
                   <h2>{post.title}</h2>
+                  {post.excerpt && <p className={styles.postExcerpt}>{post.excerpt}</p>}
                   <div className={styles.postFooter}><span className={styles.topicBadge} style={{'--topic-color': post.topic?.color || '#0f766e'} as React.CSSProperties}>{post.topic?.name || '社区'}</span><span><MessageCircle />{post.comment_count}</span><span><Eye />{post.view_count}</span>{post.last_comment ? <span className={styles.lastReply}>最后回复来自 <strong>{communityDisplayName(post.last_comment.author)}</strong><em>{relativeTime(post.last_comment.created_at)}</em></span> : <span className={styles.lastReply}>暂无回复</span>}</div>
                 </div>
               </Link>)}
             </div>
-            <div className={styles.pagination}><button type="button" disabled={page <= 1} onClick={() => setPage((value) => value - 1)}>上一页</button><span>{page} / {pages}</span><button type="button" disabled={page >= pages} onClick={() => setPage((value) => value + 1)}>下一页</button></div>
+            {pages > 1 && <div className={styles.pagination}><button type="button" disabled={page <= 1} onClick={() => setPage((value) => value - 1)}>上一页</button><span>{page} / {pages}</span><button type="button" disabled={page >= pages} onClick={() => setPage((value) => value + 1)}>下一页</button></div>}
           </section>
         </div>
       </section>
-      {editorOpen && <div className={styles.overlay} onClick={(event) => {if (event.target === event.currentTarget) setEditorOpen(false);}}><form className={styles.editor} onSubmit={savePost}><header><div><p className={styles.kicker}>{editingPost ? 'EDIT DISCUSSION' : 'NEW DISCUSSION'}</p><h2>{editingPost ? '编辑帖子' : '发起讨论'}</h2></div><button type="button" className={styles.iconButton} title="关闭" onClick={() => setEditorOpen(false)}><X /></button></header><label>标题<input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={160} required placeholder="清晰描述你想讨论的问题" /></label><div className={styles.topicPicker}><span>主题</span><div>{topics.map((topic) => <button type="button" key={topic.id} className={topicId === topic.id ? styles.topicPillActive : styles.topicPill} onClick={() => setTopicId(topic.id)}><i style={{background: topic.color}} />{topic.name}</button>)}</div>{selectedTopicObject && <small>{selectedTopicObject.description}</small>}</div><div className={styles.editorGrid}><label>Markdown 正文<div className={styles.markdownEditor}><div className={styles.markdownToolbar} aria-label="Markdown 工具栏"><button type="button" title="粗体" onClick={() => insertMarkdown('**', '**')}><Bold /></button><button type="button" title="斜体" onClick={() => insertMarkdown('*', '*')}><Italic /></button><button type="button" title="标题" onClick={() => insertMarkdown('## ')}><Heading2 /></button><button type="button" title="代码" onClick={() => insertMarkdown('`', '`')}><Code2 /></button><button type="button" title="链接" onClick={() => insertMarkdown('[', '](https://)')}><Link2 /></button><button type="button" title="引用" onClick={() => insertMarkdown('> ')}><Quote /></button><button type="button" title="列表" onClick={() => insertMarkdown('- ')}><List /></button><button type="button" title={uploadingImage ? '图片上传中' : '上传图片'} disabled={uploadingImage} onClick={() => imageInputRef.current?.click()}>{uploadingImage ? <LoaderCircle className={styles.spin} /> : <Image />}</button><input ref={imageInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden onChange={(event) => void uploadEditorImage(event)} /></div>{imageUploadError && <span className={styles.editorUploadError}>{imageUploadError}</span>}<textarea id="community-markdown-editor" value={content} onChange={(event) => setContent(event.target.value)} rows={15} required placeholder="# 你的问题或经验\n\n支持 Markdown 和 GFM 语法" /></div></label><div className={styles.preview}><span>预览</span><div className={styles.markdown}><ReactMarkdown remarkPlugins={[remarkGfm]}>{content || '输入正文后将在这里预览。'}</ReactMarkdown></div></div></div><footer><span>{content.length} / 50000</span><div><button type="button" className={styles.secondaryButton} onClick={() => setEditorOpen(false)}>取消</button><button className={styles.primaryButton} disabled={saving || uploadingImage || !topics.length}><LoaderCircle className={saving ? styles.spin : ''} />{saving ? '发布中' : '发布帖子'}</button></div></footer></form></div>}
+      {editorOpen && (
+        <div
+          className={styles.overlay}
+          role="dialog"
+          aria-modal="true"
+          aria-label={editingPost ? '编辑帖子' : '发起讨论'}
+          onClick={(event) => {if (event.target === event.currentTarget) requestCloseEditor();}}>
+          <form className={styles.editor} onSubmit={savePost}>
+            <header>
+              <div>
+                <p className={styles.kicker}>{editingPost ? 'EDIT DISCUSSION' : 'NEW DISCUSSION'}</p>
+                <h2>{editingPost ? '编辑帖子' : '发起讨论'}</h2>
+              </div>
+              <button type="button" className={styles.iconButton} title="关闭" aria-label="关闭编辑器" onClick={requestCloseEditor}><X /></button>
+            </header>
+            {editorError && <p className={styles.editorError} role="alert">{editorError}</p>}
+            <label>标题<input value={title} onChange={(event) => setTitle(event.target.value)} maxLength={160} required placeholder="清晰描述你想讨论的问题" /></label>
+            <div className={styles.topicPicker}>
+              <span>主题</span>
+              <div>{topics.map((topic) => <button type="button" key={topic.id} className={topicId === topic.id ? styles.topicPillActive : styles.topicPill} onClick={() => setTopicId(topic.id)}><i style={{background: topic.color}} />{topic.name}</button>)}</div>
+              {selectedTopicObject && <small>{selectedTopicObject.description}</small>}
+            </div>
+            <div className={styles.editorMobileTabs} role="tablist" aria-label="编辑器视图切换">
+              <button type="button" role="tab" aria-selected={editorTab === 'write'} className={editorTab === 'write' ? styles.editorMobileTabActive : undefined} onClick={() => setEditorTab('write')}>编辑正文</button>
+              <button type="button" role="tab" aria-selected={editorTab === 'preview'} className={editorTab === 'preview' ? styles.editorMobileTabActive : undefined} onClick={() => setEditorTab('preview')}>效果预览</button>
+            </div>
+            <div className={styles.editorGrid} data-mobile-tab={editorTab}>
+              <label className={styles.editorWritePane}>
+                Markdown 正文
+                <div className={styles.markdownEditor}>
+                  <div className={styles.markdownToolbar} aria-label="Markdown 工具栏">
+                    <button type="button" title="粗体" onClick={() => insertMarkdown('**', '**')}><Bold /></button>
+                    <button type="button" title="斜体" onClick={() => insertMarkdown('*', '*')}><Italic /></button>
+                    <button type="button" title="标题" onClick={() => insertMarkdown('## ')}><Heading2 /></button>
+                    <button type="button" title="代码" onClick={() => insertMarkdown('`', '`')}><Code2 /></button>
+                    <button type="button" title="链接" onClick={() => insertMarkdown('[', '](https://)')}><Link2 /></button>
+                    <button type="button" title="引用" onClick={() => insertMarkdown('> ')}><Quote /></button>
+                    <button type="button" title="列表" onClick={() => insertMarkdown('- ')}><List /></button>
+                    <button type="button" title={uploadingImage ? '图片上传中' : '上传图片'} disabled={uploadingImage} onClick={() => imageInputRef.current?.click()}>{uploadingImage ? <LoaderCircle className={styles.spin} /> : <Image />}</button>
+                    <input ref={imageInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden onChange={(event) => void uploadEditorImage(event)} />
+                  </div>
+                  {imageUploadError && <span className={styles.editorUploadError}>{imageUploadError}</span>}
+                  <textarea id="community-markdown-editor" value={content} onChange={(event) => setContent(event.target.value)} rows={15} required placeholder="# 你的问题或经验&#10;&#10;支持 Markdown 和 GFM 语法" />
+                </div>
+              </label>
+              <div className={`${styles.preview} ${styles.editorPreviewPane}`}>
+                <span>预览</span>
+                <div className={styles.markdown}><ReactMarkdown remarkPlugins={[remarkGfm]}>{content || '输入正文后将在这里预览。'}</ReactMarkdown></div>
+              </div>
+            </div>
+            <footer>
+              <span>{content.length} / 50000</span>
+              <div>
+                <button type="button" className={styles.secondaryButton} onClick={requestCloseEditor}>取消</button>
+                <button type="submit" className={styles.primaryButton} disabled={saving || uploadingImage || !topics.length}>
+                  {saving ? <LoaderCircle className={styles.spin} /> : <Send />}
+                  {editingPost ? (saving ? '保存中' : '保存修改') : (saving ? '发布中' : '发布帖子')}
+                </button>
+              </div>
+            </footer>
+          </form>
+        </div>
+      )}
     </main>
   </Layout>;
 }

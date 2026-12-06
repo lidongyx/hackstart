@@ -95,12 +95,14 @@ export default function ResourceDetail(): React.ReactNode {
     };
   }, [apiUrl, category, id]);
 
+  const backResourcesHref = `/resources/?category=${encodeURIComponent(categories.some((item) => item.id === category) ? category : 'modeling')}`;
+
   if (loading && !resource) {
-    return <Layout title="资源加载中"><main className={styles.page}><Link to="/">← 返回资源库</Link><h1>正在加载资源</h1><p>正在同步资源详情。</p></main></Layout>;
+    return <Layout title="资源加载中"><main className={styles.page}><Link to={backResourcesHref}>← 返回资源库</Link><h1>正在加载资源</h1><p>正在同步资源详情。</p></main></Layout>;
   }
 
   if (!resource) {
-    return <Layout title="资源不存在"><main className={styles.page}><Link to="/">← 返回资源库</Link><h1>资源不存在</h1><p>这条资源可能已经下线或尚未同步。</p></main></Layout>;
+    return <Layout title="资源不存在"><main className={styles.page}><Link to={backResourcesHref}>← 返回资源库</Link><h1>资源不存在</h1><p>这条资源可能已经下线或尚未同步。</p></main></Layout>;
   }
 
   const image = resourceImage(resource);
@@ -178,7 +180,7 @@ export default function ResourceDetail(): React.ReactNode {
       <main className={styles.shell}>
         <ResourceSidebar activeCategory={categories.some((item) => item.id === category) ? category as ResourceCategory : undefined} />
         <section className={styles.content}>
-          <div className={styles.topbar}><Link to="/">← 返回资源库</Link><span>{loading ? '正在同步' : categoryLabel(category)}</span></div>
+          <div className={styles.topbar}><Link to={backResourcesHref}>← 返回资源库</Link><span>{loading ? '正在同步' : categoryLabel(category)}</span></div>
           <article className={styles.article}>
           <header className={styles.header}>
             <p className={styles.kicker}>{resource.subcategory || categoryLabel(resource.category)}</p>
@@ -190,7 +192,7 @@ export default function ResourceDetail(): React.ReactNode {
               {resource.authorUrl && <Link to={resource.authorUrl}>作者主页 ↗</Link>}
             </div>
           </header>
-          {hasVideo ? <div className={styles.videoMedia}><video className={styles.heroMedia} controls preload="metadata" poster={resource.posterUrl || image}><source src={resource.videoUrl} />您的浏览器不支持视频播放。</video><div className={styles.videoActions}><a href={resource.videoUrl} download>下载视频</a></div></div> : image ? <img className={styles.heroMedia} src={image} alt="" /> : null}
+          {hasVideo ? <div className={styles.videoMedia}><video className={styles.heroMedia} controls playsInline preload="metadata" poster={resource.posterUrl || image}><source src={resource.videoUrl} />您的浏览器不支持视频播放。</video><div className={styles.videoActions}><a href={resource.videoUrl} download>下载视频</a></div></div> : image ? <img className={styles.heroMedia} src={image} alt="" /> : null}
           <div className={styles.body}>
             <div className={styles.markdown}>
               <ReactMarkdown

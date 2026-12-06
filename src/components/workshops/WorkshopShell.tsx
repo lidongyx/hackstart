@@ -1,7 +1,7 @@
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import {useLocation} from '@docusaurus/router';
-import SidebarAccount from '@site/src/components/common/SidebarAccount';
+import {MessageCircle} from 'lucide-react';
 import {usePublicWorkshops, useWorkshopSelection, workshopDocsURL, type Workshop} from '@site/src/lib/workshops';
 import styles from './workspace.module.css';
 
@@ -34,13 +34,18 @@ export function WorkshopSidebar({embedded = false}: {embedded?: boolean}): React
         </Link>)}
         {status === 'ready' && !items.length && <div className={styles.sidebarState}>暂无已发布 Workshop</div>}
       </div>
-      <div className={styles.sidebarFooter}><SidebarAccount /></div>
+      <div className={styles.sidebarFooter}>
+        <Link className={styles.supportLink} to="/qrcode">
+          <MessageCircle aria-hidden="true" />
+          <span><strong>技术交流群</strong><small>打卡交流与远程协助</small></span>
+        </Link>
+      </div>
     </aside>;
 }
 
 export default function WorkshopShell({children}: Props): ReactNode {
   return <div className={styles.workspace}>
     <WorkshopSidebar />
-    <main className={styles.content}>{children}</main>
+    <div className={styles.content}>{children}</div>
   </div>;
 }

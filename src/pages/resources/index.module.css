@@ -90,6 +90,10 @@
   transform: translateY(-1px);
 }
 
+.mobileCategoryTabs {
+  display: none;
+}
+
 .subcategoryNav {
   display: flex;
   flex-wrap: wrap;
@@ -377,7 +381,6 @@
   margin-top: auto;
   padding-top: 16px;
   border-top: 1px solid var(--hs-line);
-  margin-top: 16px;
 }
 
 .author {
@@ -553,6 +556,17 @@
 .indigo { background: #eef2ff; color: #4f46e5; }
 .red { background: #fef2f2; color: #dc2626; }
 .cyan { background: #ecfeff; color: #0891b2; }
+
+[data-theme='dark'] .violet { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+[data-theme='dark'] .blue { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+[data-theme='dark'] .teal,
+[data-theme='dark'] .green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+[data-theme='dark'] .orange,
+[data-theme='dark'] .yellow { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+[data-theme='dark'] .pink { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; }
+[data-theme='dark'] .indigo { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
+[data-theme='dark'] .red { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+[data-theme='dark'] .cyan { background: rgba(6, 182, 212, 0.2); color: #67e8f9; }
 
 /* Skills Directory Presentation — Harmonized with Design System */
 .skillGrid {
@@ -740,6 +754,38 @@
   .grid,
   .skeletonGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 996px) {
+  .mobileCategoryTabs {
+    display: flex;
+    gap: 4px;
+    margin: 18px 0 4px;
+    padding: 4px;
+    border: 1px solid var(--hs-line);
+    border-radius: 10px;
+    background: var(--hs-bg-subtle);
+  }
+
+  .mobileCategoryTabs button {
+    flex: 1;
+    height: 36px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--hs-muted);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .mobileCategoryActive {
+    background: var(--hs-surface-strong) !important;
+    color: var(--hs-text) !important;
+    font-weight: 600 !important;
+    box-shadow: var(--hs-shadow-xs);
   }
 }
 

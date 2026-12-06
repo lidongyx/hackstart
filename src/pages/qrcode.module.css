@@ -86,6 +86,10 @@
   text-decoration: none;
 }
 
+[data-theme='dark'] .primaryButton:hover {
+  color: #090a0f;
+}
+
 .secondaryButton {
   border: 1px solid var(--hs-line-strong);
   background: var(--hs-surface-strong);

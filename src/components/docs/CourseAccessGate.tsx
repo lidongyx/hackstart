@@ -1,7 +1,7 @@
 import React, {useEffect, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {LoaderCircle, LockKeyhole} from 'lucide-react';
+import {Check, Crown, LoaderCircle, LockKeyhole, Sparkles, Wrench} from 'lucide-react';
 
 import type {HackstartCourse} from '@site/src/lib/courses';
 import {clearSub2ApiAuth, getSub2ApiToken, sub2ApiFetch, subscribeToSub2ApiAuth} from '@site/src/lib/sub2api-auth';
@@ -111,23 +111,51 @@ export default function CourseAccessGate({course, courseStatus = 'ready', childr
 
   if (state === 'allowed') return children;
 
-  const loginURL = `/login/?redirect=${encodeURIComponent(typeof window === 'undefined' ? '/' : window.location.pathname + window.location.search)}`;
+  const currentPath = typeof window === 'undefined' ? '/' : window.location.pathname + window.location.search;
+  const loginURL = `/login/?redirect=${encodeURIComponent(currentPath)}`;
+  const membershipURL = `/membership/?from=${encodeURIComponent(currentPath)}`;
 
   return (
-    <section className={styles.gate}>
+    <section className={styles.gate} data-course-gate>
       {state === 'loading' ? <LoaderCircle className={styles.spinner} /> : <LockKeyhole />}
       <p>{state === 'loading' ? 'CHECKING ACCESS' : 'MEMBERSHIP REQUIRED'}</p>
-      <h1>{state === 'loading' ? '正在确认课程权限' : state === 'error' && courseStatus === 'ready' && !course ? '本课程暂未上架' : state === 'error' ? '暂时无法确认阅读权限' : '本内容仅限永久会员阅读'}</h1>
+      <h1>
+        {state === 'loading'
+          ? '正在确认课程权限'
+          : state === 'error' && courseStatus === 'ready' && !course
+            ? '本课程暂未上架'
+            : state === 'error'
+              ? '暂时无法确认阅读权限'
+              : '本内容仅限永久会员阅读'}
+      </h1>
       <span>
         {state === 'loading' && '请稍候。'}
-        {state === 'anonymous' && '登录 HackStart 后即可确认会员状态，继续阅读本篇内容。'}
-        {state === 'locked' && '加入 HackStart 永久会员后，即可阅读会员系列中的全部文章。'}
+        {state === 'anonymous' && '登录 HackStart 账号即可确认会员权限；开通永久会员后，所有系列课程与实战 Workshop 永久可读。'}
+        {state === 'locked' && '加入 HackStart 永久会员后，即可阅读全套 8 本 Codex 小册、5 个实战 Workshop 及后续新增内容。'}
         {state === 'error' && courseStatus === 'ready' && !course && '该课程已下架或尚未在课程管理中启用。'}
-        {state === 'error' && !(courseStatus === 'ready' && !course) && '课程权限服务暂时不可用，请稍后刷新页面。'}
+        {state === 'error' && !(courseStatus === 'ready' && !course) && '课程权限服务暂时不可用，请稍后重试。'}
       </span>
-      {state === 'anonymous' && <Link to={loginURL}>登录后继续</Link>}
-      {state === 'locked' && <Link to="/membership/">了解永久会员</Link>}
-      {state === 'error' && !(courseStatus === 'ready' && !course) && <button type="button" onClick={() => globalThis.location?.reload()}>重新加载</button>}
+      {(state === 'anonymous' || state === 'locked') && (
+        <div className={styles.highlights}>
+          <span><Sparkles aria-hidden="true" />8 套系统小册 · 470+ 章节</span>
+          <span><Wrench aria-hidden="true" />5 个真实场景 Workshop</span>
+          <span><Check aria-hidden="true" />一次开通 · 永久更新可读</span>
+        </div>
+      )}
+      <div className={styles.actions}>
+        {state === 'anonymous' && (
+          <>
+            <Link className={styles.primaryAction} to={loginURL}>登录后继续</Link>
+            <Link className={styles.secondaryAction} to={membershipURL}><Crown size={15} aria-hidden="true" />了解永久会员</Link>
+          </>
+        )}
+        {state === 'locked' && (
+          <Link className={styles.primaryAction} to={membershipURL}><Crown size={15} aria-hidden="true" />开通永久会员</Link>
+        )}
+        {state === 'error' && !(courseStatus === 'ready' && !course) && (
+          <button type="button" className={styles.primaryAction} onClick={() => globalThis.location?.reload()}>重新加载</button>
+        )}
+      </div>
     </section>
   );
 }

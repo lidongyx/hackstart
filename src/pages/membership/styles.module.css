@@ -142,11 +142,75 @@
 }
 
 .priceCard strong {
-  margin-top: 20px;
+  margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   color: #93c5fd;
   font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.priceCardCta {
+  margin-top: 18px;
+}
+
+.heroCtaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 42px;
+  border: 0;
+  border-radius: var(--hs-radius-sm);
+  padding: 0 16px;
+  background: #ffffff;
+  color: #090a0f;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.16s var(--hs-ease), transform 0.16s var(--hs-ease);
+}
+
+.heroCtaBtn:hover:not(:disabled) {
+  opacity: 0.94;
+  color: #090a0f;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.heroCtaBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.heroCtaBtn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.priceCardHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(248, 250, 252, 0.8);
+  font-size: 13px;
+}
+
+.priceCardHint svg {
+  width: 15px;
+  height: 15px;
+}
+
+.pendingHint {
+  border-radius: var(--hs-radius-sm);
+  padding: 10px 14px;
+  background: var(--hs-warning-soft);
+  color: var(--hs-warning);
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.5;
 }
@@ -446,6 +510,30 @@
   padding: 28px 30px;
 }
 
+.paymentInfo {
+  min-width: 0;
+  flex: 1;
+}
+
+.paymentActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.qrBox {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.qrBox small {
+  color: var(--hs-muted);
+  font-size: 12px;
+}
+
 .qrcode {
   width: 188px;
   height: 188px;
@@ -576,13 +664,86 @@
   font-weight: 600;
 }
 
-@media (max-width: 1100px) {
+.orderTitle {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.orderIdBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--hs-muted);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.orderIdBtn:hover {
+  color: var(--hs-primary);
+}
+
+.orderIdBtn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.faqSection {
+  margin-top: 32px;
+  border: 1px solid var(--hs-line);
+  border-radius: var(--hs-radius-lg);
+  padding: 24px 28px;
+  background: var(--hs-surface-strong);
+  box-shadow: var(--hs-shadow-xs);
+}
+
+.faqSection h2 {
+  margin: 0 0 14px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.faqList {
+  display: grid;
+}
+
+.faqList details {
+  border-top: 1px solid var(--hs-line);
+  padding: 13px 0;
+}
+
+.faqList summary {
+  color: var(--hs-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faqList p {
+  margin: 8px 0 0;
+  color: var(--hs-muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.faqList a {
+  color: var(--hs-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 1140px) {
   .page {
     padding: 36px 28px 84px;
   }
 
   .hero {
-    gap: 28px;
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 }
 

@@ -1,7 +1,7 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {useLocation} from '@docusaurus/router';
+import {useHistory, useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
 import {ArrowUpRight, AtSign, Crown, GitBranch, Search, X} from 'lucide-react';
 
@@ -90,11 +90,14 @@ function skillTags(resource: Resource): string[] {
 export default function Home(): React.ReactNode {
   const {siteConfig} = useDocusaurusContext();
   const location = useLocation();
+  const history = useHistory();
   const resourcesApiUrl = typeof siteConfig.customFields?.resourcesApiUrl === 'string' ? siteConfig.customFields.resourcesApiUrl : '';
   const skillsApiUrl = typeof siteConfig.customFields?.skillsApiUrl === 'string' ? siteConfig.customFields.skillsApiUrl : '';
-  const initialCategory = categories.some((item) => item.id === new URLSearchParams(location.search).get('category'))
-    ? (new URLSearchParams(location.search).get('category') as ResourceCategory)
-    : 'modeling';
+  const parseCategoryFromSearch = (searchStr: string): ResourceCategory => {
+    const raw = new URLSearchParams(searchStr).get('category');
+    return categories.some((item) => item.id === raw) ? (raw as ResourceCategory) : 'modeling';
+  };
+  const initialCategory = parseCategoryFromSearch(location.search);
   const [active, setActive] = useState<ResourceCategory>(initialCategory);
   const [activeSubcategory, setActiveSubcategory] = useState<string>(new URLSearchParams(location.search).get('subcategory') || '');
   const [query, setQuery] = useState('');
@@ -106,13 +109,28 @@ export default function Home(): React.ReactNode {
     return () => window.clearTimeout(timer);
   }, [query]);
   const [page, setPage] = useState(1);
-  const [items, setItems] = useState<Resource[]>(seedResources);
+  const [items, setItems] = useState<Resource[]>(resourcesApiUrl ? [] : seedResources);
   const [skillCategories, setSkillCategories] = useState<SkillCategory[]>([]);
-  const [total, setTotal] = useState(seedResources.length);
+  const [total, setTotal] = useState(resourcesApiUrl ? 0 : seedResources.length);
   const [pages, setPages] = useState(1);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(Boolean(resourcesApiUrl));
   const [serverPaginated, setServerPaginated] = useState(Boolean(resourcesApiUrl));
   const current = categories.find((item) => item.id === active) || categories[0];
+
+  useEffect(() => {
+    const nextCategory = parseCategoryFromSearch(location.search);
+    const nextSubcategory = new URLSearchParams(location.search).get('subcategory') || '';
+    if (nextCategory !== active) {
+      setActive(nextCategory);
+      setSort(nextCategory === 'skills' ? 'popular' : 'latest');
+      if (resourcesApiUrl || skillsApiUrl) setItems([]);
+      setPage(1);
+    }
+    if (nextSubcategory !== activeSubcategory) {
+      setActiveSubcategory(nextSubcategory);
+      setPage(1);
+    }
+  }, [location.search]);
 
   useEffect(() => {
     const apiUrl = active === 'skills' ? skillsApiUrl : resourcesApiUrl;
@@ -149,8 +167,14 @@ export default function Home(): React.ReactNode {
           setServerPaginated(result.serverPaginated);
         }
       })
-      .catch(() => {
-        // Keep the bundled seed catalog available while the API is unavailable.
+      .catch((error: unknown) => {
+        if (!mounted || (error instanceof DOMException && error.name === 'AbortError')) return;
+        // Fallback to bundled seed catalog when API is temporarily unavailable.
+        const seeded = seedResources.filter((item) => item.category === active);
+        setItems(seeded);
+        setTotal(seeded.length);
+        setPages(Math.max(1, Math.ceil(seeded.length / pageSize)));
+        setServerPaginated(false);
       })
       .finally(() => mounted && setLoading(false));
     return () => {
@@ -175,22 +199,19 @@ export default function Home(): React.ReactNode {
     setActiveSubcategory('');
     setSort(category === 'skills' ? 'popular' : 'latest');
     setPage(1);
-    const url = new URL(window.location.href);
-    url.pathname = '/resources/';
-    url.searchParams.set('category', category);
-    url.searchParams.delete('subcategory');
-    window.history.pushState({}, '', `${url.pathname}${url.search}`);
+    if (resourcesApiUrl || skillsApiUrl) setItems([]);
+    const params = new URLSearchParams();
+    params.set('category', category);
+    history.push(`/resources/?${params.toString()}`);
   }
 
   function selectSubcategory(subcategory: string) {
     setActiveSubcategory(subcategory);
     setPage(1);
-    const url = new URL(window.location.href);
-    url.pathname = '/resources/';
-    url.searchParams.set('category', active);
-    if (subcategory) url.searchParams.set('subcategory', subcategory);
-    else url.searchParams.delete('subcategory');
-    window.history.pushState({}, '', `${url.pathname}${url.search}`);
+    const params = new URLSearchParams();
+    params.set('category', active);
+    if (subcategory) params.set('subcategory', subcategory);
+    history.push(`/resources/?${params.toString()}`);
   }
 
   function clearFilters() {
@@ -198,27 +219,10 @@ export default function Home(): React.ReactNode {
     setActiveSubcategory('');
     setSort(defaultSort);
     setPage(1);
-    const url = new URL(window.location.href);
-    url.pathname = '/resources/';
-    url.searchParams.set('category', active);
-    url.searchParams.delete('subcategory');
-    window.history.pushState({}, '', `${url.pathname}${url.search}`);
+    const params = new URLSearchParams();
+    params.set('category', active);
+    history.push(`/resources/?${params.toString()}`);
   }
-
-  useEffect(() => {
-    const syncFromUrl = () => {
-      const params = new URLSearchParams(window.location.search);
-      const nextCategory = params.get('category');
-      const nextSubcategory = params.get('subcategory') || '';
-      if (categories.some((item) => item.id === nextCategory)) {
-        setActive(nextCategory as ResourceCategory);
-      }
-      setActiveSubcategory(nextSubcategory);
-      setPage(1);
-    };
-    window.addEventListener('popstate', syncFromUrl);
-    return () => window.removeEventListener('popstate', syncFromUrl);
-  }, []);
 
   return (
     <Layout title="HackStart 资源导航" description="建模、工程、技能与 AI 创作资源导航">
@@ -239,6 +243,19 @@ export default function Home(): React.ReactNode {
               <span>进入会员中心</span><Crown aria-hidden="true" />
             </Link>
           </header>
+
+          <nav className={styles.mobileCategoryTabs} aria-label="资源分类切换">
+            {categories.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={active === item.id ? styles.mobileCategoryActive : undefined}
+                aria-pressed={active === item.id}
+                onClick={() => selectCategory(item.id)}>
+                {item.label}
+              </button>
+            ))}
+          </nav>
 
           {active === 'modeling' && <nav className={styles.subcategoryNav} aria-label="Codex案例子分类">
             <button type="button" className={!activeSubcategory ? styles.subcategoryActive : ''} onClick={() => selectSubcategory('')}>全部</button>

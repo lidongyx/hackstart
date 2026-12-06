@@ -18,6 +18,14 @@ export default function WorkshopTabs(): React.ReactNode {
     {href: `/workshop/results/${query}`, label: '社区打卡', icon: UsersRound, active: pathname.startsWith('/workshop/results')},
   ];
   React.useEffect(() => setOpen(false), [pathname]);
+  React.useEffect(() => {
+    if (!open) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open]);
   return <>
     <nav className={styles.tabs} aria-label="Workshop 功能">{tabs.map(({href, label, icon: Icon, active}) => <Link key={label} to={href} className={active ? styles.tabActive : undefined} aria-current={active ? 'page' : undefined}><Icon aria-hidden="true" />{label}</Link>)}</nav>
     <button type="button" className={styles.contextToggle} aria-expanded={open} onClick={() => setOpen(true)}><PanelLeftOpen />切换 Workshop</button>

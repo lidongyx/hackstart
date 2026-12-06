@@ -68,7 +68,11 @@ export default function CommunityMinePage(): ReactNode {
           if (mounted) setComments(body.items || []);
         } else {
           let ids: number[] = [];
-          try { ids = JSON.parse(window.localStorage.getItem(FAVORITES_KEY) || '[]').map(Number).filter(Number.isFinite); } catch { ids = []; }
+          try {
+            const scopedKey = currentUser.id ? `${FAVORITES_KEY}_${currentUser.id}` : FAVORITES_KEY;
+            const raw = window.localStorage.getItem(scopedKey) ?? window.localStorage.getItem(FAVORITES_KEY) ?? '[]';
+            ids = JSON.parse(raw).map(Number).filter(Number.isFinite);
+          } catch { ids = []; }
           const items = await Promise.all(ids.map(async (id) => {
             const response = await sub2ApiFetch(`${apiBase}/posts/${id}`, {headers: {Accept: 'application/json'}});
             return response.ok ? await response.json() as Post : null;

@@ -1,5 +1,5 @@
 .page {
-  min-height: calc(100vh - 64px);
+  min-height: calc(100dvh - var(--ifm-navbar-height));
   display: grid;
   place-items: center;
   padding: 40px 20px;
@@ -96,6 +96,24 @@
   font-weight: 600;
 }
 
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.forgotLink {
+  color: var(--hs-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.forgotLink:hover {
+  text-decoration: underline;
+}
+
 .input {
   display: flex;
   align-items: center;
@@ -113,7 +131,7 @@
   box-shadow: 0 0 0 3px var(--hs-primary-soft);
 }
 
-.input svg {
+.input > svg {
   width: 16px;
   color: var(--hs-muted);
   flex: none;
@@ -121,6 +139,7 @@
 
 .input input {
   width: 100%;
+  min-width: 0;
   border: 0;
   outline: 0;
   padding: 0;
@@ -131,7 +150,31 @@
   font-weight: 400;
 }
 
-.form button {
+.togglePassword {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hs-muted);
+  cursor: pointer;
+  flex: none;
+}
+
+.togglePassword:hover {
+  background: var(--hs-bg-subtle);
+  color: var(--hs-text);
+}
+
+.togglePassword svg {
+  width: 16px;
+  height: 16px;
+}
+
+.submitBtn,
+.continueBtn {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -145,32 +188,108 @@
   font: inherit;
   font-size: 14px;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
   transition: opacity 0.16s var(--hs-ease);
 }
 
-[data-theme='dark'] .form button {
+[data-theme='dark'] .submitBtn,
+[data-theme='dark'] .continueBtn {
   background: #ffffff;
   color: #090a0f;
 }
 
-.form button:hover:not(:disabled) {
+.submitBtn:hover:not(:disabled),
+.continueBtn:hover {
   opacity: 0.9;
+  color: #ffffff;
+  text-decoration: none;
 }
 
-.form button:disabled {
+[data-theme='dark'] .continueBtn:hover {
+  color: #090a0f;
+}
+
+.submitBtn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.form button span {
+.submitBtn span,
+.continueBtn span {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.form button > svg {
+.submitBtn > svg,
+.continueBtn > svg {
   width: 16px;
+}
+
+.signedInActions {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.switchBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  border: 1px solid var(--hs-line-strong);
+  border-radius: var(--hs-radius-sm);
+  background: var(--hs-surface-strong);
+  color: var(--hs-text);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switchBtn:hover {
+  border-color: var(--hs-primary);
+  color: var(--hs-primary);
+}
+
+.switchBtn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.registerBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 14px;
+  border: 1px solid var(--hs-line);
+  border-radius: var(--hs-radius-sm);
+  background: var(--hs-bg);
+  text-align: center;
+  font-size: 13px;
+  color: var(--hs-muted);
+}
+
+.registerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--hs-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.registerLink:hover {
+  text-decoration: underline;
+}
+
+.registerLink svg {
+  width: 13px;
+  height: 13px;
 }
 
 .error {

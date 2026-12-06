@@ -21,6 +21,7 @@ const adapted = new Set([
   'src/pages/qrcode.module.css',
   'src/pages/resources/detail/styles.module.css',
   'src/theme/DocItem/Layout/styles.module.css',
+  'src/theme/Layout/index.tsx',
   'src/theme/Navbar/index.tsx',
   'src/components/common/MobileBottomNav.tsx', 'src/components/resources/ResourceSidebar.tsx',
   'src/theme/Navbar/MobileSidebar/PrimaryMenu/index.tsx',

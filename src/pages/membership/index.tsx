@@ -1,9 +1,10 @@
 import React, {useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
+import {useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {BookOpenText, Check, Clock3, Crown, ExternalLink, LoaderCircle, RefreshCw, Sparkles} from 'lucide-react';
+import {ArrowRight, BookOpenText, Check, Clock3, Copy, Crown, ExternalLink, LoaderCircle, MessageCircle, RefreshCw, Sparkles, Wrench} from 'lucide-react';
 
 import {fetchCurrentSub2ApiUser, sub2ApiFetch, type Sub2ApiUser} from '@site/src/lib/sub2api-auth';
 import ResourceSidebar from '@site/src/components/resources/ResourceSidebar';
@@ -44,9 +45,16 @@ function formatDate(value: string | null | undefined) {
   return value ? new Date(value).toLocaleString('zh-CN', {hour12: false}) : '—';
 }
 
+function safeReturnPath(value: string | null): string {
+  if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return '';
+  return value;
+}
+
 export default function MembershipPage(): ReactNode {
   const {siteConfig} = useDocusaurusContext();
+  const {search} = useLocation();
   const apiURL = String(siteConfig.customFields?.membershipApiUrl || '');
+  const returnChapter = useMemo(() => safeReturnPath(new URLSearchParams(search).get('from')), [search]);
   const [session, setSession] = useState<Sub2ApiUser | null | undefined>(undefined);
   const [data, setData] = useState<MembershipResponse | null>(null);
   const [payment, setPayment] = useState<PaymentResponse | null>(null);
@@ -54,8 +62,10 @@ export default function MembershipPage(): ReactNode {
   const [submitting, setSubmitting] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [copiedOrderId, setCopiedOrderId] = useState('');
   const [error, setError] = useState('');
   const pollTimer = useRef<number | undefined>(undefined);
+  const paymentRef = useRef<HTMLElement | null>(null);
 
   const load = useCallback(async (showSpinner = true) => {
     if (showSpinner) setLoading(true);
@@ -82,11 +92,13 @@ export default function MembershipPage(): ReactNode {
     return () => window.clearTimeout(pollTimer.current);
   }, [load]);
 
-  const returnURL = typeof window === 'undefined' ? `${siteConfig.url}/membership/` : window.location.href;
-  const loginHref = useMemo(() => `/login/?redirect=${encodeURIComponent(returnURL.startsWith('/') ? returnURL : '/membership/')}`, [returnURL]);
+  const currentPath = typeof window === 'undefined' ? '/membership/' : `${window.location.pathname}${window.location.search}`;
+  const loginHref = useMemo(() => `/login/?redirect=${encodeURIComponent(currentPath)}`, [currentPath]);
   const pendingOrder = data?.orders.find((order) => order.status === 'pending');
   const canBuy = Boolean(data?.provider_enabled && !pendingOrder && !data?.membership.active);
   const priceCents = data?.product.amount_cents || 6800;
+  const payQr = payment?.url_qrcode || pendingOrder?.url_qrcode || '';
+  const payUrl = payment?.url || pendingOrder?.url || '';
 
   async function cancelOrder(orderId: number) {
     setCancelling(true);
@@ -115,6 +127,7 @@ export default function MembershipPage(): ReactNode {
       if (!response.ok) throw new Error(body.message || '创建支付订单失败');
       setPayment(body);
       await load(false);
+      window.setTimeout(() => paymentRef.current?.scrollIntoView({behavior: 'smooth', block: 'center'}), 120);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : '创建支付订单失败');
     } finally {
@@ -126,6 +139,16 @@ export default function MembershipPage(): ReactNode {
     setRefreshing(true);
     await load(false);
     setRefreshing(false);
+  }
+
+  async function copyOrderId(tradeId: string) {
+    try {
+      await navigator.clipboard?.writeText(tradeId);
+      setCopiedOrderId(tradeId);
+      window.setTimeout(() => setCopiedOrderId(''), 1600);
+    } catch {
+      // Ignore clipboard failures.
+    }
   }
 
   useEffect(() => {
@@ -141,36 +164,74 @@ export default function MembershipPage(): ReactNode {
         <main className={styles.page}>
           <section className={styles.hero}>
             <div className={styles.heroCopy}>
-              <p className={styles.kicker}>HACKSTART 会员系列</p>
+              <p className={styles.kicker}>HACKSTART 永久会员</p>
               <Heading as="h1">一次加入，把 Codex 学明白</Heading>
-              <p className={styles.lead}>从零开始的课程、真实案例和可复用的工具方法，持续更新，适合边做边学。</p>
+              <p className={styles.lead}>全套 8 本实战小册（470+ 章节）、5 个真实办公与创作 Workshop，以及持续新增的实践案例，一次开通永久可读。</p>
               <div className={styles.heroPoints}>
-                <span><BookOpenText />完整课程与文章</span>
-                <span><Sparkles />持续加入新内容</span>
+                <span><BookOpenText />8 套系统小册</span>
+                <span><Wrench />5 个实战 Workshop</span>
+                <span><Sparkles />后续更新永久免费</span>
               </div>
             </div>
             <aside className={styles.priceCard}>
               <div className={styles.priceCardTop}><Crown /><span>永久会员</span></div>
               <div className={styles.price}>¥{(priceCents / 100).toFixed(0)}<small> / 永久</small></div>
-              <p>开通后永久可阅读系列课程的全部内容，课程与文章统一按会员权限开放。</p>
-              <strong>内容越丰富，价格会持续上涨</strong>
+              <p>开通后永久阅读全部会员课程、Workshop 指南与后续新增内容。</p>
+              <div className={styles.priceCardCta}>
+                {loading ? (
+                  <span className={styles.priceCardHint}><LoaderCircle className={styles.spin} />读取账户状态中…</span>
+                ) : !session ? (
+                  <Link className={styles.heroCtaBtn} to={loginHref}>登录并开通永久会员 <ArrowRight /></Link>
+                ) : data?.membership.active ? (
+                  <Link className={styles.heroCtaBtn} to={returnChapter || '/docs/codexstart/intro/'}>
+                    {returnChapter ? '继续阅读刚才的章节' : '永久会员已生效 · 开始学习'} <ArrowRight />
+                  </Link>
+                ) : pendingOrder ? (
+                  <button
+                    type="button"
+                    className={styles.heroCtaBtn}
+                    onClick={() => paymentRef.current?.scrollIntoView({behavior: 'smooth', block: 'center'})}>
+                    前往完成待支付订单 <ArrowRight />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className={styles.heroCtaBtn}
+                    disabled={!canBuy || submitting}
+                    onClick={() => void createOrder()}>
+                    {submitting ? <LoaderCircle className={styles.spin} /> : null}
+                    {submitting ? '正在创建订单' : data?.provider_enabled ? '立即开通永久会员' : '支付暂未开放'}
+                    <ArrowRight />
+                  </button>
+                )}
+              </div>
+              <strong>内容越丰富，价格会持续上涨 · 早买永久锁定</strong>
             </aside>
           </section>
 
           <section className={styles.valueSection}>
             <div className={styles.sectionHeading}>
-              <Heading as="h2">会员能看到什么</Heading>
-              <p>系列课程、课程目录和文章统一按会员权限开放，开通后即可完整阅读。</p>
+              <Heading as="h2">会员包含什么</Heading>
+              <p>系统小册、实战工坊与社群支持全部打包，没有二次收费。</p>
             </div>
             <div className={styles.valueList}>
-              <div><BookOpenText /><span><strong>CodexStart 零基础课程</strong><small>从第一次使用到完整工作流，按步骤建立实践能力。</small></span></div>
-              <div><Sparkles /><span><strong>持续更新的实践内容</strong><small>新增案例、插件与技能方法，会不断补充到会员系列。</small></span></div>
-              <div><Crown /><span><strong>永久反复阅读</strong><small>一次开通，当前内容和后续新增内容都可以阅读。</small></span></div>
+              <div><BookOpenText /><span><strong>8 套 Codex 系列小册（470+ 节）</strong><small>覆盖零基础入门、知识库、办公自动化、视频剪辑/制作、图片生成、3D 建模与游戏开发。</small></span></div>
+              <div><Wrench /><span><strong>5 个真实场景 Workshop 与打卡社区</strong><small>跟着步骤完成工作简报、跨境上新、飞书看板、视觉套件与 Remotion 视频并提交复盘。</small></span></div>
+              <div><Crown /><span><strong>一次开通，永久反复阅读与更新</strong><small>无需按年续费，当前全部会员内容与后续新上架课程均直接解锁。</small></span></div>
+              <div><MessageCircle /><span><strong>技术交流群与远程安装协助</strong><small>支持进入微信技术群交流使用心得，遇到环境与配置问题可获取协助。</small></span></div>
             </div>
           </section>
 
           {loading && <section className={styles.state}><LoaderCircle className={styles.spin} /><span>正在读取会员状态</span></section>}
-          {!loading && !session && <section className={styles.actionPanel}><div><Heading as="h2">登录后即可加入</Heading><p>使用 HackStart 账号登录，支付完成后会自动回到这里。</p></div><Link className={styles.primary} to={loginHref}>登录并继续 <ExternalLink /></Link></section>}
+          {!loading && !session && (
+            <section className={styles.actionPanel}>
+              <div>
+                <Heading as="h2">登录后即可加入</Heading>
+                <p>使用 HackStart 账号登录，支付完成后会自动开通永久会员{returnChapter ? '并支持一键回到刚才的章节' : ''}。</p>
+              </div>
+              <Link className={styles.primary} to={loginHref}>登录并继续 <ExternalLink /></Link>
+            </section>
+          )}
           {!loading && session && data && (
             <>
               <section className={styles.grid}>
@@ -185,21 +246,117 @@ export default function MembershipPage(): ReactNode {
                 <article className={`${styles.panel} ${styles.offer}`}>
                   <p className={styles.eyebrow}>加入会员</p>
                   <Heading as="h2">HackStart 永久会员</Heading>
-                  <p className={styles.offerLead}>一次开通，永久阅读会员课程、文章和后续新增内容。</p>
+                  <p className={styles.offerLead}>一次开通，永久阅读会员课程、Workshop 和后续新增内容。</p>
                   <div className={styles.offerPrice}>¥{(data.product.amount_cents / 100).toFixed(0)}<small> / 永久</small></div>
                   {data.membership.active && <div className={styles.success}><Check />已开通永久会员，当前及后续更新永久可读</div>}
-                  {!data.membership.active && <button className={styles.primary} disabled={!canBuy || submitting} onClick={createOrder}>{submitting ? <LoaderCircle className={styles.spin} /> : <Clock3 />}{submitting ? '正在创建订单' : data.provider_enabled ? '开通永久会员' : '支付暂未开放'}</button>}
-                  <small className={styles.hint}>会员费用只用于课程阅读，不会增加或扣减 API 余额。</small>
+                  {!data.membership.active && pendingOrder && (
+                    <div className={styles.pendingHint}>
+                      <span>已有待支付订单，请在下方扫码或点击支付链接完成付款。</span>
+                    </div>
+                  )}
+                  {!data.membership.active && !pendingOrder && (
+                    <button className={styles.primary} disabled={!canBuy || submitting} onClick={() => void createOrder()}>
+                      {submitting ? <LoaderCircle className={styles.spin} /> : <Clock3 />}
+                      {submitting ? '正在创建订单' : data.provider_enabled ? '开通永久会员' : '支付暂未开放'}
+                    </button>
+                  )}
+                  <small className={styles.hint}>会员费用只用于课程与 Workshop 阅读，不会增加或扣减 API 余额。</small>
                 </article>
               </section>
 
-              {pendingOrder && <section className={styles.paymentPanel}><div><p className={styles.eyebrow}>完成支付</p><Heading as="h2">扫码加入会员</Heading><p>支付完成后点击刷新状态，系统确认后会立即开通永久会员。若二维码过期，可取消后重新下单。</p><div style={{display: 'flex', gap: '10px', flexWrap: 'wrap'}}><button className={styles.secondary} onClick={refreshStatus} disabled={refreshing || cancelling}>{refreshing ? <LoaderCircle className={styles.spin} /> : <RefreshCw />}{refreshing ? '刷新中' : '刷新支付状态'}</button><button className={styles.secondary} onClick={() => void cancelOrder(pendingOrder.id)} disabled={cancelling || refreshing}>{cancelling ? '取消中…' : '取消待支付订单'}</button></div></div>{(payment?.url_qrcode || pendingOrder.url_qrcode) ? <img className={styles.qrcode} src={payment?.url_qrcode || pendingOrder.url_qrcode} alt="支付二维码" /> : (payment?.url || pendingOrder.url) ? <a className={styles.primary} href={payment?.url || pendingOrder.url} target="_blank" rel="noreferrer">打开支付页面 <ExternalLink /></a> : <span className={styles.hint}>订单已创建，请稍候加载支付信息。</span>}</section>}
-              {data.membership.active && <section className={styles.successPanel}><Check /><div><Heading as="h2">会员已生效</Heading><p>现在可以阅读 CodexStart 和其他会员系列中的文章。</p></div><Link className={styles.primary} to="/docs/codexstart/intro/">查看课程目录</Link></section>}
-              <section className={styles.orders}><div className={styles.ordersHeading}><Heading as="h2">购买记录</Heading><button className={styles.iconButton} title="刷新购买记录" onClick={refreshStatus}><RefreshCw /></button></div>{data.orders.length ? data.orders.slice(0, 5).map((order) => <div className={styles.order} key={order.id}><span>{order.title}</span><strong>¥{(order.amount_cents / 100).toFixed(0)}</strong><em className={styles[order.status]}>{order.status === 'paid' ? '已支付' : order.status === 'pending' ? '待支付' : order.status === 'failed' ? '失败' : '已取消'}</em><small>{formatDate(order.paid_at || order.created_at)}</small></div>) : <p className={styles.hint}>还没有购买记录。</p>}</section>
+              {pendingOrder && (
+                <section ref={paymentRef} className={styles.paymentPanel}>
+                  <div className={styles.paymentInfo}>
+                    <p className={styles.eyebrow}>完成支付</p>
+                    <Heading as="h2">扫码或直接打开支付页面</Heading>
+                    <p>桌面端请用微信/支付宝扫码；手机端推荐直接点击下方“打开支付页面”。支付完成后系统每 5 秒自动检测，也可手动刷新。</p>
+                    <div className={styles.paymentActions}>
+                      {payUrl && (
+                        <a className={styles.primary} href={payUrl} target="_blank" rel="noreferrer">
+                          打开支付页面 <ExternalLink />
+                        </a>
+                      )}
+                      <button className={styles.secondary} onClick={() => void refreshStatus()} disabled={refreshing || cancelling}>
+                        {refreshing ? <LoaderCircle className={styles.spin} /> : <RefreshCw />}
+                        {refreshing ? '刷新中' : '刷新支付状态'}
+                      </button>
+                      <button className={styles.secondary} onClick={() => void cancelOrder(pendingOrder.id)} disabled={cancelling || refreshing}>
+                        {cancelling ? '取消中…' : '取消待支付订单'}
+                      </button>
+                    </div>
+                  </div>
+                  {payQr ? (
+                    <div className={styles.qrBox}>
+                      <img className={styles.qrcode} src={payQr} alt="支付二维码" />
+                      <small>支持微信 / 支付宝扫码</small>
+                    </div>
+                  ) : !payUrl ? (
+                    <span className={styles.hint}>订单已创建，请稍候加载支付信息。</span>
+                  ) : null}
+                </section>
+              )}
+
+              {data.membership.active && (
+                <section className={styles.successPanel}>
+                  <Check />
+                  <div>
+                    <Heading as="h2">会员已生效</Heading>
+                    <p>现在可以畅读全套 8 本 Codex 小册与全部 Workshop 指南。</p>
+                  </div>
+                  <Link className={styles.primary} to={returnChapter || '/docs/codexstart/intro/'}>
+                    {returnChapter ? '回到刚才的章节' : '开始阅读课程'} <ArrowRight />
+                  </Link>
+                </section>
+              )}
+
+              <section className={styles.orders}>
+                <div className={styles.ordersHeading}>
+                  <Heading as="h2">购买记录</Heading>
+                  <button className={styles.iconButton} title="刷新购买记录" aria-label="刷新购买记录" onClick={() => void refreshStatus()}><RefreshCw /></button>
+                </div>
+                {data.orders.length ? data.orders.slice(0, 10).map((order) => (
+                  <div className={styles.order} key={order.id}>
+                    <div className={styles.orderTitle}>
+                      <span>{order.title}</span>
+                      {order.trade_order_id && (
+                        <button type="button" className={styles.orderIdBtn} onClick={() => void copyOrderId(order.trade_order_id)}>
+                          <span>{order.trade_order_id}</span>
+                          {copiedOrderId === order.trade_order_id ? <Check /> : <Copy />}
+                        </button>
+                      )}
+                    </div>
+                    <strong>¥{(order.amount_cents / 100).toFixed(0)}</strong>
+                    <em className={styles[order.status]}>{order.status === 'paid' ? '已支付' : order.status === 'pending' ? '待支付' : order.status === 'failed' ? '失败' : '已取消'}</em>
+                    <small>{formatDate(order.paid_at || order.created_at)}</small>
+                  </div>
+                )) : <p className={styles.hint}>还没有购买记录。</p>}
+              </section>
             </>
           )}
-          {error && <p className={styles.error}>{error}</p>}
-          <footer className={styles.footer}><Link to="/docs/codexstart/intro/">先浏览课程目录</Link><span>课程目录公开，文章正文按课程权限开放。</span></footer>
+          {error && <p className={styles.error} role="alert">{error}</p>}
+
+          <section className={styles.faqSection} aria-label="常见问题">
+            <Heading as="h2">常见问题</Heading>
+            <div className={styles.faqList}>
+              <details>
+                <summary>永久会员与 HackStart API 余额有什么区别？</summary>
+                <p>永久会员费用仅用于解锁 HackStart 全部系列小册、Workshop 实践指南和后续新增课程内容，不会增加也不会扣减你的 API 调用额度。</p>
+              </details>
+              <details>
+                <summary>支付后多久生效？如果没自动刷新怎么办？</summary>
+                <p>支付完成后通常在 3–10 秒内自动生效。如果长时间未更新，点击页面上的“刷新支付状态”即可；如仍有问题，可凭订单号在<Link to="/qrcode">技术交流群</Link>联系客服处理。</p>
+              </details>
+              <details>
+                <summary>哪些内容是免费的，哪些需要永久会员？</summary>
+                <p>《API 接入指引》《Codex 官方案例》《插件与技能小册》共 176 篇教程以及资源导航、社区讨论完全免费开放；8 套系统小册与 5 个实战 Workshop 正文面向永久会员开放。</p>
+              </details>
+            </div>
+          </section>
+
+          <footer className={styles.footer}>
+            <Link to="/docs/codexstart/intro/">先浏览课程目录</Link>
+            <span>课程目录与 176 篇公开教程免费阅读，会员正文开通即享。</span>
+          </footer>
         </main>
       </div>
     </Layout>

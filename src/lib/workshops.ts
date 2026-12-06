@@ -79,19 +79,62 @@ export function useWorkshopSelection(): string {
   return new URLSearchParams(search).get('workshop') || '';
 }
 
+const WORKSHOPS_CACHE_TTL_MS = 5 * 60 * 1000;
+let cachedWorkshopsUrl = '';
+let cachedWorkshopsList: Workshop[] | null = null;
+let cachedWorkshopsAt = 0;
+let workshopsInFlight: Promise<Workshop[]> | null = null;
+
+function fetchWorkshopsCached(apiBase: string, force = false): Promise<Workshop[]> {
+  if (!force && cachedWorkshopsList && cachedWorkshopsUrl === apiBase && Date.now() - cachedWorkshopsAt < WORKSHOPS_CACHE_TTL_MS) {
+    return Promise.resolve(cachedWorkshopsList);
+  }
+  if (force || !workshopsInFlight || cachedWorkshopsUrl !== apiBase) {
+    cachedWorkshopsUrl = apiBase;
+    workshopsInFlight = request<{items?: Workshop[]}>(`${apiBase}/workshops`)
+      .then((body) => {
+        const list = body.items || [];
+        cachedWorkshopsList = list;
+        cachedWorkshopsAt = Date.now();
+        return list;
+      })
+      .finally(() => {
+        workshopsInFlight = null;
+      });
+  }
+  return workshopsInFlight;
+}
+
 export function usePublicWorkshops(): WorkshopState {
   const {apiBase} = useWorkshopApi();
-  const [state, setState] = useState<WorkshopLoadState>({items: [], status: 'loading'});
+  const hasWarmCache = Boolean(cachedWorkshopsList && cachedWorkshopsUrl === apiBase && Date.now() - cachedWorkshopsAt < WORKSHOPS_CACHE_TTL_MS);
+  const [state, setState] = useState<WorkshopLoadState>({
+    items: hasWarmCache ? cachedWorkshopsList! : [],
+    status: hasWarmCache ? 'ready' : 'loading',
+  });
   const [reloadKey, setReloadKey] = useState(0);
   useEffect(() => {
-    const controller = new AbortController();
-    setState((current) => ({...current, status: 'loading'}));
-    request<{items?: Workshop[]}>(`${apiBase}/workshops`, {signal: controller.signal})
-      .then((body) => setState({items: body.items || [], status: 'ready'}))
+    let mounted = true;
+    const force = reloadKey > 0;
+    if (force || !cachedWorkshopsList || cachedWorkshopsUrl !== apiBase || Date.now() - cachedWorkshopsAt >= WORKSHOPS_CACHE_TTL_MS) {
+      setState((current) => ({...current, status: 'loading'}));
+    }
+    fetchWorkshopsCached(apiBase, force)
+      .then((items) => {
+        if (mounted) setState({items, status: 'ready'});
+      })
       .catch((error: unknown) => {
-        if (!(error instanceof DOMException && error.name === 'AbortError')) setState({items: [], status: 'error', error: error instanceof Error ? error.message : '读取 Workshop 失败'});
+        if (mounted) {
+          setState({
+            items: [],
+            status: 'error',
+            error: error instanceof Error ? error.message : '读取 Workshop 失败',
+          });
+        }
       });
-    return () => controller.abort();
+    return () => {
+      mounted = false;
+    };
   }, [apiBase, reloadKey]);
   return {...state, retry: () => setReloadKey((value) => value + 1)};
 }

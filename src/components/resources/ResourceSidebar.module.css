@@ -185,7 +185,43 @@
   gap: 8px;
   margin-top: auto;
   border-top: 1px solid var(--hs-line);
-  padding: 14px 2px 0;
+  padding: 12px 2px 0;
+}
+
+.supportCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--hs-line);
+  border-radius: 10px;
+  background: var(--hs-surface-strong);
+  color: var(--hs-text);
+  text-decoration: none;
+  transition: border-color 0.16s var(--hs-ease), background-color 0.16s var(--hs-ease);
+}
+
+.supportCard:hover {
+  border-color: var(--hs-primary-ring);
+  background: var(--hs-surface-hover);
+  color: var(--hs-text);
+  text-decoration: none;
+}
+
+.supportIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--hs-primary-soft);
+  color: var(--hs-primary);
+}
+
+.supportIcon svg {
+  width: 15px;
+  height: 15px;
 }
 
 .footerAction,

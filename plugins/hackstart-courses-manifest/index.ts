@@ -118,12 +118,22 @@ async function readCategory(siteDir: string, docsPath: string, category?: string
   }
 }
 
+type SearchIndexEntry = {
+  t: string; // title
+  d?: string; // public description only (omitted for member docs)
+  s: string; // section label
+  c?: string; // chapter/category label
+  p: string; // permalink
+  a: 'public' | 'member';
+};
+
 export default function hackstartCoursesManifestPlugin(context: LoadContext): Plugin {
   let manifest: {courses: CourseManifestRow[]} = {courses: []};
+  let searchIndex: SearchIndexEntry[] = [];
 
   return {
     name: 'hackstart-courses-manifest',
-    async allContentLoaded({allContent}) {
+    async allContentLoaded({allContent, actions}) {
       const instances = allContent['docusaurus-plugin-content-docs'] as Record<string, {
         loadedVersions?: Array<{docs?: LoadedDoc[]}>;
       }> | undefined;
@@ -135,6 +145,20 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
       ).filter((value): value is string => Boolean(value) && value !== 'workshops')));
 
       const courses: CourseManifestRow[] = [];
+      const nextSearchIndex: SearchIndexEntry[] = [
+        {t: 'Codex 系列课程与小册目录', d: '按方向浏览 8 本 Codex 实战小册', s: '核心入口', p: '/', a: 'public'},
+        {t: 'API 接入指引', d: '账号、API Key、Codex 与编辑器插件接入教程', s: '免费教程', p: '/docs/integration/intro/', a: 'public'},
+        {t: 'Codex 官方教程与用户案例', d: '110 篇真实工作场景与能力主题教程', s: '免费教程', p: '/docs/usecase/intro/', a: 'public'},
+        {t: '插件与技能实践小册', d: '48 篇插件、技能、MCP 与常用工作流文档', s: '免费教程', p: '/docs/plugin-skill-handbook/intro/', a: 'public'},
+        {t: 'Workshop 实践工坊', d: '面向真实办公与运营场景的动手任务与打卡', s: '核心入口', p: '/workshop/', a: 'public'},
+        {t: '资源导航 · Codex 案例', d: '精选 Codex 实战案例与工作流', s: '资源导航', p: '/resources/?category=modeling', a: 'public'},
+        {t: '资源导航 · 精选技能 Skill Atlas', d: '可复用的开源技能、工具与中文 README', s: '资源导航', p: '/resources/?category=skills', a: 'public'},
+        {t: '社区讨论 · 技术交流', d: '分享问题、实践经验与工具技巧', s: '社区', p: '/community/', a: 'public'},
+        {t: 'HackStart 永久会员', d: '一次加入，永久阅读全部系列课程与后续更新', s: '会员服务', p: '/membership/', a: 'public'},
+        {t: 'HackStart 技术交流群 & 远程协助', d: '微信扫码进群，获取安装协助与 API 售后支持', s: '服务支持', p: '/qrcode', a: 'public'},
+      ];
+      const seenPaths = new Set<string>(nextSearchIndex.map((item) => item.p));
+
       for (const docsPath of docsPaths) {
         const prefix = `@site/docs/${docsPath}/`;
         const courseDocs = docs.filter((doc) => doc.source.startsWith(prefix));
@@ -142,6 +166,7 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
         const intro = courseDocs.find((doc) => doc.id === `${docsPath}/intro`);
         const categoryCache = new Map<string, {label: string; position: number}>();
         const chapters: CourseChapter[] = [];
+        const accessMode = defaultCourseAccessModes[docsPath] || 'member';
 
         for (const [index, doc] of courseDocs.entries()) {
           const relativeSource = doc.source.slice(prefix.length);
@@ -160,6 +185,18 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
             section_key: category || '_root',
             section_position: section.position,
           });
+          if (!seenPaths.has(doc.permalink) && !doc.id.endsWith('/info')) {
+            seenPaths.add(doc.permalink);
+            const isPublic = accessMode === 'public' || doc.id === `${docsPath}/intro`;
+            nextSearchIndex.push({
+              t: doc.title,
+              ...(isPublic && doc.description ? {d: doc.description.slice(0, 140)} : {}),
+              s: topCategory.label,
+              ...(nested ? {c: section.label} : {}),
+              p: doc.permalink,
+              a: isPublic ? 'public' : 'member',
+            });
+          }
         }
 
         courses.push({
@@ -167,17 +204,39 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
           docs_path: docsPath,
           title: topCategory.label,
           summary: intro?.description || '',
-          access_mode: defaultCourseAccessModes[docsPath] || 'member',
+          access_mode: accessMode,
           position: topCategory.position,
           chapters,
         });
       }
+
+      // Include Workshop doc titles (without body/description) for searchability.
+      for (const doc of docs) {
+        if (!doc.source.startsWith('@site/docs/workshops/') || seenPaths.has(doc.permalink)) continue;
+        seenPaths.add(doc.permalink);
+        const isIntro = doc.id === 'workshops/intro';
+        nextSearchIndex.push({
+          t: doc.title,
+          ...(isIntro && doc.description ? {d: doc.description.slice(0, 140)} : {}),
+          s: 'Workshop 工坊',
+          p: doc.permalink,
+          a: isIntro ? 'public' : 'member',
+        });
+      }
+
       manifest = {courses: courses.sort((a, b) => a.position - b.position || a.code.localeCompare(b.code))};
+      searchIndex = nextSearchIndex;
+      await actions.createData('search-index.json', JSON.stringify(searchIndex));
     },
     async postBuild({outDir}) {
       await fs.writeFile(
         path.join(outDir, 'hackstart-courses.json'),
         `${JSON.stringify(manifest, null, 2)}\n`,
+        'utf8',
+      );
+      await fs.writeFile(
+        path.join(outDir, 'hackstart-search-index.json'),
+        `${JSON.stringify(searchIndex)}\n`,
         'utf8',
       );
       await verifyBuiltChunksStripped(outDir);
