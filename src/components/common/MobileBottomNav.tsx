@@ -24,6 +24,7 @@ import {
   UserRound,
   UsersRound,
   Wrench,
+  X,
 } from 'lucide-react';
 import clsx from 'clsx';
 
@@ -92,6 +93,8 @@ export default function MobileBottomNav(): ReactNode {
 
   useEffect(() => {
     if (!openMenu) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const closeOnOutsidePointer = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpenMenu(null);
     };
@@ -101,6 +104,7 @@ export default function MobileBottomNav(): ReactNode {
     document.addEventListener('pointerdown', closeOnOutsidePointer);
     document.addEventListener('keydown', closeOnEscape);
     return () => {
+      document.body.style.overflow = prevOverflow;
       document.removeEventListener('pointerdown', closeOnOutsidePointer);
       document.removeEventListener('keydown', closeOnEscape);
     };
@@ -111,9 +115,9 @@ export default function MobileBottomNav(): ReactNode {
   }, [pathname, search]);
 
   const freeTutorialItems: MenuItem[] = [
-    {label: 'API 接入指引', href: '/docs/integration/intro/', icon: <Cable />, badge: '免费'},
-    {label: 'Codex 官方案例', href: '/docs/usecase/intro/', icon: <Sparkles />, badge: '110篇'},
-    {label: '插件与技能小册', href: '/docs/plugin-skill-handbook/intro/', icon: <Puzzle />, badge: '48篇'},
+    {label: 'API 接入指引', href: '/docs/integration/intro/', icon: <Cable />, badge: '17 篇'},
+    {label: 'Codex 官方与用户案例', href: '/docs/usecase/intro/', icon: <Sparkles />, badge: '109 篇'},
+    {label: '插件与技能实践小册', href: '/docs/plugin-skill-handbook/intro/', icon: <Puzzle />, badge: '47 篇'},
   ];
 
   const memberCourseItems: MenuItem[] = courses
@@ -218,115 +222,120 @@ export default function MobileBottomNav(): ReactNode {
                     ? 'Workshop 菜单'
                     : '资源菜单'
             }>
-            {openMenu === 'courses' && (
-              <div className="hs-mobile-bottom-nav__menu-list">
-                <Link className="hs-mobile-bottom-nav__menu-item" to="/" onClick={closeMenu}>
-                  <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><BookOpen /></span>
-                  <span>全部系列课程首页</span>
-                </Link>
-                <div className="hs-mobile-bottom-nav__section-label">免费教程库</div>
-                {freeTutorialItems.map((item) => (
-                  <Link key={item.href} className="hs-mobile-bottom-nav__menu-item" to={item.href} onClick={closeMenu}>
-                    <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true">{item.icon}</span>
-                    <span>{item.label}</span>
-                    {item.badge && <em className="hs-mobile-bottom-nav__badge">{item.badge}</em>}
+            <div className="hs-mobile-bottom-nav__panel-head">
+              <strong>
+                {openMenu === 'courses'
+                  ? '系列课程与免费教程'
+                  : openMenu === 'workshop'
+                    ? 'Workshop 实践工坊'
+                    : openMenu === 'resources'
+                      ? '资源导航'
+                      : '我的 HackStart'}
+              </strong>
+              <button type="button" className="hs-mobile-bottom-nav__panel-close" aria-label="关闭菜单" onClick={closeMenu}>
+                <X aria-hidden="true" />
+              </button>
+            </div>
+            <div className="hs-mobile-bottom-nav__panel-body">
+              {openMenu === 'courses' && (
+                <div className="hs-mobile-bottom-nav__menu-list">
+                  <Link className="hs-mobile-bottom-nav__menu-item" to="/" onClick={closeMenu}>
+                    <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><BookOpen /></span>
+                    <span>全部系列课程首页</span>
                   </Link>
-                ))}
-                <div className="hs-mobile-bottom-nav__section-label">Codex 系列小册</div>
-                {memberCourseItems.map((item) => (
-                  <Link key={item.href} className="hs-mobile-bottom-nav__menu-item" to={item.href} onClick={closeMenu}>
-                    <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true">{item.icon}</span>
-                    <span>{item.label}</span>
-                  </Link>
-                ))}
-              </div>
-            )}
+                  <div className="hs-mobile-bottom-nav__section-label">免费教程库</div>
+                  {freeTutorialItems.map((item) => (
+                    <Link key={item.href} className="hs-mobile-bottom-nav__menu-item" to={item.href} onClick={closeMenu}>
+                      <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true">{item.icon}</span>
+                      <span>{item.label}</span>
+                      {item.badge && <em className="hs-mobile-bottom-nav__badge">{item.badge}</em>}
+                    </Link>
+                  ))}
+                  <div className="hs-mobile-bottom-nav__section-label">Codex 系列小册</div>
+                  {memberCourseItems.map((item) => (
+                    <Link key={item.href} className="hs-mobile-bottom-nav__menu-item" to={item.href} onClick={closeMenu}>
+                      <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true">{item.icon}</span>
+                      <span>{item.label}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
 
-            {openMenu === 'workshop' && renderMenuItems(workshopItems)}
-            {openMenu === 'resources' && renderMenuItems(resourceItems)}
+              {openMenu === 'workshop' && renderMenuItems(workshopItems)}
+              {openMenu === 'resources' && renderMenuItems(resourceItems)}
 
-            {openMenu === 'account' && (
-              <div className="hs-mobile-bottom-nav__account-menu">
-                <div className="hs-mobile-bottom-nav__account-identity">
-                  {currentUser ? (
-                    <>
-                      <CommunityAvatar className="hs-mobile-bottom-nav__account-avatar" user={currentUser} />
+              {openMenu === 'account' && (
+                <div className="hs-mobile-bottom-nav__account-menu">
+                  <div className="hs-mobile-bottom-nav__account-identity">
+                    {currentUser ? (
+                      <>
+                        <CommunityAvatar className="hs-mobile-bottom-nav__account-avatar" user={currentUser} />
+                        <span>
+                          <strong>{communityDisplayName(currentUser)}</strong>
+                          <small>{currentUser.email || '已登录'}</small>
+                        </span>
+                      </>
+                    ) : (
                       <span>
-                        <strong>{communityDisplayName(currentUser)}</strong>
-                        <small>{currentUser.email || '已登录'}</small>
+                        <strong>未登录</strong>
+                        <small>登录后同步学习记录与会员权益</small>
                       </span>
+                    )}
+                  </div>
+
+                  <Link className="hs-mobile-bottom-nav__menu-item" to="/membership/" onClick={closeMenu}>
+                    <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><Crown /></span>
+                    <span>永久会员服务</span>
+                  </Link>
+
+                  {authReady && currentUser ? (
+                    <>
+                      <Link className="hs-mobile-bottom-nav__menu-item" to="/account/" onClick={closeMenu}>
+                        <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><BookOpen /></span>
+                        <span>会员中心与学习历史</span>
+                      </Link>
+                      <Link className="hs-mobile-bottom-nav__menu-item" to="/profile/" onClick={closeMenu}>
+                        <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><UserRound /></span>
+                        <span>个人资料</span>
+                      </Link>
+                      <Link className="hs-mobile-bottom-nav__menu-item" to="/community/mine/?tab=favorites" onClick={closeMenu}>
+                        <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><Bookmark /></span>
+                        <span>我的收藏</span>
+                      </Link>
+                      <Link className="hs-mobile-bottom-nav__menu-item" to="/community/mine/?tab=posts" onClick={closeMenu}>
+                        <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><FileText /></span>
+                        <span>我的帖子</span>
+                      </Link>
+                      <Link className="hs-mobile-bottom-nav__menu-item" to="/community/mine/?tab=comments" onClick={closeMenu}>
+                        <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><MessageCircle /></span>
+                        <span>我的评论</span>
+                      </Link>
                     </>
                   ) : (
-                    <span>
-                      <strong>我的 HackStart</strong>
-                      <small>登录后同步学习记录与会员权益</small>
-                    </span>
+                    <Link className="hs-mobile-bottom-nav__menu-item" to={loginHref} onClick={closeMenu}>
+                      <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><LogIn /></span>
+                      <span>登录 / 注册</span>
+                      <span className="hs-mobile-bottom-nav__external" aria-hidden="true">↗</span>
+                    </Link>
+                  )}
+
+                  <Link className="hs-mobile-bottom-nav__menu-item" to="/qrcode" onClick={closeMenu}>
+                    <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><UsersRound /></span>
+                    <span>技术交流群 & 远程协助</span>
+                  </Link>
+
+                  {currentUser && (
+                    <button
+                      type="button"
+                      className="hs-mobile-bottom-nav__menu-item hs-mobile-bottom-nav__menu-item--danger"
+                      onClick={() => void handleLogout()}>
+                      <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><LogOut /></span>
+                      <span>退出登录</span>
+                    </button>
                   )}
                 </div>
-
-                <Link className="hs-mobile-bottom-nav__menu-item" to="/membership/" onClick={closeMenu}>
-                  <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><Crown /></span>
-                  <span>永久会员服务</span>
-                </Link>
-
-                {authReady && currentUser ? (
-                  <>
-                    <Link className="hs-mobile-bottom-nav__menu-item" to="/account/" onClick={closeMenu}>
-                      <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><BookOpen /></span>
-                      <span>会员中心与学习历史</span>
-                    </Link>
-                    <Link className="hs-mobile-bottom-nav__menu-item" to="/profile/" onClick={closeMenu}>
-                      <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><UserRound /></span>
-                      <span>个人资料</span>
-                    </Link>
-                    <Link className="hs-mobile-bottom-nav__menu-item" to="/community/mine/?tab=favorites" onClick={closeMenu}>
-                      <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><Bookmark /></span>
-                      <span>我的收藏</span>
-                    </Link>
-                    <Link className="hs-mobile-bottom-nav__menu-item" to="/community/mine/?tab=posts" onClick={closeMenu}>
-                      <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><FileText /></span>
-                      <span>我的帖子</span>
-                    </Link>
-                    <Link className="hs-mobile-bottom-nav__menu-item" to="/community/mine/?tab=comments" onClick={closeMenu}>
-                      <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><MessageCircle /></span>
-                      <span>我的评论</span>
-                    </Link>
-                  </>
-                ) : (
-                  <Link className="hs-mobile-bottom-nav__menu-item" to={loginHref} onClick={closeMenu}>
-                    <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><LogIn /></span>
-                    <span>登录 / 注册</span>
-                    <span className="hs-mobile-bottom-nav__external" aria-hidden="true">↗</span>
-                  </Link>
-                )}
-
-                <Link className="hs-mobile-bottom-nav__menu-item" to="/qrcode" onClick={closeMenu}>
-                  <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><UsersRound /></span>
-                  <span>技术交流群 & 远程协助</span>
-                </Link>
-
-                <button
-                  type="button"
-                  className="hs-mobile-bottom-nav__menu-item"
-                  onClick={() => {
-                    setColorMode(nextColorMode);
-                    closeMenu();
-                  }}>
-                  <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true">{colorMode === 'dark' ? <Sun /> : <Moon />}</span>
-                  <span>切换{colorMode === 'dark' ? '亮色' : '暗色'}主题</span>
-                </button>
-
-                {currentUser && (
-                  <button
-                    type="button"
-                    className="hs-mobile-bottom-nav__menu-item hs-mobile-bottom-nav__menu-item--danger"
-                    onClick={() => void handleLogout()}>
-                    <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><LogOut /></span>
-                    <span>退出登录</span>
-                  </button>
-                )}
-              </div>
-            )}
+              )}
+            </div>
           </div>
         )}
 

@@ -35,9 +35,9 @@ function Overview() {
     <section className={styles.status}><div><h2>{membership?.active ? '永久会员有效' : membership?.member ? '永久会员' : '尚未开通会员'}</h2><p>{membership?.active ? '永久有效 · 可阅读全部会员课程与后续更新' : 'HackStart 永久会员'}</p></div><Link className={styles.primary} to="/membership/">{membership?.active ? '查看权益' : '开通永久会员'}<ArrowUpRight size={16} /></Link></section>
     <h2 className={styles.sectionTitle}>会员课程</h2>
     <div className={styles.courseList}>
-      {courses.filter(course => course.access_mode === 'member').map(course => (
+      {courses.filter(course => course.access_mode === 'member' && course.docs_path !== 'workshops').map(course => (
         <Link className={styles.course} key={course.code} to={`/docs/${course.docs_path}/intro/`}>
-          {course.cover_url && <img src={course.cover_url} alt="" />}
+          {course.cover_url && !course.cover_url.includes('hackstart.jpeg') && <img src={course.cover_url} alt="" />}
           <div className={styles.courseCopy}>
             <h3>{course.title}</h3>
             <p>{course.summary || `${course.chapter_count} 个章节`}</p>

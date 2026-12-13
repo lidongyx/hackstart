@@ -55,49 +55,47 @@
   margin-top: 28px;
 }
 
-.primaryButton,
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  border: 0;
+  border-radius: var(--hs-radius-sm);
+  padding: 0 20px;
+  background: var(--hs-btn-primary-bg);
+  color: var(--hs-btn-primary-fg);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.16s var(--hs-ease);
+}
+
+.primaryButton:hover {
+  background: var(--hs-btn-primary-hover-bg);
+  color: var(--hs-btn-primary-fg);
+  text-decoration: none;
+}
+
 .secondaryButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   height: 42px;
+  border: 1px solid var(--hs-line-strong);
   border-radius: var(--hs-radius-sm);
   padding: 0 20px;
+  background: var(--hs-surface-strong);
+  color: var(--hs-text);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.16s var(--hs-ease);
-}
-
-.primaryButton {
-  border: 0;
-  background: var(--hs-ink);
-  color: #ffffff;
-}
-
-[data-theme='dark'] .primaryButton {
-  background: #ffffff;
-  color: #090a0f;
-}
-
-.primaryButton:hover {
-  opacity: 0.9;
-  color: #ffffff;
-  text-decoration: none;
-}
-
-[data-theme='dark'] .primaryButton:hover {
-  color: #090a0f;
-}
-
-.secondaryButton {
-  border: 1px solid var(--hs-line-strong);
-  background: var(--hs-surface-strong);
-  color: var(--hs-text);
+  transition: border-color 0.16s var(--hs-ease), color 0.16s var(--hs-ease), background-color 0.16s var(--hs-ease);
 }
 
 .secondaryButton:hover {
   border-color: var(--hs-primary);
+  background: var(--hs-primary-soft);
   color: var(--hs-primary);
   text-decoration: none;
 }

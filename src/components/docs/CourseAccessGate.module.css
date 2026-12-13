@@ -1,6 +1,6 @@
 .gate {
   display: flex;
-  min-height: 420px;
+  min-height: 430px;
   align-items: center;
   justify-content: center;
   flex-direction: column;
@@ -14,20 +14,32 @@
 }
 
 .gate > svg {
-  width: 32px;
-  height: 32px;
-  margin-bottom: 18px;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 16px;
   color: var(--hs-primary);
   stroke-width: 1.75;
 }
 
 .gate p {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--hs-primary);
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
+}
+
+.subjectPill {
+  max-width: 520px;
+  margin-bottom: 12px;
+  padding: 5px 14px;
+  border: 1px solid var(--hs-line);
+  border-radius: 999px;
+  background: var(--hs-bg);
+  color: var(--hs-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .gate h1 {
@@ -38,7 +50,7 @@
 }
 
 .gate span {
-  max-width: 460px;
+  max-width: 480px;
   color: var(--hs-muted);
   font-size: 14.5px;
   line-height: 1.75;
@@ -50,68 +62,65 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 26px;
 }
 
-.primaryAction,
-.gate a,
-.gate button {
+.primaryAction {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
   height: 42px;
-  border: 0;
+  border: 1px solid transparent;
   border-radius: var(--hs-radius-sm);
   padding: 0 22px;
-  background: var(--hs-ink);
-  color: #ffffff;
+  background: var(--hs-btn-primary-bg);
+  color: var(--hs-btn-primary-fg);
   font: inherit;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: opacity 0.16s var(--hs-ease), border-color 0.16s var(--hs-ease), color 0.16s var(--hs-ease);
+  transition: background-color 0.16s var(--hs-ease);
 }
 
-[data-theme='dark'] .primaryAction,
-[data-theme='dark'] .gate a,
-[data-theme='dark'] .gate button {
-  background: #ffffff;
-  color: #090a0f;
-}
-
-.primaryAction:hover,
-.gate a:hover,
-.gate button:hover {
-  opacity: 0.9;
-  color: #ffffff;
+.primaryAction:hover {
+  background: var(--hs-btn-primary-hover-bg);
+  color: var(--hs-btn-primary-fg);
   text-decoration: none;
 }
 
-[data-theme='dark'] .primaryAction:hover,
-[data-theme='dark'] .gate a:hover,
-[data-theme='dark'] .gate button:hover {
-  color: #090a0f;
-}
-
 .secondaryAction {
-  border: 1px solid var(--hs-line-strong) !important;
-  background: var(--hs-surface-strong) !important;
-  color: var(--hs-text) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 42px;
+  border: 1px solid var(--hs-line-strong);
+  border-radius: var(--hs-radius-sm);
+  padding: 0 20px;
+  background: var(--hs-surface-strong);
+  color: var(--hs-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.16s var(--hs-ease), color 0.16s var(--hs-ease), background-color 0.16s var(--hs-ease);
 }
 
 .secondaryAction:hover {
-  border-color: var(--hs-primary) !important;
-  color: var(--hs-primary) !important;
-  opacity: 1 !important;
+  border-color: var(--hs-primary);
+  background: var(--hs-primary-soft);
+  color: var(--hs-primary);
+  text-decoration: none;
 }
 
 .highlights {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 16px;
+  gap: 8px 18px;
   margin-top: 18px;
   color: var(--hs-muted);
   font-size: 13px;

@@ -56,6 +56,48 @@ export type WorkshopResult = {
 export type WorkshopState = {items: Workshop[]; status: 'loading' | 'ready' | 'error'; error?: string; retry: () => void};
 type WorkshopLoadState = Omit<WorkshopState, 'retry'>;
 
+const BUILTIN_WORKSHOP_COVERS: Record<string, string> = {
+  'codex-office-brief': '/img/workshops/codex-office-brief.jpg',
+  'gpt-image-visual-kit': '/img/workshops/gpt-image-visual-kit.jpg',
+  'feishu-data-dashboard': '/img/workshops/feishu-data-dashboard.jpg',
+  'remotion-hyperframes-video': '/img/workshops/remotion-hyperframes-video.jpg',
+  'cross-border-listing': '/img/workshops/cross-border-listing.jpg',
+};
+
+const WORKSHOP_ACCENTS = ['#2563eb', '#7c3aed', '#0d9488', '#ea580c', '#0284c7'] as const;
+
+export function isGenericWorkshopCover(value?: string): boolean {
+  const normalized = String(value || '').trim().toLowerCase();
+  if (!normalized) return true;
+  return (
+    normalized.includes('hackstart.jpeg') ||
+    normalized.includes('hackstart.jpg') ||
+    normalized.includes('hackstart-mark') ||
+    normalized.endsWith('/favicon.jpg') ||
+    normalized.endsWith('/favicon.ico')
+  );
+}
+
+export function resolveWorkshopCover(
+  workshop: Pick<Workshop, 'code' | 'cover_url'>,
+  hackadminBase: string,
+): string {
+  const raw = String(workshop.cover_url || '').trim();
+  if (raw && !isGenericWorkshopCover(raw)) {
+    if (raw.startsWith('/img/')) return raw;
+    return workshopAssetURL(hackadminBase, raw);
+  }
+  return BUILTIN_WORKSHOP_COVERS[workshop.code] || '';
+}
+
+export function formatWorkshopNumber(index: number): string {
+  return String(Math.max(1, index + 1)).padStart(2, '0');
+}
+
+export function workshopAccentColor(index: number): string {
+  return WORKSHOP_ACCENTS[index % WORKSHOP_ACCENTS.length];
+}
+
 export function useWorkshopApi() {
   const {siteConfig} = useDocusaurusContext();
   const apiBase = String(siteConfig.customFields?.hackstartWorkshopApiBaseUrl || 'https://hackadmin.hackweek.org/api/hackstart').replace(/\/$/, '');
@@ -105,31 +147,110 @@ function fetchWorkshopsCached(apiBase: string, force = false): Promise<Workshop[
   return workshopsInFlight;
 }
 
+export const fallbackWorkshops: readonly Workshop[] = [
+  {
+    id: 1,
+    site_code: 'hackstart',
+    code: 'codex-office-brief',
+    category: '办公效率',
+    title: '用 Codex 把杂乱资料变成工作简报',
+    docs_path: 'workshops/codex-office-brief',
+    cover_url: '/img/workshops/codex-office-brief.jpg',
+    summary: '用一组脱敏资料完成重点提炼、行动项和待确认问题。',
+    description: '',
+    difficulty: '入门',
+    difficulty_score: 1,
+    estimated_minutes: 90,
+    position: 10,
+    published: true,
+  },
+  {
+    id: 2,
+    site_code: 'hackstart',
+    code: 'gpt-image-visual-kit',
+    category: '内容视觉',
+    title: '用 Codex + GPT Image 2.5 做视觉素材包',
+    docs_path: 'workshops/gpt-image-visual-kit',
+    cover_url: '/img/workshops/gpt-image-visual-kit.jpg',
+    summary: '从视觉 brief 开始，完成一套可用于内容运营或商品展示的多尺寸图片。',
+    description: '',
+    difficulty: '入门',
+    difficulty_score: 2,
+    estimated_minutes: 120,
+    position: 20,
+    published: true,
+  },
+  {
+    id: 3,
+    site_code: 'hackstart',
+    code: 'feishu-data-dashboard',
+    category: '数据运营',
+    title: '用 Codex + 飞书做一页数据可视化',
+    docs_path: 'workshops/feishu-data-dashboard',
+    cover_url: '/img/workshops/feishu-data-dashboard.jpg',
+    summary: '把一份小型业务数据整理成飞书里可读、可复查、能推动行动的一页报告。',
+    description: '',
+    difficulty: '入门',
+    difficulty_score: 2,
+    estimated_minutes: 120,
+    position: 30,
+    published: true,
+  },
+  {
+    id: 4,
+    site_code: 'hackstart',
+    code: 'remotion-hyperframes-video',
+    category: '视频创作',
+    title: '用 Codex + Remotion + HyperFrames 生成短视频',
+    docs_path: 'workshops/remotion-hyperframes-video',
+    cover_url: '/img/workshops/remotion-hyperframes-video.jpg',
+    summary: '从脚本和素材清单开始，完成一条可复查、可重复渲染的 30-60 秒短视频。',
+    description: '',
+    difficulty: '进阶',
+    difficulty_score: 3,
+    estimated_minutes: 180,
+    position: 40,
+    published: true,
+  },
+  {
+    id: 5,
+    site_code: 'hackstart',
+    code: 'cross-border-listing',
+    category: '外贸运营',
+    title: '用 Codex 做一份外贸产品上架包',
+    docs_path: 'workshops/cross-border-listing',
+    cover_url: '/img/workshops/cross-border-listing.jpg',
+    summary: '把一份产品资料整理成中英双语页面文案、询盘回复和跟进表。',
+    description: '',
+    difficulty: '入门',
+    difficulty_score: 2,
+    estimated_minutes: 120,
+    position: 50,
+    published: true,
+  },
+];
+
 export function usePublicWorkshops(): WorkshopState {
   const {apiBase} = useWorkshopApi();
   const hasWarmCache = Boolean(cachedWorkshopsList && cachedWorkshopsUrl === apiBase && Date.now() - cachedWorkshopsAt < WORKSHOPS_CACHE_TTL_MS);
   const [state, setState] = useState<WorkshopLoadState>({
-    items: hasWarmCache ? cachedWorkshopsList! : [],
-    status: hasWarmCache ? 'ready' : 'loading',
+    items: hasWarmCache ? cachedWorkshopsList! : [...fallbackWorkshops],
+    status: 'ready',
   });
   const [reloadKey, setReloadKey] = useState(0);
   useEffect(() => {
     let mounted = true;
     const force = reloadKey > 0;
-    if (force || !cachedWorkshopsList || cachedWorkshopsUrl !== apiBase || Date.now() - cachedWorkshopsAt >= WORKSHOPS_CACHE_TTL_MS) {
-      setState((current) => ({...current, status: 'loading'}));
-    }
     fetchWorkshopsCached(apiBase, force)
       .then((items) => {
-        if (mounted) setState({items, status: 'ready'});
+        if (mounted && items.length > 0) setState({items, status: 'ready'});
       })
-      .catch((error: unknown) => {
+      .catch(() => {
         if (mounted) {
-          setState({
-            items: [],
-            status: 'error',
-            error: error instanceof Error ? error.message : '读取 Workshop 失败',
-          });
+          setState((current) => ({
+            items: current.items.length ? current.items : [...fallbackWorkshops],
+            status: 'ready',
+          }));
         }
       });
     return () => {

@@ -8,6 +8,7 @@ export type BookDefinition = {
   category: string;
   categoryKey: 'foundation' | 'creation' | 'interaction';
   position: number;
+  chapterCount: number;
   accessMode: BookAccessMode;
 };
 
@@ -20,6 +21,7 @@ export const bookCatalog: readonly BookDefinition[] = [
     category: '入门与基础',
     categoryKey: 'foundation',
     position: 1,
+    chapterCount: 65,
     accessMode: 'member',
   },
   {
@@ -30,6 +32,7 @@ export const bookCatalog: readonly BookDefinition[] = [
     category: '入门与基础',
     categoryKey: 'foundation',
     position: 2,
+    chapterCount: 56,
     accessMode: 'member',
   },
   {
@@ -40,6 +43,7 @@ export const bookCatalog: readonly BookDefinition[] = [
     category: '入门与基础',
     categoryKey: 'foundation',
     position: 3,
+    chapterCount: 56,
     accessMode: 'member',
   },
   {
@@ -50,6 +54,7 @@ export const bookCatalog: readonly BookDefinition[] = [
     category: '内容创作',
     categoryKey: 'creation',
     position: 4,
+    chapterCount: 56,
     accessMode: 'member',
   },
   {
@@ -60,6 +65,7 @@ export const bookCatalog: readonly BookDefinition[] = [
     category: '内容创作',
     categoryKey: 'creation',
     position: 5,
+    chapterCount: 56,
     accessMode: 'member',
   },
   {
@@ -70,6 +76,7 @@ export const bookCatalog: readonly BookDefinition[] = [
     category: '内容创作',
     categoryKey: 'creation',
     position: 6,
+    chapterCount: 56,
     accessMode: 'member',
   },
   {
@@ -80,6 +87,7 @@ export const bookCatalog: readonly BookDefinition[] = [
     category: '空间与互动',
     categoryKey: 'interaction',
     position: 7,
+    chapterCount: 56,
     accessMode: 'member',
   },
   {
@@ -90,6 +98,7 @@ export const bookCatalog: readonly BookDefinition[] = [
     category: '空间与互动',
     categoryKey: 'interaction',
     position: 8,
+    chapterCount: 56,
     accessMode: 'member',
   },
 ];

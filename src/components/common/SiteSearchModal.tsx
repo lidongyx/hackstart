@@ -56,6 +56,21 @@ function scoreItem(item: SearchItem, terms: string[]): number {
   return score;
 }
 
+function highlightText(text: string, query: string): ReactNode {
+  const terms = query
+    .trim()
+    .split(/\s+/)
+    .filter((term) => term.length > 0)
+    .sort((a, b) => b.length - a.length);
+  if (!terms.length) return text;
+  const escaped = terms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const pattern = new RegExp(`(${escaped.join('|')})`, 'gi');
+  const parts = text.split(pattern);
+  return parts.map((part, index) =>
+    index % 2 === 1 ? <mark key={index} className={styles.highlight}>{part}</mark> : part,
+  );
+}
+
 export default function SiteSearchModal(): ReactNode {
   const history = useHistory();
   const [open, setOpen] = useState(false);
@@ -64,6 +79,7 @@ export default function SiteSearchModal(): ReactNode {
   const [loading, setLoading] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const onOpen = () => setOpen(true);
@@ -84,7 +100,9 @@ export default function SiteSearchModal(): ReactNode {
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     window.requestAnimationFrame(() => inputRef.current?.focus());
     if (!cachedIndex) {
       setLoading(true);
@@ -93,6 +111,9 @@ export default function SiteSearchModal(): ReactNode {
         .catch(() => setItems([]))
         .finally(() => setLoading(false));
     }
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
   }, [open]);
 
   const results = useMemo(() => {
@@ -110,6 +131,12 @@ export default function SiteSearchModal(): ReactNode {
   useEffect(() => {
     setActiveIndex(0);
   }, [query, open]);
+
+  useEffect(() => {
+    if (!open || !resultsRef.current) return;
+    const activeEl = resultsRef.current.querySelector<HTMLElement>('[aria-selected="true"]');
+    activeEl?.scrollIntoView({block: 'nearest'});
+  }, [activeIndex, open]);
 
   if (!open) return null;
 
@@ -176,7 +203,7 @@ export default function SiteSearchModal(): ReactNode {
           </div>
         )}
 
-        <div className={styles.results} role="listbox">
+        <div className={styles.results} role="listbox" ref={resultsRef}>
           {loading && <div className={styles.state}>正在准备全站索引...</div>}
           {!loading && results.length === 0 && (
             <div className={styles.state}>没有找到与 “{query}” 匹配的课程或文档，试试缩短关键词。</div>
@@ -194,7 +221,7 @@ export default function SiteSearchModal(): ReactNode {
                 {item.a === 'member' ? <Crown /> : item.p.startsWith('/docs/') ? <FileText /> : <BookOpen />}
               </span>
               <span className={styles.resultCopy}>
-                <strong>{item.t}</strong>
+                <strong>{highlightText(item.t, query)}</strong>
                 <small>
                   {item.s}
                   {item.c ? ` · ${item.c}` : ''}
@@ -208,7 +235,7 @@ export default function SiteSearchModal(): ReactNode {
         </div>
 
         <footer className={styles.footer}>
-          <span>共索引 {items.length} 条课程、文档与页面</span>
+          <span>{loading ? '正在加载全站索引…' : `共索引 ${items.length} 条课程、文档与页面`}</span>
           <span className={styles.shortcuts}>↑↓ 选择 · Enter 打开 · Esc 关闭</span>
         </footer>
       </div>

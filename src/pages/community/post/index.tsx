@@ -97,9 +97,13 @@ export default function CommunityPostPage(): ReactNode {
   }
 
   async function copyLink() {
-    await navigator.clipboard?.writeText(window.location.href);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    try {
+      await navigator.clipboard?.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Ignore clipboard failures in restricted contexts.
+    }
   }
 
   async function submitComment(event: React.FormEvent) {
@@ -170,7 +174,7 @@ export default function CommunityPostPage(): ReactNode {
                 </div>
               </form>
             ) : (
-              <p className={styles.postLoginHint}>登录后参与讨论。<a href={loginHref}>立即登录</a></p>
+              <p className={styles.postLoginHint}>登录后参与讨论。<Link to={loginHref}>立即登录</Link></p>
             )}
           </section>
         </article>}

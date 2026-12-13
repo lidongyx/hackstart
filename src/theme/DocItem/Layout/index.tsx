@@ -96,11 +96,16 @@ export default function DocItemLayout({children}: Props): ReactNode {
 
   useEffect(() => {
     if (!drawerOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setDrawerOpen(false);
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
   }, [drawerOpen]);
 
   if (metadata.id.startsWith('workshops/') && metadata.id !== 'workshops/intro') {
@@ -118,7 +123,7 @@ export default function DocItemLayout({children}: Props): ReactNode {
             <span>去提交任务打卡</span>
           </Link>
         </div>
-        <CourseAccessGate key={metadata.id}>
+        <CourseAccessGate key={metadata.id} subjectTitle={metadata.title}>
           <article className={styles.libraryArticle}>
             <DocItemContent>{children}</DocItemContent>
             <div className={styles.workshopBottomCta}>
@@ -194,7 +199,7 @@ export default function DocItemLayout({children}: Props): ReactNode {
         {isIntro || isPublicCourse ? (
           article
         ) : (
-          <CourseAccessGate key={metadata.id} course={course} courseStatus={courseStatus}>
+          <CourseAccessGate key={metadata.id} course={course} courseStatus={courseStatus} subjectTitle={`${config.label} · ${metadata.title}`}>
             {article}
           </CourseAccessGate>
         )}

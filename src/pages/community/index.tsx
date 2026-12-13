@@ -1,7 +1,7 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {useLocation} from '@docusaurus/router';
+import {useHistory, useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -101,15 +101,25 @@ async function prepareCommunityImage(file: File): Promise<File> {
 export default function CommunityPage(): React.ReactNode {
   const {siteConfig} = useDocusaurusContext();
   const {search} = useLocation();
-  const editId = Number(new URLSearchParams(search).get('edit'));
+  const history = useHistory();
+  const initialParams = new URLSearchParams(search);
+  const editId = Number(initialParams.get('edit'));
   const apiBase = String(siteConfig.customFields?.communityApiBaseUrl || '');
   const [topics, setTopics] = useState<Topic[]>([]);
   const [posts, setPosts] = useState<Post[]>([]);
   const [totalPosts, setTotalPosts] = useState(0);
-  const [selectedTopic, setSelectedTopic] = useState('');
-  const [query, setQuery] = useState('');
-  const [debouncedQuery, setDebouncedQuery] = useState('');
+  const [selectedTopic, setSelectedTopic] = useState(initialParams.get('topic') || '');
+  const [query, setQuery] = useState(initialParams.get('q') || '');
+  const [debouncedQuery, setDebouncedQuery] = useState((initialParams.get('q') || '').trim());
   const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    const nextTopic = new URLSearchParams(search).get('topic') || '';
+    if (nextTopic !== selectedTopic) {
+      setSelectedTopic(nextTopic);
+      setPage(1);
+    }
+  }, [search]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDebouncedQuery(query.trim()), 300);
@@ -201,12 +211,32 @@ export default function CommunityPage(): React.ReactNode {
 
   useEffect(() => {
     if (!editorOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') requestCloseEditor();
     };
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
   }, [editorOpen, hasUnsavedDraft, saving]);
+
+  useEffect(() => {
+    if (editorOpen && !topicId && topics.length > 0) {
+      setTopicId(topics[0].id);
+    }
+  }, [editorOpen, topicId, topics]);
+
+  function selectTopic(slug: string) {
+    setSelectedTopic(slug);
+    setPage(1);
+    const params = new URLSearchParams();
+    if (slug) params.set('topic', slug);
+    const next = params.toString();
+    history.push(next ? `/community/?${next}` : '/community/');
+  }
 
   const selectedTopicObject = useMemo(() => topics.find((topic) => topic.id === topicId), [topicId, topics]);
 
@@ -335,20 +365,37 @@ export default function CommunityPage(): React.ReactNode {
       <ResourceSidebar />
       <section className={styles.content}>
         <header className={styles.header}>
-          <span className={styles.headerLabel}><MessagesSquare />社区讨论</span>
-          {currentUser ? <button type="button" className={styles.primaryButton} onClick={openCreate}><Plus />发起讨论</button> : <a className={styles.secondaryButton} href={loginHref}>登录后发帖 <ArrowRight /></a>}
+          <div className={styles.headerCopy}>
+            <p className={styles.kicker}>HACKSTART COMMUNITY</p>
+            <h1 className={styles.headerLabel}><MessagesSquare aria-hidden="true" />社区讨论</h1>
+            <p className={styles.headerLead}>交流 Codex 实践心得、工作流方案、模型体验与工具技巧。</p>
+          </div>
+          {currentUser ? (
+            <button type="button" className={styles.primaryButton} onClick={openCreate}>
+              <Plus aria-hidden="true" />发起讨论
+            </button>
+          ) : (
+            <Link className={styles.primaryButton} to={loginHref}>
+              登录后发帖 <ArrowRight aria-hidden="true" />
+            </Link>
+          )}
         </header>
         <aside className={styles.topicRail}>
-          <button type="button" className={`${styles.topicItem} ${!selectedTopic ? styles.topicActive : ''}`} onClick={() => {setSelectedTopic(''); setPage(1);}}>全部讨论<span>{topics.reduce((total, topic) => total + topic.post_count, 0)}</span></button>
-          {topics.map((topic) => <button type="button" key={topic.id} className={`${styles.topicItem} ${selectedTopic === topic.slug ? styles.topicActive : ''}`} onClick={() => {setSelectedTopic(topic.slug); setPage(1);}}><i style={{background: topic.color}} />{topic.name}<span>{topic.post_count}</span></button>)}
+          <button type="button" className={`${styles.topicItem} ${!selectedTopic ? styles.topicActive : ''}`} onClick={() => selectTopic('')}>全部讨论<span>{topics.reduce((total, topic) => total + topic.post_count, 0)}</span></button>
+          {topics.map((topic) => <button type="button" key={topic.id} className={`${styles.topicItem} ${selectedTopic === topic.slug ? styles.topicActive : ''}`} onClick={() => selectTopic(topic.slug)}><i style={{background: topic.color}} />{topic.name}<span>{topic.post_count}</span></button>)}
           <div className={styles.topicNote}>话题由管理员维护，发帖时只能选择已启用主题。</div>
         </aside>
         <div className={styles.layout}>
           <section className={styles.feed}>
             <div className={styles.feedToolbar}>
               <label className={styles.search}>
-                <Search />
-                <input value={query} onChange={(event) => {setQuery(event.target.value); setPage(1);}} placeholder="搜索帖子、作者或正文" />
+                <Search aria-hidden="true" />
+                <input value={query} onChange={(event) => {setQuery(event.target.value); setPage(1);}} placeholder="搜索帖子、作者或正文" aria-label="搜索帖子、作者或正文" />
+                {query && (
+                  <button type="button" className={styles.searchClear} aria-label="清空搜索" onClick={() => {setQuery(''); setPage(1);}}>
+                    <X aria-hidden="true" />
+                  </button>
+                )}
               </label>
               <span>{loading ? '正在加载' : `共 ${totalPosts} 条讨论`}</span>
             </div>

@@ -3,7 +3,18 @@ import Link from '@docusaurus/Link';
 import {CheckCircle2, Circle, ImagePlus, LockKeyhole, LogIn, LoaderCircle, RefreshCw, Save, Trash2, Upload, Wrench} from 'lucide-react';
 
 import {getSub2ApiToken} from '@site/src/lib/sub2api-auth';
-import {deleteHackstartWorkshopScreenshot, fetchHackstartWorkshops, saveHackstartWorkshopSubmission, uploadHackstartWorkshopScreenshot, useWorkshopApi, useWorkshopSelection, type Workshop, type WorkshopTask} from '@site/src/lib/workshops';
+import {
+  deleteHackstartWorkshopScreenshot,
+  fetchHackstartWorkshops,
+  formatWorkshopNumber,
+  saveHackstartWorkshopSubmission,
+  uploadHackstartWorkshopScreenshot,
+  useWorkshopApi,
+  useWorkshopSelection,
+  workshopDocsURL,
+  type Workshop,
+  type WorkshopTask,
+} from '@site/src/lib/workshops';
 import PrivateWorkshopImage from './PrivateWorkshopImage';
 import WorkshopTabs from './WorkshopTabs';
 import styles from './styles.module.css';
@@ -61,7 +72,8 @@ export default function WorkshopCheckin(): React.ReactNode {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [lightbox]);
 
-  const workshop = items.find((item) => item.code === selectedCode) || items[0];
+  const workshopIndex = Math.max(0, items.findIndex((item) => item.code === selectedCode));
+  const workshop = items[workshopIndex] || items[0];
   const task: WorkshopTask | undefined = workshop?.tasks?.[0];
   const submission = task?.submission;
   const trimmedLen = content.trim().length;
@@ -114,16 +126,16 @@ export default function WorkshopCheckin(): React.ReactNode {
     {notice && <p className={styles.success} role="status"><CheckCircle2 />{notice}</p>}
     {error && <p className={styles.error} role="alert">{error}</p>}
     {state === 'loading' && <section className={styles.state}><LoaderCircle className={styles.spin} /><strong>正在读取 Workshop 任务</strong><span>请稍候。</span></section>}
-    {state === 'anonymous' && <section className={styles.state}><LogIn /><strong>登录后查看任务</strong><span>登录并开通 HackStart 永久会员后，可以提交 Workshop 打卡。</span><a href={loginHref}>登录 / 注册</a></section>}
+    {state === 'anonymous' && <section className={styles.state}><LogIn /><strong>登录后查看任务</strong><span>登录并开通 HackStart 永久会员后，可以提交 Workshop 打卡。</span><Link to={loginHref}>登录 / 注册</Link></section>}
     {state === 'forbidden' && <section className={styles.state}><LockKeyhole /><strong>需要 HackStart 永久会员</strong><span>会员可以阅读专属课程、完成任务并把成果公开到社区。</span><Link to="/membership/">了解永久会员</Link></section>}
     {state === 'error' && <section className={styles.state}><RefreshCw /><strong>任务服务暂时不可用</strong><button type="button" onClick={() => void load()}><RefreshCw />重新加载</button></section>}
     {state === 'ready' && !task && <section className={styles.state}><Wrench /><strong>这个 Workshop 还没有主任务</strong><span>请从 Workshop 目录选择其他任务，或等待管理员发布。</span></section>}
     {state === 'ready' && task && workshop && (
       <article className={styles.task}>
         <header className={styles.taskHeader}>
-          <span className={styles.taskNumber}>{String(workshop.position || 1).padStart(2, '0')}</span>
+          <span className={styles.taskNumber}>{formatWorkshopNumber(workshopIndex)}</span>
           <div>
-            <small>{workshop.category || '通用'} · 约 {workshop.estimated_minutes || 60} 分钟</small>
+            <small>{workshop.category || '实战'} · {workshop.difficulty || '入门'} · 约 {workshop.estimated_minutes || 60} 分钟</small>
             <h1>{workshop.title}</h1>
             <p>{workshop.summary}</p>
           </div>
@@ -131,7 +143,7 @@ export default function WorkshopCheckin(): React.ReactNode {
         </header>
         <div className={styles.editor}>
           <p className={styles.instructions}>{task.instructions || '完成这个 Workshop 的实践，并记录过程、验证结果和复盘。'}</p>
-          {task.chapter_path && <Link className={styles.docLink} to={task.chapter_path}>打开对应文档 →</Link>}
+          <Link className={styles.docLink} to={task.chapter_path || workshopDocsURL(workshop.docs_path)}>打开对应实践指南 →</Link>
           <label className={styles.field}>
             <span className={styles.fieldHeader}>
               <span>打卡内容</span>

@@ -100,6 +100,17 @@ const config: Config = {
           routeBasePath: 'docs',
           sidebarPath: './sidebars.ts',
           remarkPlugins: [secureMemberDocRemarkPlugin],
+          async sidebarItemsGenerator({defaultSidebarItemsGenerator, ...args}) {
+            const items = await defaultSidebarItemsGenerator(args);
+            const itemRank = (item: (typeof items)[number]) => {
+              if (item.type === 'doc') {
+                if (item.id.endsWith('/intro') || item.id === 'intro') return 0;
+                if (item.id.endsWith('/info') || item.id === 'info') return 1;
+              }
+              return 2;
+            };
+            return [...items].sort((a, b) => itemRank(a) - itemRank(b));
+          },
         },
         blog: false,
         theme: {

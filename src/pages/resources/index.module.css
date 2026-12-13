@@ -123,14 +123,25 @@
 
 .subcategoryActive {
   border-color: transparent !important;
-  background: var(--hs-ink) !important;
-  color: #ffffff !important;
+  background: var(--hs-btn-primary-bg) !important;
+  color: var(--hs-btn-primary-fg) !important;
   font-weight: 600 !important;
 }
 
-[data-theme='dark'] .subcategoryActive {
-  background: #ffffff !important;
-  color: #090a0f !important;
+.expandToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-style: dashed !important;
+  border-color: var(--hs-primary-ring) !important;
+  background: var(--hs-primary-soft) !important;
+  color: var(--hs-primary) !important;
+  font-weight: 600 !important;
+}
+
+.expandToggle svg {
+  width: 14px;
+  height: 14px;
 }
 
 .categoryCount {
@@ -156,7 +167,7 @@
   height: 40px;
   border: 1px solid var(--hs-line-strong);
   border-radius: var(--hs-radius-sm);
-  padding: 0 12px;
+  padding: 0 10px 0 12px;
   background: var(--hs-surface-strong);
   color: var(--hs-muted);
   box-shadow: var(--hs-shadow-xs);
@@ -188,6 +199,29 @@
   color: var(--hs-muted);
 }
 
+.searchClear {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hs-muted);
+  cursor: pointer;
+  flex: none;
+}
+
+.searchClear:hover {
+  background: var(--hs-bg-subtle);
+  color: var(--hs-text);
+}
+
+.searchClear svg {
+  width: 14px;
+  height: 14px;
+}
+
 .sort {
   display: flex;
   align-items: center;
@@ -196,17 +230,41 @@
   font-size: 13px;
 }
 
+.selectWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.selectWrap svg {
+  position: absolute;
+  right: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--hs-muted);
+  pointer-events: none;
+}
+
 .sort select {
+  appearance: none;
+  -webkit-appearance: none;
   height: 40px;
   border: 1px solid var(--hs-line-strong);
   border-radius: var(--hs-radius-sm);
-  padding: 0 28px 0 12px;
+  padding: 0 32px 0 12px;
   background: var(--hs-surface-strong);
   color: var(--hs-text);
   font: inherit;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
+  box-shadow: var(--hs-shadow-xs);
+}
+
+.sort select:focus {
+  outline: none;
+  border-color: var(--hs-primary);
+  box-shadow: 0 0 0 3px var(--hs-primary-soft);
 }
 
 .count {

@@ -13,7 +13,20 @@ export type HackstartCourse = {
   group?: string;
   nav_group?: string;
   summary?: string;
+  chapter_count?: number;
 };
+
+export const PUBLIC_TUTORIAL_DOCS_PATHS = new Set([
+  'integration',
+  'usecase',
+  'plugin-skill-handbook',
+]);
+
+export function isPublicTutorialCourse(course: Pick<HackstartCourse, 'code' | 'docs_path'>): boolean {
+  const docsPath = String(course.docs_path || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+  const code = String(course.code || '').toLowerCase();
+  return PUBLIC_TUTORIAL_DOCS_PATHS.has(docsPath) || PUBLIC_TUTORIAL_DOCS_PATHS.has(code);
+}
 
 type CourseResponse = {
   items?: HackstartCourse[];
@@ -39,6 +52,7 @@ export const fallbackCourses: readonly HackstartCourse[] = bookCatalog.map((book
   group: book.category,
   nav_group: book.category,
   summary: book.summary,
+  chapter_count: book.chapterCount,
 }));
 
 function normalizedCourses(items: HackstartCourse[] | undefined) {
@@ -49,9 +63,17 @@ function normalizedCourses(items: HackstartCourse[] | undefined) {
     // should never appear in the member course library.
     const docsPath = item.docs_path.replace(/^\/+|\/+$/g, '').toLowerCase();
     if (item.code.toLowerCase() === 'workshop' || docsPath === 'workshop' || docsPath === 'workshops' || docsPath.startsWith('workshops/')) continue;
+    const catalog = bookCatalog.find((book) => book.code === item.code || book.docsPath === docsPath);
     byCode.set(item.code, {
       ...item,
+      docs_path: item.docs_path.replace(/^\/+|\/+$/g, ''),
       access_mode: defaultCourseAccessModes[item.code] || item.access_mode || 'member',
+      category: item.category || item.group || item.nav_group || catalog?.category,
+      group: item.group || catalog?.category,
+      nav_group: item.nav_group || catalog?.category,
+      summary: item.summary || catalog?.summary,
+      position: catalog ? catalog.position : (Number.isFinite(item.position) ? item.position + 100 : 999),
+      chapter_count: catalog ? catalog.chapterCount : item.chapter_count,
     });
   }
   for (const fallback of fallbackCourses) {

@@ -31,9 +31,9 @@ import {fetchCurrentSub2ApiUser, getStoredSub2ApiUser, subscribeToSub2ApiAuth, t
 const PUBLIC_TUTORIAL_PREFIXES = ['/docs/integration/', '/docs/usecase/', '/docs/plugin-skill-handbook/'];
 
 const tutorialItems = [
-  {label: 'API 接入指引', desc: '账号、Key、Codex 与编辑器配置', href: '/docs/integration/intro/', icon: Cable},
-  {label: 'Codex 官方与用户案例', desc: '110 篇真实场景与能力实践', href: '/docs/usecase/intro/', icon: Sparkles},
-  {label: '插件与技能实践小册', desc: '48 篇 MCP、插件与工作流指南', href: '/docs/plugin-skill-handbook/intro/', icon: Puzzle},
+  {label: 'API 接入指引', desc: '17 篇 · 账号、Key、Codex 与编辑器配置', href: '/docs/integration/intro/', icon: Cable},
+  {label: 'Codex 官方与用户案例', desc: '109 篇 · 真实场景与能力实践', href: '/docs/usecase/intro/', icon: Sparkles},
+  {label: '插件与技能实践小册', desc: '47 篇 · MCP、插件与工作流指南', href: '/docs/plugin-skill-handbook/intro/', icon: Puzzle},
 ];
 
 const primaryItems = [

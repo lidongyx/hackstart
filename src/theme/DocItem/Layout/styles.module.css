@@ -101,28 +101,19 @@
   height: 36px;
   padding: 0 14px;
   border-radius: var(--hs-radius-sm);
-  background: var(--hs-ink);
-  color: #ffffff;
+  background: var(--hs-btn-primary-bg);
+  color: var(--hs-btn-primary-fg);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: opacity 0.16s var(--hs-ease);
-}
-
-[data-theme='dark'] .workshopCheckinBtn {
-  background: #ffffff;
-  color: #090a0f;
+  transition: background-color 0.16s var(--hs-ease);
 }
 
 .workshopCheckinBtn:hover {
-  opacity: 0.9;
-  color: #ffffff;
+  background: var(--hs-btn-primary-hover-bg);
+  color: var(--hs-btn-primary-fg);
   text-decoration: none;
-}
-
-[data-theme='dark'] .workshopCheckinBtn:hover {
-  color: #090a0f;
 }
 
 .workshopCheckinBtn svg {

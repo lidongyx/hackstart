@@ -166,7 +166,7 @@ export default function MembershipPage(): ReactNode {
             <div className={styles.heroCopy}>
               <p className={styles.kicker}>HACKSTART 永久会员</p>
               <Heading as="h1">一次加入，把 Codex 学明白</Heading>
-              <p className={styles.lead}>全套 8 本实战小册（470+ 章节）、5 个真实办公与创作 Workshop，以及持续新增的实践案例，一次开通永久可读。</p>
+              <p className={styles.lead}>全套 8 本实战小册（457 节）、5 个真实办公与创作 Workshop，以及持续新增的实践案例，一次开通永久可读。</p>
               <div className={styles.heroPoints}>
                 <span><BookOpenText />8 套系统小册</span>
                 <span><Wrench />5 个实战 Workshop</span>
@@ -215,7 +215,7 @@ export default function MembershipPage(): ReactNode {
               <p>系统小册、实战工坊与社群支持全部打包，没有二次收费。</p>
             </div>
             <div className={styles.valueList}>
-              <div><BookOpenText /><span><strong>8 套 Codex 系列小册（470+ 节）</strong><small>覆盖零基础入门、知识库、办公自动化、视频剪辑/制作、图片生成、3D 建模与游戏开发。</small></span></div>
+              <div><BookOpenText /><span><strong>8 套 Codex 系列小册（457 节）</strong><small>覆盖零基础入门、知识库、办公自动化、视频剪辑/制作、图片生成、3D 建模与游戏开发。</small></span></div>
               <div><Wrench /><span><strong>5 个真实场景 Workshop 与打卡社区</strong><small>跟着步骤完成工作简报、跨境上新、飞书看板、视觉套件与 Remotion 视频并提交复盘。</small></span></div>
               <div><Crown /><span><strong>一次开通，永久反复阅读与更新</strong><small>无需按年续费，当前全部会员内容与后续新上架课程均直接解锁。</small></span></div>
               <div><MessageCircle /><span><strong>技术交流群与远程安装协助</strong><small>支持进入微信技术群交流使用心得，遇到环境与配置问题可获取协助。</small></span></div>
@@ -348,14 +348,14 @@ export default function MembershipPage(): ReactNode {
               </details>
               <details>
                 <summary>哪些内容是免费的，哪些需要永久会员？</summary>
-                <p>《API 接入指引》《Codex 官方案例》《插件与技能小册》共 176 篇教程以及资源导航、社区讨论完全免费开放；8 套系统小册与 5 个实战 Workshop 正文面向永久会员开放。</p>
+                <p>《API 接入指引》《Codex 官方案例》《插件与技能小册》共 173 篇教程以及资源导航、社区讨论完全免费开放；8 套系统小册与 5 个实战 Workshop 正文面向永久会员开放。</p>
               </details>
             </div>
           </section>
 
           <footer className={styles.footer}>
             <Link to="/docs/codexstart/intro/">先浏览课程目录</Link>
-            <span>课程目录与 176 篇公开教程免费阅读，会员正文开通即享。</span>
+            <span>课程目录与 173 篇公开教程免费阅读，会员正文开通即享。</span>
           </footer>
         </main>
       </div>

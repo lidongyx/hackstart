@@ -94,28 +94,19 @@
   height: 42px;
   padding: 0 18px;
   border-radius: var(--hs-radius-sm);
-  background: var(--hs-ink);
-  color: #ffffff;
+  background: var(--hs-btn-primary-bg);
+  color: var(--hs-btn-primary-fg);
   font-size: 13.5px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: opacity 0.16s var(--hs-ease);
-}
-
-[data-theme='dark'] .startBtn {
-  background: #ffffff;
-  color: #090a0f;
+  transition: background-color 0.16s var(--hs-ease);
 }
 
 .startBtn:hover {
-  opacity: 0.9;
-  color: #ffffff;
+  background: var(--hs-btn-primary-hover-bg);
+  color: var(--hs-btn-primary-fg);
   text-decoration: none;
-}
-
-[data-theme='dark'] .startBtn:hover {
-  color: #090a0f;
 }
 
 .startBtn svg {
@@ -209,6 +200,68 @@
   height: 13px;
 }
 
+.progressBarWrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: var(--hs-success);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.progressBarTrack {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--hs-bg-subtle);
+}
+
+.progressBarFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--hs-success);
+  transition: width 0.3s var(--hs-ease);
+}
+
+.groupJumpBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 24px;
+}
+
+.groupJumpChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 31px;
+  padding: 0 11px;
+  border: 1px solid var(--hs-line);
+  border-radius: 999px;
+  background: var(--hs-surface-strong);
+  color: var(--hs-text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.15s var(--hs-ease), color 0.15s var(--hs-ease), background-color 0.15s var(--hs-ease);
+}
+
+.groupJumpChip:hover {
+  border-color: var(--hs-primary-ring);
+  background: var(--hs-primary-soft);
+  color: var(--hs-primary);
+  text-decoration: none;
+}
+
+.groupJumpChip small {
+  color: var(--hs-muted);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+}
+
 .groups {
   display: flex;
   flex-direction: column;
@@ -217,6 +270,7 @@
 
 .group {
   min-width: 0;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 20px);
 }
 
 .groupTitle {
@@ -316,10 +370,11 @@
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.42;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .card p {

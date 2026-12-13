@@ -139,7 +139,7 @@
   }
 
   .bottom {
-    padding: 16px 20px 24px;
+    padding: 16px 20px calc(24px + env(safe-area-inset-bottom));
   }
 }
 

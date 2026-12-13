@@ -183,31 +183,21 @@
   border: 0;
   border-radius: var(--hs-radius-sm);
   padding: 0 16px;
-  background: var(--hs-ink);
-  color: #ffffff;
+  background: var(--hs-btn-primary-bg);
+  color: var(--hs-btn-primary-fg);
   font: inherit;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: opacity 0.16s var(--hs-ease);
-}
-
-[data-theme='dark'] .submitBtn,
-[data-theme='dark'] .continueBtn {
-  background: #ffffff;
-  color: #090a0f;
+  transition: background-color 0.16s var(--hs-ease);
 }
 
 .submitBtn:hover:not(:disabled),
 .continueBtn:hover {
-  opacity: 0.9;
-  color: #ffffff;
+  background: var(--hs-btn-primary-hover-bg);
+  color: var(--hs-btn-primary-fg);
   text-decoration: none;
-}
-
-[data-theme='dark'] .continueBtn:hover {
-  color: #090a0f;
 }
 
 .submitBtn:disabled {

@@ -147,9 +147,9 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
       const courses: CourseManifestRow[] = [];
       const nextSearchIndex: SearchIndexEntry[] = [
         {t: 'Codex 系列课程与小册目录', d: '按方向浏览 8 本 Codex 实战小册', s: '核心入口', p: '/', a: 'public'},
-        {t: 'API 接入指引', d: '账号、API Key、Codex 与编辑器插件接入教程', s: '免费教程', p: '/docs/integration/intro/', a: 'public'},
-        {t: 'Codex 官方教程与用户案例', d: '110 篇真实工作场景与能力主题教程', s: '免费教程', p: '/docs/usecase/intro/', a: 'public'},
-        {t: '插件与技能实践小册', d: '48 篇插件、技能、MCP 与常用工作流文档', s: '免费教程', p: '/docs/plugin-skill-handbook/intro/', a: 'public'},
+        {t: 'API 接入指引', d: '17 篇账号、API Key、Codex 与编辑器插件接入教程', s: '免费教程', p: '/docs/integration/intro/', a: 'public'},
+        {t: 'Codex 官方教程与用户案例', d: '109 篇真实工作场景与能力主题教程', s: '免费教程', p: '/docs/usecase/intro/', a: 'public'},
+        {t: '插件与技能实践小册', d: '47 篇插件、技能、MCP 与常用工作流文档', s: '免费教程', p: '/docs/plugin-skill-handbook/intro/', a: 'public'},
         {t: 'Workshop 实践工坊', d: '面向真实办公与运营场景的动手任务与打卡', s: '核心入口', p: '/workshop/', a: 'public'},
         {t: '资源导航 · Codex 案例', d: '精选 Codex 实战案例与工作流', s: '资源导航', p: '/resources/?category=modeling', a: 'public'},
         {t: '资源导航 · 精选技能 Skill Atlas', d: '可复用的开源技能、工具与中文 README', s: '资源导航', p: '/resources/?category=skills', a: 'public'},

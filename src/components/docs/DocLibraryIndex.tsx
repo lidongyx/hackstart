@@ -198,9 +198,29 @@ export default function DocLibraryIndex({section}: {section: DocLibrarySection})
         </div>
       </div>
 
+      {readCount > 0 && items.length > 0 && (
+        <div className={styles.progressBarWrap} aria-label={`学习进度 ${Math.round((readCount / items.length) * 100)}%`}>
+          <div className={styles.progressBarTrack}>
+            <div className={styles.progressBarFill} style={{width: `${Math.min(100, Math.round((readCount / items.length) * 100))}%`}} />
+          </div>
+          <span>{Math.round((readCount / items.length) * 100)}%</span>
+        </div>
+      )}
+
+      {!filter && groupedItems.length >= 3 && (
+        <nav className={styles.groupJumpBar} aria-label="快速跳转章节分组">
+          {groupedItems.map(([group, groupItems], idx) => (
+            <a key={group} href={`#group-${idx + 1}`} className={styles.groupJumpChip}>
+              <span>{group}</span>
+              <small>{groupItems.length}</small>
+            </a>
+          ))}
+        </nav>
+      )}
+
       <section className={styles.groups} aria-live="polite">
-        {groupedItems.map(([group, groupItems]) => (
-          <section className={styles.group} key={group}>
+        {groupedItems.map(([group, groupItems], idx) => (
+          <section className={styles.group} id={`group-${idx + 1}`} key={group}>
             <h2 className={styles.groupTitle}>
               <span>{group}</span>
               <small>{groupItems.length} 节</small>

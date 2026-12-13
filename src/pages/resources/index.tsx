@@ -3,7 +3,7 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {useHistory, useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
-import {ArrowUpRight, AtSign, Crown, GitBranch, Search, X} from 'lucide-react';
+import {ArrowUpRight, AtSign, ChevronDown, ChevronUp, GitBranch, Search, X} from 'lucide-react';
 
 import {
   categories,
@@ -111,6 +111,7 @@ export default function Home(): React.ReactNode {
   const [page, setPage] = useState(1);
   const [items, setItems] = useState<Resource[]>(resourcesApiUrl ? [] : seedResources);
   const [skillCategories, setSkillCategories] = useState<SkillCategory[]>([]);
+  const [skillsExpanded, setSkillsExpanded] = useState(false);
   const [total, setTotal] = useState(resourcesApiUrl ? 0 : seedResources.length);
   const [pages, setPages] = useState(1);
   const [loading, setLoading] = useState(Boolean(resourcesApiUrl));
@@ -194,6 +195,17 @@ export default function Home(): React.ReactNode {
   const defaultSort = active === 'skills' ? 'popular' : 'latest';
   const hasActiveFilters = Boolean(query.trim() || activeSubcategory || sort !== defaultSort);
 
+  const visibleSkillCategories = useMemo(() => {
+    if (skillsExpanded || skillCategories.length <= 8) return skillCategories;
+    const top = skillCategories.slice(0, 8);
+    if (activeSubcategory && !top.some((item) => item.category_key === activeSubcategory)) {
+      const selected = skillCategories.find((item) => item.category_key === activeSubcategory);
+      if (selected) return [...top, selected];
+    }
+    return top;
+  }, [activeSubcategory, skillCategories, skillsExpanded]);
+  const hiddenSkillCategoryCount = Math.max(0, skillCategories.length - visibleSkillCategories.length);
+
   function selectCategory(category: ResourceCategory) {
     setActive(category);
     setActiveSubcategory('');
@@ -234,13 +246,14 @@ export default function Home(): React.ReactNode {
             <div>
               <p className={styles.kicker}>HACKSTART RESOURCE LIBRARY</p>
               <h1>{current.label}</h1>
-              <p>按来源、时间和关键词筛选，进入详情页查看完整内容。</p>
+              <p>
+                {active === 'skills'
+                  ? '精选高星开源 Skill 与 Agent 工具，附中文简介、分类筛选与完整 README。'
+                  : '按场景、来源与关键词筛选真实 Codex 实践案例，点击进入查看完整细节。'}
+              </p>
             </div>
             <Link className={styles.headerAction} to="/docs/codexstart/intro/">
               <span>查看 CodexStart 课程</span><ArrowUpRight aria-hidden="true" />
-            </Link>
-            <Link className={styles.headerAction} to="/account/">
-              <span>进入会员中心</span><Crown aria-hidden="true" />
             </Link>
           </header>
 
@@ -263,15 +276,43 @@ export default function Home(): React.ReactNode {
           </nav>}
           {active === 'skills' && skillCategories.length > 0 && <nav className={styles.subcategoryNav} aria-label="技能分类">
             <button type="button" className={!activeSubcategory ? styles.subcategoryActive : ''} onClick={() => selectSubcategory('')}>全部</button>
-            {skillCategories.map((subcategory) => <button type="button" className={activeSubcategory === subcategory.category_key ? styles.subcategoryActive : ''} key={subcategory.category_key} onClick={() => selectSubcategory(subcategory.category_key)}>{subcategory.category_name}<span className={styles.categoryCount}>({subcategory.count})</span></button>)}
+            {visibleSkillCategories.map((subcategory) => <button type="button" className={activeSubcategory === subcategory.category_key ? styles.subcategoryActive : ''} key={subcategory.category_key} onClick={() => selectSubcategory(subcategory.category_key)}>{subcategory.category_name}<span className={styles.categoryCount}>({subcategory.count})</span></button>)}
+            {skillCategories.length > 8 && (
+              <button
+                type="button"
+                className={styles.expandToggle}
+                aria-expanded={skillsExpanded}
+                onClick={() => setSkillsExpanded((value) => !value)}>
+                {skillsExpanded ? (
+                  <>收起分类<ChevronUp aria-hidden="true" /></>
+                ) : (
+                  <>展开全部 (+{hiddenSkillCategoryCount})<ChevronDown aria-hidden="true" /></>
+                )}
+              </button>
+            )}
           </nav>}
 
           <div className={styles.toolbar}>
             <label className={styles.search}>
               <Search aria-hidden="true" />
-              <input value={query} onChange={(event) => {setQuery(event.target.value); setPage(1);}} placeholder="搜索当前分类" aria-label="搜索当前分类" />
+              <input value={query} onChange={(event) => {setQuery(event.target.value); setPage(1);}} placeholder="搜索当前分类..." aria-label="搜索当前分类" />
+              {query && (
+                <button type="button" className={styles.searchClear} aria-label="清空搜索" onClick={() => {setQuery(''); setPage(1);}}>
+                  <X aria-hidden="true" />
+                </button>
+              )}
             </label>
-            <label className={styles.sort}><span>排序</span><select value={sort} onChange={(event) => {setSort(event.target.value); setPage(1);}} aria-label="资源排序"><option value="latest">最新发布</option><option value="popular">最受欢迎</option><option value="bookmarks">收藏最多</option></select></label>
+            <label className={styles.sort}>
+              <span>排序</span>
+              <span className={styles.selectWrap}>
+                <select value={sort} onChange={(event) => {setSort(event.target.value); setPage(1);}} aria-label="资源排序">
+                  <option value="latest">最新发布</option>
+                  <option value="popular">最受欢迎</option>
+                  <option value="bookmarks">收藏最多</option>
+                </select>
+                <ChevronDown aria-hidden="true" />
+              </span>
+            </label>
             <span className={styles.count}>{visibleTotal} 个资源</span>
             {hasActiveFilters && <button type="button" className={styles.clearButton} onClick={clearFilters}><X aria-hidden="true" />清除筛选</button>}
           </div>

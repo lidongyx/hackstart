@@ -191,6 +191,13 @@
   color: var(--hs-text);
 }
 
+.highlight {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--hs-primary-soft);
+  color: var(--hs-primary);
+}
+
 .resultCopy small {
   overflow: hidden;
   text-overflow: ellipsis;

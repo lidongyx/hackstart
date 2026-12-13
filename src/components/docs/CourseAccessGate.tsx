@@ -63,10 +63,11 @@ function checkMembershipAccess(accessApiBaseURL: string): Promise<Exclude<State,
 type Props = {
   course?: HackstartCourse;
   courseStatus?: 'loading' | 'ready' | 'error';
+  subjectTitle?: string;
   children: ReactNode;
 };
 
-export default function CourseAccessGate({course, courseStatus = 'ready', children}: Props): ReactNode {
+export default function CourseAccessGate({course, courseStatus = 'ready', subjectTitle, children}: Props): ReactNode {
   const {siteConfig} = useDocusaurusContext();
   const accessApiBaseURL = String(siteConfig.customFields?.membershipApiUrl || '');
   const token = getSub2ApiToken();
@@ -119,6 +120,9 @@ export default function CourseAccessGate({course, courseStatus = 'ready', childr
     <section className={styles.gate} data-course-gate>
       {state === 'loading' ? <LoaderCircle className={styles.spinner} /> : <LockKeyhole />}
       <p>{state === 'loading' ? 'CHECKING ACCESS' : 'MEMBERSHIP REQUIRED'}</p>
+      {subjectTitle && (state === 'anonymous' || state === 'locked') && (
+        <div className={styles.subjectPill}>{subjectTitle}</div>
+      )}
       <h1>
         {state === 'loading'
           ? '正在确认课程权限'
@@ -137,7 +141,7 @@ export default function CourseAccessGate({course, courseStatus = 'ready', childr
       </span>
       {(state === 'anonymous' || state === 'locked') && (
         <div className={styles.highlights}>
-          <span><Sparkles aria-hidden="true" />8 套系统小册 · 470+ 章节</span>
+          <span><Sparkles aria-hidden="true" />8 套系统小册 · 457 章节</span>
           <span><Wrench aria-hidden="true" />5 个真实场景 Workshop</span>
           <span><Check aria-hidden="true" />一次开通 · 永久更新可读</span>
         </div>

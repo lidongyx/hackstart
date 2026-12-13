@@ -189,7 +189,11 @@ export default function ResourceDetail(): React.ReactNode {
             <div className={styles.authorRow}>
               <img src={resource.authorAvatarUrl || '/img/hackstart.jpeg'} alt="" />
               <div><strong>{resource.authorName || 'HackStart'}</strong><small>{resource.sourcePlatform ? `${resource.sourcePlatform.toUpperCase()} 来源` : '公开来源'}</small></div>
-              {resource.authorUrl && <Link to={resource.authorUrl}>作者主页 ↗</Link>}
+              {resource.authorUrl && (
+                <a href={resource.authorUrl} target="_blank" rel="noreferrer">
+                  作者主页 ↗
+                </a>
+              )}
             </div>
           </header>
           {hasVideo ? <div className={styles.videoMedia}><video className={styles.heroMedia} controls playsInline preload="metadata" poster={resource.posterUrl || image}><source src={resource.videoUrl} />您的浏览器不支持视频播放。</video><div className={styles.videoActions}><a href={resource.videoUrl} download>下载视频</a></div></div> : image ? <img className={styles.heroMedia} src={image} alt="" /> : null}

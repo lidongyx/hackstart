@@ -24,9 +24,9 @@ export default function SiteFooter(): ReactNode {
           <div>
             <h3>免费教程库</h3>
             <ul>
-              <li><Link to="/docs/integration/intro/">API 接入指引</Link></li>
-              <li><Link to="/docs/usecase/intro/">Codex 官方与用户案例（110 篇）</Link></li>
-              <li><Link to="/docs/plugin-skill-handbook/intro/">插件与技能实践小册（48 篇）</Link></li>
+              <li><Link to="/docs/integration/intro/">API 接入指引（17 篇）</Link></li>
+              <li><Link to="/docs/usecase/intro/">Codex 官方与用户案例（109 篇）</Link></li>
+              <li><Link to="/docs/plugin-skill-handbook/intro/">插件与技能实践小册（47 篇）</Link></li>
             </ul>
           </div>
           <div>

@@ -1,13 +1,248 @@
+import React, {useMemo, useState} from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
-import {ArrowRight, BookOpenText, CheckSquare2, Clock3, Code2, Gauge, LoaderCircle, RefreshCw} from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpenText,
+  CheckSquare2,
+  Clock3,
+  FileSpreadsheet,
+  Film,
+  Globe2,
+  Image as ImageIcon,
+  Layers3,
+  RefreshCw,
+  Sparkles,
+} from 'lucide-react';
 
 import WorkshopTabs from '@site/src/components/workshops/WorkshopTabs';
 import WorkshopShell from '@site/src/components/workshops/WorkshopShell';
-import {usePublicWorkshops, workshopDocsURL} from '@site/src/lib/workshops';
+import {
+  formatWorkshopNumber,
+  resolveWorkshopCover,
+  usePublicWorkshops,
+  useWorkshopApi,
+  workshopAccentColor,
+  workshopDocsURL,
+  type Workshop,
+} from '@site/src/lib/workshops';
 import styles from '@site/src/components/workshops/styles.module.css';
+
+function WorkshopFallbackIcon({code}: {code: string}) {
+  if (code.includes('image') || code.includes('visual')) return <ImageIcon aria-hidden="true" />;
+  if (code.includes('data') || code.includes('feishu')) return <FileSpreadsheet aria-hidden="true" />;
+  if (code.includes('video') || code.includes('remotion')) return <Film aria-hidden="true" />;
+  if (code.includes('cross-border') || code.includes('listing')) return <Globe2 aria-hidden="true" />;
+  return <Layers3 aria-hidden="true" />;
+}
+
+function WorkshopCover({
+  item,
+  index,
+  hackadminBase,
+}: {
+  item: Workshop;
+  index: number;
+  hackadminBase: string;
+}) {
+  const src = resolveWorkshopCover(item, hackadminBase);
+  const [failed, setFailed] = useState(false);
+  const num = formatWorkshopNumber(index);
+
+  return (
+    <div className={styles.coverStage}>
+      {src && !failed ? (
+        <img
+          src={src}
+          alt={item.title}
+          loading={index < 2 ? 'eager' : 'lazy'}
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <div className={styles.coverFallback} aria-hidden="true">
+          <span className={styles.coverFallbackGrid} />
+          <span className={styles.coverFallbackIcon}>
+            <WorkshopFallbackIcon code={item.code} />
+          </span>
+        </div>
+      )}
+      <span className={styles.coverIndex}>#{num}</span>
+      <span className={styles.coverCategory}>{item.category || '实战任务'}</span>
+    </div>
+  );
+}
+
+function DifficultyMeter({score, label}: {score: number; label: string}) {
+  const clamped = Math.max(1, Math.min(5, Math.round(score || 1)));
+  return (
+    <span className={styles.difficultyBadge} title={`难度 ${clamped} / 5`}>
+      <span className={styles.difficultyBars} aria-hidden="true">
+        {[1, 2, 3, 4, 5].map((level) => (
+          <i key={level} className={level <= clamped ? styles.difficultyBarOn : undefined} />
+        ))}
+      </span>
+      <span>{label || '入门'} · {clamped}/5</span>
+    </span>
+  );
+}
 
 export default function WorkshopIndexPage(): React.ReactNode {
   const {items, status, retry} = usePublicWorkshops();
-  return <Layout title="Workshop" description="HackStart 面向办公与运营场景的 Codex 实践任务"><WorkshopShell><main className={styles.page}><WorkshopTabs /><header className={styles.directoryHeader}><div><p className={styles.eyebrow}>WORKSHOP DIRECTORY</p><h1>工坊列表</h1></div><span>选择一个真实任务，查看说明并完成实践打卡。</span></header>{status === 'loading' && <section className={styles.state}><LoaderCircle className={styles.spin}/><span>正在读取 Workshop 列表</span></section>}{status === 'error' && <section className={styles.state}><RefreshCw/><strong>Workshop 列表暂时无法读取</strong><button type="button" onClick={retry}>重新加载</button></section>}{status === 'ready' && <ol className={styles.list}>{items.map((item, index) => <li key={item.code}><article className={styles.card} style={{'--workshop-accent': ['#4f46e5', '#2f9f82', '#ea6517', '#d72b72'][index % 4]} as React.CSSProperties}><span className={styles.number}>{String(item.position || index + 1).padStart(2, '0')}</span><div className={styles.cover}>{item.cover_url ? <img src={item.cover_url} alt=""/> : <Code2/>}</div><div className={styles.copy}><small>{item.category || '通用'} · Workshop {String(item.position || index + 1).padStart(2, '0')}</small><h2>{item.title}</h2><p>{item.summary || '打开任务说明，开始一次完整实践。'}</p><div className={styles.meta}><span><Gauge/>{item.difficulty || '入门'} · 难度 {item.difficulty_score || 1}/5</span><span><Clock3/>约 {item.estimated_minutes || 60} 分钟</span></div></div><div className={styles.cardActions}><Link className={styles.primaryAction} to={workshopDocsURL(item.docs_path)}><BookOpenText/>查看 Workshop<ArrowRight/></Link><Link className={styles.secondaryAction} to={`/workshop/tasks/?workshop=${encodeURIComponent(item.code)}`}><CheckSquare2/>查看任务</Link></div></article></li>)}{!items.length && <li className={styles.empty}>暂时没有已发布的 Workshop。</li>}</ol>}</main></WorkshopShell></Layout>;
+  const {hackadminBase} = useWorkshopApi();
+  const [activeCategory, setActiveCategory] = useState('all');
+
+  const categories = useMemo(() => {
+    const seen = new Set<string>();
+    const list: string[] = [];
+    for (const item of items) {
+      const cat = (item.category || '').trim();
+      if (cat && !seen.has(cat)) {
+        seen.add(cat);
+        list.push(cat);
+      }
+    }
+    return list;
+  }, [items]);
+
+  const indexedItems = useMemo(
+    () => items.map((item, idx) => ({item, idx})),
+    [items],
+  );
+
+  const visible = useMemo(() => {
+    if (activeCategory === 'all') return indexedItems;
+    return indexedItems.filter(({item}) => (item.category || '').trim() === activeCategory);
+  }, [activeCategory, indexedItems]);
+
+  return (
+    <Layout title="Workshop 实践工坊" description="HackStart 面向办公、视觉、数据、视频与外贸场景的 Codex 实战任务">
+      <WorkshopShell>
+        <main className={styles.page}>
+          <WorkshopTabs />
+
+          <header className={styles.directoryHeader}>
+            <div className={styles.directoryHeaderMain}>
+              <p className={styles.eyebrow}>HACKSTART WORKSHOP</p>
+              <h1>实践工坊</h1>
+              <p className={styles.directoryLead}>
+                每个 Workshop 都是一项完整的真实工作流任务：从脱敏输入出发，按步骤完成交付，再提交复盘打卡与社区交流。
+              </p>
+            </div>
+            {status === 'ready' && items.length > 0 && (
+              <div className={styles.directoryStats} aria-label="工坊概览">
+                <div>
+                  <strong>{items.length}</strong>
+                  <span>实战任务</span>
+                </div>
+                <div>
+                  <strong>{categories.length || 1}</strong>
+                  <span>工作场景</span>
+                </div>
+              </div>
+            )}
+          </header>
+
+          {status === 'ready' && categories.length > 1 && (
+            <nav className={styles.categoryFilter} aria-label="按场景筛选工坊">
+              <button
+                type="button"
+                className={activeCategory === 'all' ? styles.categoryPillActive : styles.categoryPill}
+                onClick={() => setActiveCategory('all')}>
+                <Sparkles aria-hidden="true" />
+                全部工坊 ({items.length})
+              </button>
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={activeCategory === cat ? styles.categoryPillActive : styles.categoryPill}
+                  onClick={() => setActiveCategory(cat)}>
+                  {cat}
+                </button>
+              ))}
+            </nav>
+          )}
+
+          {status === 'loading' && (
+            <section className={styles.skeletonGrid} aria-label="正在读取 Workshop 列表">
+              {[0, 1, 2, 3].map((key) => (
+                <div className={styles.skeletonCard} key={key}>
+                  <span className={styles.skeletonCover} />
+                  <div className={styles.skeletonBody}>
+                    <b />
+                    <i />
+                    <i />
+                  </div>
+                </div>
+              ))}
+            </section>
+          )}
+
+          {status === 'error' && (
+            <section className={styles.state}>
+              <RefreshCw />
+              <strong>Workshop 列表暂时无法读取</strong>
+              <span>请检查网络连接后重试。</span>
+              <button type="button" onClick={retry}>重新加载</button>
+            </section>
+          )}
+
+          {status === 'ready' && (
+            <ol className={styles.grid}>
+              {visible.map(({item, idx}) => {
+                const guideUrl = workshopDocsURL(item.docs_path);
+                const taskUrl = `/workshop/tasks/?workshop=${encodeURIComponent(item.code)}`;
+                return (
+                  <li key={item.code}>
+                    <article
+                      className={styles.card}
+                      style={{'--workshop-accent': workshopAccentColor(idx)} as React.CSSProperties}>
+                      <Link className={styles.coverLink} to={guideUrl} aria-label={`阅读 ${item.title}`}>
+                        <WorkshopCover item={item} index={idx} hackadminBase={hackadminBase} />
+                      </Link>
+                      <div className={styles.cardContent}>
+                        <div className={styles.copy}>
+                          <h2>
+                            <Link to={guideUrl}>{item.title}</Link>
+                          </h2>
+                          <p>{item.summary || '打开任务说明，从输入到交付完成一次完整实践。'}</p>
+                        </div>
+                        <div className={styles.meta}>
+                          <DifficultyMeter score={item.difficulty_score} label={item.difficulty} />
+                          <span className={styles.metaTime}>
+                            <Clock3 aria-hidden="true" />
+                            约 {item.estimated_minutes || 60} 分钟
+                          </span>
+                        </div>
+                        <div className={styles.cardActions}>
+                          <Link className={styles.primaryAction} to={guideUrl}>
+                            <BookOpenText aria-hidden="true" />
+                            <span>阅读指南</span>
+                            <ArrowRight aria-hidden="true" />
+                          </Link>
+                          <Link className={styles.secondaryAction} to={taskUrl}>
+                            <CheckSquare2 aria-hidden="true" />
+                            <span>任务打卡</span>
+                          </Link>
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                );
+              })}
+              {!visible.length && (
+                <li className={styles.empty}>
+                  <strong>暂时没有匹配的 Workshop</strong>
+                  <span>切换到全部工坊，或稍后查看最新发布的实践任务。</span>
+                  {activeCategory !== 'all' && (
+                    <button type="button" onClick={() => setActiveCategory('all')}>查看全部工坊</button>
+                  )}
+                </li>
+              )}
+            </ol>
+          )}
+        </main>
+      </WorkshopShell>
+    </Layout>
+  );
 }
