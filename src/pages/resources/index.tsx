@@ -253,7 +253,7 @@ export default function Home(): React.ReactNode {
               </p>
             </div>
             <Link className={styles.headerAction} to="/docs/codexstart/intro/">
-              <span>查看 CodexStart 课程</span><ArrowUpRight aria-hidden="true" />
+              <span>查看 AI Agent 课程</span><ArrowUpRight aria-hidden="true" />
             </Link>
           </header>
 

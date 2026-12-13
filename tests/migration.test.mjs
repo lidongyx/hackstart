@@ -36,14 +36,18 @@ const adapted = new Set([
   'src/pages/login/index.tsx',
   'src/components/workshops/workspace.module.css',
   'src/components/docs/DocLibraryIndex.tsx', 'src/theme/Root/index.tsx', 'src/theme/DocItem/Layout/index.tsx',
+  'src/lib/bookCatalog.ts',
+  'src/components/courses/CourseSidebarMenu.tsx',
+  'src/components/courses/CourseSidebarMenu.module.css',
+  'src/pages/courses.module.css',
   'plugins/hackstart-courses-manifest/index.ts',
-  'docs/codexstart/intro.md',
   'docs/index.mdx',
 ]);
 const intentionallyRemovedPrefixes = [
   'docs/integration/',
   'docs/usecase/',
   'docs/plugin-skill-handbook/',
+  'docs/codexstart/',
 ];
 
 test('every original document, asset, page, theme and plugin is present', async () => {

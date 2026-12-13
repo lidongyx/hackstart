@@ -24,53 +24,47 @@ export const docLibrarySections: Record<DocLibrarySection, {
     description: '系统了解插件、技能、MCP、配置与常用工作流，并进入对应专题继续阅读。',
     introPath: '/docs/plugin-skill-handbook/intro/',
   },
-  codexstart: {
-    label: 'CodexStart 零基础课程',
-    title: 'CodexStart 零基础课程',
-    description: '从第一次使用开始，逐步掌握 Codex、Agent、插件、浏览器与办公自动化的实践方法。',
-    introPath: '/docs/codexstart/intro/',
+  'ai-ppt': {
+    label: 'AI 做 PPT 实战小册',
+    title: 'AI 做 PPT 实战小册',
+    description: '面向零编程基础的职场人士与学校老师，从主流 AI 工具与 GitHub 技能横评、精美排版方法、高复用提示词到真正可编辑 PPTX 交付的一站式实战指南。',
+    introPath: '/docs/ai-ppt/intro/',
   },
-  'codex-knowledge-base': {
-    label: 'Codex 与知识库',
-    title: 'Codex 与知识库',
-    description: '把文件、网页和经验整理成可检索、可维护、可以持续更新的个人知识库。',
-    introPath: '/docs/codex-knowledge-base/intro/',
+  'ai-excel-data': {
+    label: 'AI 表格与职场数据分析',
+    title: 'AI 表格与职场数据分析',
+    description: '面向零公式基础与不懂代码的职场人士，系统掌握 AI 洗表、跨表对账、大白话写公式、可视化简报与销售/HR/财务/市场四大岗位实战。',
+    introPath: '/docs/ai-excel-data/intro/',
   },
   'codex-office': {
-    label: 'Codex 与办公软件',
-    title: 'Codex 与办公软件',
-    description: '从文档、表格、演示文稿到会议纪要，搭建一套可以反复执行的办公自动化流程。',
+    label: 'AI 文档、会议与汇报提效',
+    title: 'AI 文档、会议与汇报提效',
+    description: '面向职场打工人、项目经理与管理者，用 AI 彻底搞定会议纪要、周报述职、长文档与合同速读、高情商邮件与可复用办公 SOP。',
     introPath: '/docs/codex-office/intro/',
   },
-  'codex-video-editing': {
-    label: 'Codex 与视频剪辑',
-    title: 'Codex 与视频剪辑',
-    description: '让 Codex 参与素材整理、粗剪规划、字幕校对和版本复盘，提升剪辑交付效率。',
-    introPath: '/docs/codex-video-editing/intro/',
+  'ai-feishu-cli': {
+    label: 'AI 与飞书零基础办公自动化',
+    title: 'AI 与飞书零基础办公自动化',
+    description: '面向零代码基础的职场新人与办公人士，兼顾飞书多维表格零代码 AI 与官方 lark-cli 双路线，手把手打通多维表格、线上 HTML 可视化看板、私人飞书通知与 9 大真实办公自动化项目。',
+    introPath: '/docs/ai-feishu-cli/intro/',
   },
-  'codex-image-generation': {
-    label: 'Codex 与图片生成',
-    title: 'Codex 与图片生成',
-    description: '从视觉 brief、提示词系统到批量变体和交付检查，构建稳定的图片生成工作流。',
-    introPath: '/docs/codex-image-generation/intro/',
+  'codex-knowledge-base': {
+    label: '打造个人 AI 知识库与工作台',
+    title: '打造个人 AI 知识库与工作台',
+    description: '告别吃灰收藏夹！面向职场人与自媒体创作者，用飞书知识库、NotebookLM、ima 与本地 Markdown + AI 搭出可检索、可溯源、能持续产出的第二大脑。',
+    introPath: '/docs/codex-knowledge-base/intro/',
   },
-  'codex-video-production': {
-    label: 'Codex 与视频制作',
-    title: 'Codex 与视频制作',
-    description: '从脚本、分镜、配音到渲染与发布，把一次性视频制作变成可复用的工程流程。',
-    introPath: '/docs/codex-video-production/intro/',
+  'ai-workflow': {
+    label: '零代码 AI 工作流实战',
+    title: '零代码 AI 工作流实战',
+    description: '不会写代码也能搭自动化流水线！手把手用 Coze 扣子、Dify 与 n8n 搭建热点早报、自媒体一鱼多吃、智能售后分流、简历初筛与定制提案工作流。',
+    introPath: '/docs/ai-workflow/intro/',
   },
-  'codex-3d-modeling': {
-    label: 'Codex 与 3D 模型',
-    title: 'Codex 与 3D 模型',
-    description: '用 Codex 组织建模需求、脚本化场景、材质灯光和导出检查，形成可复现的 3D 管线。',
-    introPath: '/docs/codex-3d-modeling/intro/',
-  },
-  'codex-game-development': {
-    label: 'Codex 与游戏开发',
-    title: 'Codex 与游戏开发',
-    description: '从玩法拆解到原型、调试、测试和发布，让 Codex 成为游戏开发中的协作队友。',
-    introPath: '/docs/codex-game-development/intro/',
+  codexstart: {
+    label: '零基础上手 AI Agent：数字员工实战',
+    title: '零基础上手 AI Agent：数字员工实战',
+    description: '面向非程序员与职场进阶者，从大白话理解 Agent、装机安全边界、四要素任务卡、Skill 与 MCP 扩展，到文件批处理、浏览器自动化与一人公司数字员工协作实战。',
+    introPath: '/docs/codexstart/intro/',
   },
 };
 

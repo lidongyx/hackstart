@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useState} from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {bookCatalog, bookEntryPath} from '@site/src/lib/bookCatalog';
+import {bookCatalog, bookEntryPath, RETIRED_COURSE_CODES} from '@site/src/lib/bookCatalog';
 
 export type HackstartCourse = {
   code: string;
@@ -62,16 +62,19 @@ function normalizedCourses(items: HackstartCourse[] | undefined) {
     // Workshop is a separate practice system with its own navigation and
     // should never appear in the member course library.
     const docsPath = item.docs_path.replace(/^\/+|\/+$/g, '').toLowerCase();
-    if (item.code.toLowerCase() === 'workshop' || docsPath === 'workshop' || docsPath === 'workshops' || docsPath.startsWith('workshops/')) continue;
+    const code = item.code.toLowerCase();
+    if (code === 'workshop' || docsPath === 'workshop' || docsPath === 'workshops' || docsPath.startsWith('workshops/')) continue;
+    if (RETIRED_COURSE_CODES.has(code) || RETIRED_COURSE_CODES.has(docsPath)) continue;
     const catalog = bookCatalog.find((book) => book.code === item.code || book.docsPath === docsPath);
     byCode.set(item.code, {
       ...item,
+      title: catalog ? catalog.title : item.title,
       docs_path: item.docs_path.replace(/^\/+|\/+$/g, ''),
       access_mode: defaultCourseAccessModes[item.code] || item.access_mode || 'member',
-      category: item.category || item.group || item.nav_group || catalog?.category,
-      group: item.group || catalog?.category,
-      nav_group: item.nav_group || catalog?.category,
-      summary: item.summary || catalog?.summary,
+      category: catalog?.category || item.category || item.group || item.nav_group,
+      group: catalog?.category || item.group,
+      nav_group: catalog?.category || item.nav_group,
+      summary: catalog?.summary || item.summary,
       position: catalog ? catalog.position : (Number.isFinite(item.position) ? item.position + 100 : 999),
       chapter_count: catalog ? catalog.chapterCount : item.chapter_count,
     });

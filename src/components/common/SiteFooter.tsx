@@ -13,10 +13,10 @@ export default function SiteFooter(): ReactNode {
             <img src="/img/hackstart.jpeg" alt="" />
             <span>HackStart</span>
           </Link>
-          <p>把 Codex 放进真实工作流：系列课程、免费教程、实战 Workshop 与社区交流。</p>
+          <p>把 AI 办公、工作流与 Agent 放进真实职场：7 本实战小册、免费教程、Workshop 工坊与社区交流。</p>
           <Link className={styles.groupBadge} to="/qrcode">
             <MessageCircle aria-hidden="true" />
-            <span>加入技术交流群 & 远程协助</span>
+            <span>加入技术交流群 & 售后答疑</span>
           </Link>
         </div>
 
@@ -32,7 +32,7 @@ export default function SiteFooter(): ReactNode {
           <div>
             <h3>学习与实践</h3>
             <ul>
-              <li><Link to="/">Codex 系列小册</Link></li>
+              <li><Link to="/">AI 实战系列小册（7 套）</Link></li>
               <li><Link to="/workshop/">Workshop 实践工坊</Link></li>
               <li><Link to="/resources/?category=modeling">资源导航 · Codex 案例</Link></li>
               <li><Link to="/resources/?category=skills">资源导航 · 精选技能</Link></li>

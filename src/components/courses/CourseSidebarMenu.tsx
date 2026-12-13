@@ -1,12 +1,12 @@
 import React, {useMemo, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
-import {BookOpen, Cable, Layers3, Puzzle, Shapes, Sparkles, Wrench} from 'lucide-react';
+import {BookOpen, Bot, Briefcase, Cable, Puzzle, Sparkles, Workflow} from 'lucide-react';
 
-import {bookCategoryGroups, bookCatalog} from '@site/src/lib/bookCatalog';
+import {bookCategoryGroups, bookCatalog, type BookCategoryKey} from '@site/src/lib/bookCatalog';
 import {courseIntroPath, isPublicTutorialCourse, type HackstartCourse} from '@site/src/lib/courses';
 import styles from './CourseSidebarMenu.module.css';
 
-type CategoryKey = 'foundation' | 'creation' | 'interaction' | 'other';
+type CategoryKey = BookCategoryKey | 'other';
 
 type Props = {
   courses: readonly HackstartCourse[];
@@ -24,16 +24,16 @@ function categoryKey(course: HackstartCourse): CategoryKey {
   const catalog = bookCatalog.find((book) => book.code === course.code || book.docsPath === course.docs_path);
   if (catalog) return catalog.categoryKey;
   const label = course.category || course.group || course.nav_group || '';
-  if (/基础|工程|入门/.test(label)) return 'foundation';
-  if (/创作|视频|图片/.test(label)) return 'creation';
-  if (/互动|游戏|3D/.test(label)) return 'interaction';
+  if (/办公|职场|PPT|表格|文档|汇报/.test(label)) return 'office';
+  if (/工作流|知识库|飞书|自动化/.test(label)) return 'workflow';
+  if (/Agent|数字员工|智能体/.test(label)) return 'agent';
   return 'other';
 }
 
 function categoryIcon(category: CategoryKey) {
-  if (category === 'foundation') return Layers3;
-  if (category === 'creation') return Shapes;
-  if (category === 'interaction') return Wrench;
+  if (category === 'office') return Briefcase;
+  if (category === 'workflow') return Workflow;
+  if (category === 'agent') return Bot;
   return BookOpen;
 }
 

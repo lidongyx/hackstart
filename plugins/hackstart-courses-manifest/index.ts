@@ -1,3 +1,4 @@
+import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type {LoadContext, Plugin} from '@docusaurus/types';
@@ -8,7 +9,21 @@ const publicCourseCodes = new Set([
   'plugin-skill-handbook',
 ]);
 
-function protectedDocTarget(sourcePath: string): {courseCode: string; requestPath: string; isCatalogPage: boolean} | null {
+function hasPreviewFrontMatter(sourcePath: string): boolean {
+  if (!sourcePath) return false;
+  try {
+    const raw = fsSync.readFileSync(sourcePath, 'utf8').replace(/^\uFEFF/, '');
+    if (!raw.startsWith('---\n') && !raw.startsWith('---\r\n')) return false;
+    const closeMatch = /\r?\n---(?:\r?\n|$)/.exec(raw.slice(3));
+    if (!closeMatch) return false;
+    const frontMatterBlock = raw.slice(3, 3 + closeMatch.index);
+    return /^preview:\s*true\s*$/m.test(frontMatterBlock);
+  } catch {
+    return false;
+  }
+}
+
+function protectedDocTarget(sourcePath: string): {courseCode: string; requestPath: string; isCatalogPage: boolean; isPreview: boolean} | null {
   if (!sourcePath || sourcePath.endsWith(path.join('docs', 'index.mdx'))) return null;
   const docsMarker = `${path.sep}docs${path.sep}`;
   const markerIndex = sourcePath.lastIndexOf(docsMarker);
@@ -25,18 +40,24 @@ function protectedDocTarget(sourcePath: string): {courseCode: string; requestPat
     requestPath === 'intro.mdx' ||
     requestPath === 'info.md' ||
     requestPath === 'info.mdx';
-  return {courseCode, requestPath, isCatalogPage};
+  const isPreview = !isCatalogPage && hasPreviewFrontMatter(sourcePath);
+  return {courseCode, requestPath, isCatalogPage, isPreview};
 }
 
 export function isProtectedMemberDoc(sourcePath: string): boolean {
   const target = protectedDocTarget(sourcePath);
-  return Boolean(target && !target.isCatalogPage);
+  return Boolean(target && !target.isCatalogPage && !target.isPreview);
+}
+
+export function isPreviewMemberDoc(sourcePath: string): boolean {
+  const target = protectedDocTarget(sourcePath);
+  return Boolean(target && target.isPreview);
 }
 
 function secureMemberDocRemarkPlugin() {
   return (tree: {children: Array<Record<string, unknown>>}, file: {path?: string; data?: {frontMatter?: {hide_title?: boolean}}}) => {
     const target = protectedDocTarget(file.path || '');
-    if (!target) return;
+    if (!target || target.isPreview) return;
     if (target.isCatalogPage) {
       tree.children = tree.children.filter((child) =>
         child.type === 'mdxjsEsm' && typeof child.value === 'string' && child.value.includes('DocLibraryIndex') ||
@@ -65,6 +86,7 @@ type LoadedDoc = {
   permalink: string;
   source: string;
   sidebarPosition?: number;
+  frontMatter?: Record<string, unknown>;
 };
 
 type CourseChapter = {
@@ -74,6 +96,7 @@ type CourseChapter = {
   section: string;
   section_key: string;
   section_position: number;
+  preview?: boolean;
 };
 
 type CourseManifestRow = {
@@ -83,6 +106,7 @@ type CourseManifestRow = {
   summary: string;
   access_mode: 'public' | 'member';
   position: number;
+  preview_count: number;
   chapters: CourseChapter[];
 };
 
@@ -90,14 +114,13 @@ const defaultCourseAccessModes: Record<string, CourseManifestRow['access_mode']>
   integration: 'public',
   usecase: 'public',
   'plugin-skill-handbook': 'public',
-  codexstart: 'member',
-  'codex-knowledge-base': 'member',
+  'ai-ppt': 'member',
+  'ai-excel-data': 'member',
   'codex-office': 'member',
-  'codex-video-editing': 'member',
-  'codex-image-generation': 'member',
-  'codex-video-production': 'member',
-  'codex-3d-modeling': 'member',
-  'codex-game-development': 'member',
+  'ai-feishu-cli': 'member',
+  'codex-knowledge-base': 'member',
+  'ai-workflow': 'member',
+  codexstart: 'member',
 };
 
 async function readCategory(siteDir: string, docsPath: string, category?: string) {
@@ -120,11 +143,16 @@ async function readCategory(siteDir: string, docsPath: string, category?: string
 
 type SearchIndexEntry = {
   t: string; // title
-  d?: string; // public description only (omitted for member docs)
+  d?: string; // public/catalog description
   s: string; // section label
   c?: string; // chapter/category label
   p: string; // permalink
   a: 'public' | 'member';
+};
+
+export type HackstartCoursesPluginData = {
+  previewPaths: string[];
+  previewCountByCourse: Record<string, number>;
 };
 
 export default function hackstartCoursesManifestPlugin(context: LoadContext): Plugin {
@@ -145,8 +173,10 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
       ).filter((value): value is string => Boolean(value) && value !== 'workshops')));
 
       const courses: CourseManifestRow[] = [];
+      const previewPaths: string[] = [];
+      const previewCountByCourse: Record<string, number> = {};
       const nextSearchIndex: SearchIndexEntry[] = [
-        {t: 'Codex 系列课程与小册目录', d: '按方向浏览 8 本 Codex 实战小册', s: '核心入口', p: '/', a: 'public'},
+        {t: 'AI 办公、工作流与 Agent 实战小册目录', d: '按方向浏览 7 本零基础 AI 办公、工作流与 Agent 实战小册，每本均开放前 2~3 节免费试读', s: '核心入口', p: '/', a: 'public'},
         {t: 'API 接入指引', d: '17 篇账号、API Key、Codex 与编辑器插件接入教程', s: '免费教程', p: '/docs/integration/intro/', a: 'public'},
         {t: 'Codex 官方教程与用户案例', d: '109 篇真实工作场景与能力主题教程', s: '免费教程', p: '/docs/usecase/intro/', a: 'public'},
         {t: '插件与技能实践小册', d: '47 篇插件、技能、MCP 与常用工作流文档', s: '免费教程', p: '/docs/plugin-skill-handbook/intro/', a: 'public'},
@@ -154,8 +184,8 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
         {t: '资源导航 · Codex 案例', d: '精选 Codex 实战案例与工作流', s: '资源导航', p: '/resources/?category=modeling', a: 'public'},
         {t: '资源导航 · 精选技能 Skill Atlas', d: '可复用的开源技能、工具与中文 README', s: '资源导航', p: '/resources/?category=skills', a: 'public'},
         {t: '社区讨论 · 技术交流', d: '分享问题、实践经验与工具技巧', s: '社区', p: '/community/', a: 'public'},
-        {t: 'HackStart 永久会员', d: '一次加入，永久阅读全部系列课程与后续更新', s: '会员服务', p: '/membership/', a: 'public'},
-        {t: 'HackStart 技术交流群 & 远程协助', d: '微信扫码进群，获取安装协助与 API 售后支持', s: '服务支持', p: '/qrcode', a: 'public'},
+        {t: 'HackStart 永久会员与兑换码激活', d: '一次加入永久阅读全部系列课程，支持在线开通或使用兑换码秒开', s: '会员服务', p: '/membership/', a: 'public'},
+        {t: 'HackStart 技术交流群 & 售后支持', d: '微信扫码进群，获取学习交流与 API 售后支持', s: '服务支持', p: '/qrcode', a: 'public'},
       ];
       const seenPaths = new Set<string>(nextSearchIndex.map((item) => item.p));
 
@@ -167,6 +197,7 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
         const categoryCache = new Map<string, {label: string; position: number}>();
         const chapters: CourseChapter[] = [];
         const accessMode = defaultCourseAccessModes[docsPath] || 'member';
+        let previewCount = 0;
 
         for (const [index, doc] of courseDocs.entries()) {
           const relativeSource = doc.source.slice(prefix.length);
@@ -177,6 +208,11 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
             categoryCache.set(category, await readCategory(context.siteDir, docsPath, category));
           }
           const section = category ? categoryCache.get(category)! : {label: '课程内容', position: 1};
+          const isPreview = accessMode === 'member' && Boolean(doc.frontMatter?.preview === true);
+          if (isPreview) {
+            previewCount += 1;
+            previewPaths.push(doc.permalink);
+          }
           chapters.push({
             title: doc.title,
             path: doc.permalink,
@@ -184,13 +220,14 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
             section: section.label,
             section_key: category || '_root',
             section_position: section.position,
+            ...(isPreview ? {preview: true} : {}),
           });
           if (!seenPaths.has(doc.permalink) && !doc.id.endsWith('/info')) {
             seenPaths.add(doc.permalink);
-            const isPublic = accessMode === 'public' || doc.id === `${docsPath}/intro`;
+            const isPublic = accessMode === 'public' || doc.id === `${docsPath}/intro` || isPreview;
             nextSearchIndex.push({
               t: doc.title,
-              ...(isPublic && doc.description ? {d: doc.description.slice(0, 140)} : {}),
+              ...(doc.description ? {d: doc.description.slice(0, 140)} : {}),
               s: topCategory.label,
               ...(nested ? {c: section.label} : {}),
               p: doc.permalink,
@@ -199,6 +236,7 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
           }
         }
 
+        previewCountByCourse[docsPath] = previewCount;
         courses.push({
           code: docsPath,
           docs_path: docsPath,
@@ -206,6 +244,7 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
           summary: intro?.description || '',
           access_mode: accessMode,
           position: topCategory.position,
+          preview_count: previewCount,
           chapters,
         });
       }
@@ -227,6 +266,10 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
       manifest = {courses: courses.sort((a, b) => a.position - b.position || a.code.localeCompare(b.code))};
       searchIndex = nextSearchIndex;
       await actions.createData('search-index.json', JSON.stringify(searchIndex));
+      actions.setGlobalData({
+        previewPaths,
+        previewCountByCourse,
+      } satisfies HackstartCoursesPluginData);
     },
     async postBuild({outDir}) {
       await fs.writeFile(
@@ -239,12 +282,12 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
         `${JSON.stringify(searchIndex)}\n`,
         'utf8',
       );
-      await verifyBuiltChunksStripped(outDir);
+      await verifyBuiltChunksStripped(outDir, context.siteDir);
     },
   };
 }
 
-async function verifyBuiltChunksStripped(outDir: string): Promise<void> {
+async function verifyBuiltChunksStripped(outDir: string, siteDir: string): Promise<void> {
   const jsDir = path.join(outDir, 'assets', 'js');
   const entries = await fs.readdir(jsDir);
   const leaked: string[] = [];
@@ -259,8 +302,8 @@ async function verifyBuiltChunksStripped(outDir: string): Promise<void> {
     } catch {
       // Keep raw match if not JSON-escaped.
     }
-    const fakeFullPath = path.join(path.sep, 'docs', ...relativeDoc.split('/'));
-    if (!isProtectedMemberDoc(fakeFullPath)) continue;
+    const realFullPath = path.join(siteDir, 'docs', ...relativeDoc.split('/'));
+    if (!isProtectedMemberDoc(realFullPath)) continue;
     const hasRemoteBody = content.includes('RemoteDocBody');
     const hasNonEmptyToc = /toc\s*=\s*\[\s*\{/.test(content);
     if (!hasRemoteBody || hasNonEmptyToc) {

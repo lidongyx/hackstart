@@ -169,7 +169,7 @@ export const modelingSubcategories = [
 ] as const;
 
 export const codexLinks = [
-  {id: 'codexstart', label: 'CodexStart 零基础课程', href: '/docs/codexstart/intro/'},
+  {id: 'codexstart', label: 'AI Agent 数字员工实战', href: '/docs/codexstart/intro/'},
 ];
 
 export const seedResources: Resource[] = [

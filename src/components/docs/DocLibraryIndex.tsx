@@ -1,6 +1,7 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import Link from '@docusaurus/Link';
-import {ArrowRight, ArrowUpRight, CheckCircle2, PlayCircle, Search, X} from 'lucide-react';
+import {usePluginData} from '@docusaurus/useGlobalData';
+import {ArrowRight, ArrowUpRight, CheckCircle2, Lock, PlayCircle, Search, Sparkles, X} from 'lucide-react';
 import {
   useDocsSidebar,
   useDocsVersion,
@@ -9,6 +10,7 @@ import type {
   PropSidebar,
   PropSidebarItem,
 } from '@docusaurus/plugin-content-docs';
+import type {HackstartCoursesPluginData} from '@site/plugins/hackstart-courses-manifest';
 
 import {
   docLibrarySections,
@@ -61,6 +63,11 @@ function collectDocs(items: PropSidebar, introId: string, trail: string[] = []):
 export default function DocLibraryIndex({section}: {section: DocLibrarySection}): React.ReactNode {
   const sidebar = useDocsSidebar();
   const version = useDocsVersion();
+  const pluginData = usePluginData('hackstart-courses-manifest') as HackstartCoursesPluginData | undefined;
+  const previewPathSet = useMemo(
+    () => new Set((pluginData?.previewPaths || []).map((p) => normalizePath(p))),
+    [pluginData?.previewPaths],
+  );
   const config = docLibrarySections[section] || {title: sidebar?.name || section, description: ''};
   const [filter, setFilter] = useState('');
   const [visitedPaths, setVisitedPaths] = useState<Set<string>>(() => new Set());
@@ -128,6 +135,14 @@ export default function DocLibraryIndex({section}: {section: DocLibrarySection})
     () => items.filter((item) => visitedPaths.has(normalizePath(item.href))).length,
     [items, visitedPaths],
   );
+  const previewCount = useMemo(
+    () => items.filter((item) => previewPathSet.has(normalizePath(item.href))).length,
+    [items, previewPathSet],
+  );
+  const firstPreviewChapter = useMemo(
+    () => items.find((item) => previewPathSet.has(normalizePath(item.href))),
+    [items, previewPathSet],
+  );
   const firstChapter = items[0];
 
   return (
@@ -160,6 +175,12 @@ export default function DocLibraryIndex({section}: {section: DocLibrarySection})
                 <span>继续学习</span>
                 <ArrowRight aria-hidden="true" />
               </Link>
+            ) : firstPreviewChapter && !isPublicTutorial ? (
+              <Link className={styles.startBtn} to={firstPreviewChapter.href}>
+                <PlayCircle aria-hidden="true" />
+                <span>免费试读第 1 节</span>
+                <ArrowRight aria-hidden="true" />
+              </Link>
             ) : firstChapter ? (
               <Link className={styles.startBtn} to={firstChapter.href}>
                 <PlayCircle aria-hidden="true" />
@@ -188,6 +209,12 @@ export default function DocLibraryIndex({section}: {section: DocLibrarySection})
           )}
         </label>
         <div className={styles.metaStats}>
+          {!isPublicTutorial && previewCount > 0 && (
+            <span className={styles.previewStatPill}>
+              <Sparkles aria-hidden="true" />
+              开放 {previewCount} 节免费试读
+            </span>
+          )}
           {readCount > 0 && (
             <span className={styles.progressPill}>
               <CheckCircle2 aria-hidden="true" />
@@ -229,14 +256,24 @@ export default function DocLibraryIndex({section}: {section: DocLibrarySection})
               {groupItems.map((item) => {
                 const index = indexMap.get(item.id) || 1;
                 const isRead = visitedPaths.has(normalizePath(item.href));
+                const isPreview = !isPublicTutorial && previewPathSet.has(normalizePath(item.href));
 
                 return (
-                  <Link className={`${styles.card} ${isRead ? styles.cardRead : ''}`} to={item.href} key={item.id}>
+                  <Link className={`${styles.card} ${isRead ? styles.cardRead : ''} ${isPreview ? styles.cardPreview : ''}`} to={item.href} key={item.id}>
                     <span className={styles.cardIndex} aria-hidden="true">
                       {isRead ? <CheckCircle2 className={styles.readIcon} /> : String(index).padStart(2, '0')}
                     </span>
                     <div className={styles.cardBody}>
-                      <h3>{item.title}</h3>
+                      <div className={styles.cardTitleRow}>
+                        <h3>{item.title}</h3>
+                        {isPreview ? (
+                          <span className={styles.previewBadge}>免费试读</span>
+                        ) : !isPublicTutorial ? (
+                          <span className={styles.memberTag} title="永久会员章节">
+                            <Lock aria-hidden="true" />会员
+                          </span>
+                        ) : null}
+                      </div>
                       {item.description && <p>{item.description}</p>}
                     </div>
                     <span className={styles.cardArrow} aria-hidden="true"><ArrowUpRight /></span>

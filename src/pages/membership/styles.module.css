@@ -278,12 +278,94 @@
 .actionPanel,
 .panel,
 .paymentPanel,
+.redeemPanel,
 .orders,
 .successPanel {
   border: 1px solid var(--hs-line);
   border-radius: var(--hs-radius-lg);
   background: var(--hs-surface-strong);
   box-shadow: var(--hs-shadow-xs);
+}
+
+.redeemPanel {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: center;
+  margin-top: 28px;
+  padding: 26px 28px;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 24px);
+}
+
+.redeemIntro h2 {
+  margin: 0;
+  color: var(--hs-text);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.redeemIntro p:not(.eyebrow) {
+  margin: 8px 0 0;
+  color: var(--hs-muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.redeemBody {
+  min-width: 0;
+}
+
+.redeemGuest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: var(--hs-muted);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.redeemForm {
+  display: grid;
+  gap: 10px;
+}
+
+.redeemInputRow {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.redeemInput {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--hs-line-strong);
+  border-radius: var(--hs-radius-sm);
+  background: var(--hs-bg);
+  color: var(--hs-text);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  outline: none;
+  transition: border-color 0.16s var(--hs-ease), box-shadow 0.16s var(--hs-ease);
+}
+
+.redeemInput:focus {
+  border-color: var(--hs-primary);
+  box-shadow: 0 0 0 3px var(--hs-primary-soft);
+}
+
+.redeemError {
+  margin: 0;
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  border-radius: var(--hs-radius-sm);
+  padding: 10px 12px;
+  background: var(--hs-danger-soft);
+  color: var(--hs-danger);
+  font-size: 13px;
 }
 
 .state {
@@ -772,8 +854,17 @@
     padding-top: 32px;
   }
 
-  .grid {
+  .grid,
+  .redeemPanel {
     grid-template-columns: 1fr;
+  }
+
+  .redeemPanel {
+    padding: 22px;
+  }
+
+  .redeemInputRow {
+    flex-direction: column;
   }
 
   .actionPanel,

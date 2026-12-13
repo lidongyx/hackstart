@@ -1,112 +1,119 @@
 export type BookAccessMode = 'public' | 'member';
 
+export type BookCategoryKey = 'office' | 'workflow' | 'agent';
+
 export type BookDefinition = {
   code: string;
   docsPath: string;
   title: string;
   summary: string;
   category: string;
-  categoryKey: 'foundation' | 'creation' | 'interaction';
+  categoryKey: BookCategoryKey;
   position: number;
   chapterCount: number;
+  previewCount: number;
   accessMode: BookAccessMode;
 };
 
+export const RETIRED_COURSE_CODES = new Set([
+  'codex-video-editing',
+  'codex-image-generation',
+  'codex-video-production',
+  'codex-3d-modeling',
+  'codex-game-development',
+]);
+
 export const bookCatalog: readonly BookDefinition[] = [
   {
-    code: 'codexstart',
-    docsPath: 'codexstart',
-    title: 'CodexStart 零基础课程',
-    summary: '从第一次对话、任务卡和 Agent 工作方式开始，建立一套可复用的 Codex 基础工作流。',
-    category: '入门与基础',
-    categoryKey: 'foundation',
+    code: 'ai-ppt',
+    docsPath: 'ai-ppt',
+    title: 'AI 做 PPT 实战小册',
+    summary: '面向零编程基础的职场人士与学校老师，涵盖主流 AI 工具与 GitHub PPT 技能横评、零基础美学排版、高复用提示词库与真正可编辑 PPTX 全链路方案。',
+    category: 'AI 办公与职场提效',
+    categoryKey: 'office',
     position: 1,
-    chapterCount: 65,
+    chapterCount: 32,
+    previewCount: 3,
     accessMode: 'member',
   },
   {
-    code: 'codex-knowledge-base',
-    docsPath: 'codex-knowledge-base',
-    title: 'Codex 与知识库',
-    summary: '把散落的文件、网页和经验整理成可检索、可维护、可持续更新的个人知识库。',
-    category: '入门与基础',
-    categoryKey: 'foundation',
+    code: 'ai-excel-data',
+    docsPath: 'ai-excel-data',
+    title: 'AI 表格与职场数据分析',
+    summary: '不用背复杂函数！从脏数据清洗、批量合表、大白话写公式、跨表自动对账到可视化经营简报，附销售、HR、财务、市场四大岗位端到端实战。',
+    category: 'AI 办公与职场提效',
+    categoryKey: 'office',
     position: 2,
-    chapterCount: 56,
+    chapterCount: 20,
+    previewCount: 2,
     accessMode: 'member',
   },
   {
     code: 'codex-office',
     docsPath: 'codex-office',
-    title: 'Codex 与办公软件',
-    summary: '从文档、表格、演示文稿到会议纪要，搭建一套可以反复执行的办公自动化流程。',
-    category: '入门与基础',
-    categoryKey: 'foundation',
+    title: 'AI 文档、会议与汇报提效',
+    summary: '告别空洞“机器味”文案！覆盖会议纪要转行动项、高分周报与季度述职、100 页长文档与合同风险速读、高情商职场邮件与可复用办公 SOP。',
+    category: 'AI 办公与职场提效',
+    categoryKey: 'office',
     position: 3,
-    chapterCount: 56,
+    chapterCount: 20,
+    previewCount: 2,
     accessMode: 'member',
   },
   {
-    code: 'codex-video-editing',
-    docsPath: 'codex-video-editing',
-    title: 'Codex 与视频剪辑',
-    summary: '让 Codex 参与素材整理、粗剪规划、字幕校对和版本复盘，提升剪辑交付效率。',
-    category: '内容创作',
-    categoryKey: 'creation',
+    code: 'ai-feishu-cli',
+    docsPath: 'ai-feishu-cli',
+    title: 'AI 与飞书零基础办公自动化',
+    summary: '兼顾零代码飞书多维表格 AI 与官方 lark-cli 双路线，手把手打通多维表格、线上 HTML 可视化看板、私人飞书定时通知与 9 大真实办公自动化项目。',
+    category: 'AI 工作流与知识库',
+    categoryKey: 'workflow',
     position: 4,
-    chapterCount: 56,
+    chapterCount: 31,
+    previewCount: 3,
     accessMode: 'member',
   },
   {
-    code: 'codex-image-generation',
-    docsPath: 'codex-image-generation',
-    title: 'Codex 与图片生成',
-    summary: '从视觉 brief、提示词系统到批量变体和交付检查，构建稳定的图片生成工作流。',
-    category: '内容创作',
-    categoryKey: 'creation',
+    code: 'codex-knowledge-base',
+    docsPath: 'codex-knowledge-base',
+    title: '打造个人 AI 知识库与工作台',
+    summary: '告别吃灰收藏夹！用飞书知识库、NotebookLM、ima 与本地 Markdown + AI 搭建可检索、有出处、可持续复用的第二大脑与内容生产弹药库。',
+    category: 'AI 工作流与知识库',
+    categoryKey: 'workflow',
     position: 5,
-    chapterCount: 56,
+    chapterCount: 18,
+    previewCount: 2,
     accessMode: 'member',
   },
   {
-    code: 'codex-video-production',
-    docsPath: 'codex-video-production',
-    title: 'Codex 与视频制作',
-    summary: '从脚本、分镜、配音到渲染与发布，把一次性视频制作变成可复用的工程流程。',
-    category: '内容创作',
-    categoryKey: 'creation',
+    code: 'ai-workflow',
+    docsPath: 'ai-workflow',
+    title: '零代码 AI 工作流实战',
+    summary: '不会写代码也能搭自动化流水线！手把手用 Coze 扣子、Dify 与 n8n 搭建热点早报、自媒体一鱼多吃、智能售后分流、简历初筛与定制提案工作流。',
+    category: 'AI 工作流与知识库',
+    categoryKey: 'workflow',
     position: 6,
-    chapterCount: 56,
+    chapterCount: 18,
+    previewCount: 2,
     accessMode: 'member',
   },
   {
-    code: 'codex-3d-modeling',
-    docsPath: 'codex-3d-modeling',
-    title: 'Codex 与 3D 模型',
-    summary: '用 Codex 组织建模需求、脚本化场景、材质灯光和导出检查，形成可复现的 3D 管线。',
-    category: '空间与互动',
-    categoryKey: 'interaction',
+    code: 'codexstart',
+    docsPath: 'codexstart',
+    title: '零基础上手 AI Agent：数字员工实战',
+    summary: '从把 AI 当聊天框升级为指挥数字员工：涵盖工具选型与安全边界、四要素任务卡、Skill 与 MCP 技能扩展、文件与浏览器批处理及一人公司实战。',
+    category: 'AI Agent 与数字员工',
+    categoryKey: 'agent',
     position: 7,
-    chapterCount: 56,
-    accessMode: 'member',
-  },
-  {
-    code: 'codex-game-development',
-    docsPath: 'codex-game-development',
-    title: 'Codex 与游戏开发',
-    summary: '从玩法拆解到原型、调试、测试和发布，让 Codex 成为游戏开发中的协作队友。',
-    category: '空间与互动',
-    categoryKey: 'interaction',
-    position: 8,
-    chapterCount: 56,
+    chapterCount: 22,
+    previewCount: 3,
     accessMode: 'member',
   },
 ];
 
 export const bookCategoryGroups = [
-  {key: 'foundation' as const, label: '入门与基础'},
-  {key: 'creation' as const, label: '内容创作'},
-  {key: 'interaction' as const, label: '空间与互动'},
+  {key: 'office' as const, label: 'AI 办公与职场提效'},
+  {key: 'workflow' as const, label: 'AI 工作流与知识库'},
+  {key: 'agent' as const, label: 'AI Agent 与数字员工'},
 ];
 
 export function bookEntryPath(book: Pick<BookDefinition, 'docsPath'>) {

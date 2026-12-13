@@ -5,18 +5,18 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Bot,
+  Briefcase,
   Cable,
   History,
-  Layers3,
   LoaderCircle,
   MessageCircle,
   Puzzle,
-  Shapes,
   Sparkles,
-  Wrench,
+  Workflow,
 } from 'lucide-react';
 
-import {bookCategoryGroups, bookCatalog} from '@site/src/lib/bookCatalog';
+import {bookCategoryGroups, bookCatalog, type BookCategoryKey} from '@site/src/lib/bookCatalog';
 import {
   courseIntroPath,
   isPublicTutorialCourse,
@@ -30,7 +30,7 @@ import CourseSidebarMenu from '@site/src/components/courses/CourseSidebarMenu';
 import styles from './courses.module.css';
 
 const fallbackCategory = '专题小册';
-type CategoryKey = 'all' | 'foundation' | 'creation' | 'interaction';
+type CategoryKey = 'all' | BookCategoryKey;
 
 const freeTutorialLibraries = [
   {
@@ -70,16 +70,16 @@ function courseCategoryKey(course: HackstartCourse): Exclude<CategoryKey, 'all'>
   const catalog = lookupCatalog(course);
   if (catalog) return catalog.categoryKey;
   const label = courseCategory(course);
-  if (/基础|工程|入门/.test(label)) return 'foundation';
-  if (/创作|视频|图片/.test(label)) return 'creation';
-  if (/互动|游戏|3D/.test(label)) return 'interaction';
+  if (/办公|职场|PPT|表格|文档|汇报/.test(label)) return 'office';
+  if (/工作流|知识库|飞书|自动化/.test(label)) return 'workflow';
+  if (/Agent|数字员工|智能体/.test(label)) return 'agent';
   return 'other';
 }
 
 function categoryIcon(category: CategoryKey) {
-  if (category === 'foundation') return Layers3;
-  if (category === 'creation') return Shapes;
-  if (category === 'interaction') return Wrench;
+  if (category === 'office') return Briefcase;
+  if (category === 'workflow') return Workflow;
+  if (category === 'agent') return Bot;
   return BookOpen;
 }
 
@@ -88,6 +88,7 @@ function CourseCard({course, index}: {course: HackstartCourse; index: number}): 
   const Icon = categoryIcon(courseGroup === 'other' ? 'all' : courseGroup);
   const catalog = lookupCatalog(course);
   const chapters = course.chapter_count || catalog?.chapterCount;
+  const previewCount = catalog?.previewCount || 0;
   const accessLabel = course.access_mode === 'public' ? '公开免费' : '永久会员';
   return (
     <li>
@@ -98,6 +99,9 @@ function CourseCard({course, index}: {course: HackstartCourse; index: number}): 
           <div className={styles.metaRow}>
             <span className={styles.categoryTag}>{courseCategory(course)}</span>
             {chapters ? <span className={styles.metaDot}>· {chapters} 节</span> : null}
+            {previewCount > 0 && course.access_mode !== 'public' ? (
+              <span className={styles.publicBadge}>含 {previewCount} 节试读</span>
+            ) : null}
             <span className={course.access_mode === 'public' ? styles.publicBadge : styles.memberBadge}>
               {accessLabel}
             </span>
@@ -139,12 +143,20 @@ export default function Home(): React.ReactNode {
     return seriesCourses.filter((course) => courseCategoryKey(course) === activeCategory);
   }, [activeCategory, seriesCourses]);
 
+  const totalSeriesChapters = useMemo(
+    () => seriesCourses.reduce((sum, course) => {
+      const catalog = lookupCatalog(course);
+      return sum + (course.chapter_count || catalog?.chapterCount || 0);
+    }, 0) || bookCatalog.reduce((sum, book) => sum + book.chapterCount, 0),
+    [seriesCourses],
+  );
+
   const activeHeading = activeCategory === 'all'
     ? '推荐学习顺序'
     : bookCategoryGroups.find((group) => group.key === activeCategory)?.label || '学习路径';
 
   return (
-    <Layout title="HackStart 系列课程" description="浏览 HackStart 系列课程与小册目录，永久会员可阅读完整章节。">
+    <Layout title="HackStart AI 实战小册" description="面向零基础职场人与创作者的 7 本 AI 办公、工作流、知识库与 Agent 实战小册，永久会员畅读全部章节。">
       <main className={styles.page}>
         <div className={styles.shell}>
           <aside className={styles.sidebar} aria-label="小册导航">
@@ -163,18 +175,18 @@ export default function Home(): React.ReactNode {
             <header className={styles.header}>
               <div className={styles.headerMain}>
                 <p className={styles.eyebrow}>HACKSTART COURSE LIBRARY</p>
-                <h1>Codex 系统实战小册</h1>
+                <h1>AI 办公 · 工作流 · Agent 实战小册</h1>
                 <p className={styles.lead}>
-                  把 Codex 放进真实工作流，按方向选择小册，逐章建立可复用的实践路径。
+                  面向零编程基础的职场人士与一人公司，用 7 本系统实战小册打通 PPT、表格、文档汇报、飞书自动化、知识库、零代码工作流与 AI Agent 数字员工。
                 </p>
               </div>
               <div className={styles.headerStats} aria-label="课程库概览">
                 <div>
-                  <strong>{seriesCourses.length || 8}</strong>
+                  <strong>{seriesCourses.length || bookCatalog.length}</strong>
                   <span>系列小册</span>
                 </div>
                 <div>
-                  <strong>457</strong>
+                  <strong>{totalSeriesChapters}</strong>
                   <span>系统章节</span>
                 </div>
                 <div>
@@ -207,26 +219,26 @@ export default function Home(): React.ReactNode {
               <button
                 type="button"
                 role="tab"
-                aria-selected={activeCategory === 'foundation'}
-                className={activeCategory === 'foundation' ? styles.active : undefined}
-                onClick={() => setActiveCategory('foundation')}>
-                <Layers3 aria-hidden="true" />入门与基础
+                aria-selected={activeCategory === 'office'}
+                className={activeCategory === 'office' ? styles.active : undefined}
+                onClick={() => setActiveCategory('office')}>
+                <Briefcase aria-hidden="true" />AI 办公与职场提效
               </button>
               <button
                 type="button"
                 role="tab"
-                aria-selected={activeCategory === 'creation'}
-                className={activeCategory === 'creation' ? styles.active : undefined}
-                onClick={() => setActiveCategory('creation')}>
-                <Shapes aria-hidden="true" />内容创作
+                aria-selected={activeCategory === 'workflow'}
+                className={activeCategory === 'workflow' ? styles.active : undefined}
+                onClick={() => setActiveCategory('workflow')}>
+                <Workflow aria-hidden="true" />AI 工作流与知识库
               </button>
               <button
                 type="button"
                 role="tab"
-                aria-selected={activeCategory === 'interaction'}
-                className={activeCategory === 'interaction' ? styles.active : undefined}
-                onClick={() => setActiveCategory('interaction')}>
-                <Wrench aria-hidden="true" />空间与互动
+                aria-selected={activeCategory === 'agent'}
+                className={activeCategory === 'agent' ? styles.active : undefined}
+                onClick={() => setActiveCategory('agent')}>
+                <Bot aria-hidden="true" />AI Agent 与数字员工
               </button>
             </div>
 

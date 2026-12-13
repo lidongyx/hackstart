@@ -66,8 +66,8 @@ export default function QrcodePage(): ReactNode {
           </div>
 
           <div className={styles.actions}>
-            <Link className={styles.primaryButton} to="/docs/codexstart/intro/">
-              查看 CodexStart 课程
+            <Link className={styles.primaryButton} to="/">
+              浏览 7 本实战小册
             </Link>
             <Link className={styles.secondaryButton} to="/">
               返回首页

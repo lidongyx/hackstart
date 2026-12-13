@@ -200,6 +200,68 @@
   height: 13px;
 }
 
+.previewStatPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--hs-success-soft);
+  color: var(--hs-success);
+  font-weight: 600;
+}
+
+.previewStatPill svg {
+  width: 13px;
+  height: 13px;
+}
+
+.cardPreview {
+  border-color: rgba(5, 150, 105, 0.28);
+}
+
+.cardTitleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.previewBadge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--hs-success-soft);
+  color: var(--hs-success);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.memberTag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--hs-bg-subtle);
+  color: var(--hs-muted);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.memberTag svg {
+  width: 10px;
+  height: 10px;
+}
+
 .progressBarWrap {
   display: flex;
   align-items: center;

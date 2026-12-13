@@ -62,15 +62,15 @@
   stroke-width: 1.8;
 }
 
-.group[data-group='foundation'] .icon {
+.group[data-group='office'] .icon {
   color: #2563eb;
 }
 
-.group[data-group='creation'] .icon {
+.group[data-group='workflow'] .icon {
   color: #d97706;
 }
 
-.group[data-group='interaction'] .icon {
+.group[data-group='agent'] .icon {
   color: #7c3aed;
 }
 
@@ -86,14 +86,14 @@
   color: #34d399;
 }
 
-[data-theme='dark'] .group[data-group='foundation'] .icon {
+[data-theme='dark'] .group[data-group='office'] .icon {
   color: #60a5fa;
 }
 
-[data-theme='dark'] .group[data-group='creation'] .icon {
+[data-theme='dark'] .group[data-group='workflow'] .icon {
   color: #fbbf24;
 }
 
-[data-theme='dark'] .group[data-group='interaction'] .icon {
+[data-theme='dark'] .group[data-group='agent'] .icon {
   color: #a78bfa;
 }

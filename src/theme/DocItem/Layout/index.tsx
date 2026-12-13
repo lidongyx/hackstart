@@ -5,7 +5,7 @@ import {useLocation} from '@docusaurus/router';
 import {useWindowSize} from '@docusaurus/theme-common';
 import {useDoc, useDocsSidebar} from '@docusaurus/plugin-content-docs/client';
 import type {PropSidebar, PropSidebarItem} from '@docusaurus/plugin-content-docs';
-import {ArrowLeft, ArrowRight, CheckSquare2, List, X} from 'lucide-react';
+import {ArrowLeft, ArrowRight, CheckSquare2, Crown, KeyRound, List, Sparkles, X} from 'lucide-react';
 import DocItemPaginator from '@theme/DocItem/Paginator';
 import DocVersionBanner from '@theme/DocVersionBanner';
 import DocVersionBadge from '@theme/DocVersionBadge';
@@ -80,14 +80,15 @@ function MobileSidebarTree({
 
 export default function DocItemLayout({children}: Props): ReactNode {
   const docTOC = useDocTOC();
-  const {metadata} = useDoc();
+  const {metadata, frontMatter} = useDoc();
   const sidebar = useDocsSidebar();
   const {pathname} = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const section = getDocLibrarySection(metadata.id);
   const isPublicCourse = section ? ['integration', 'usecase', 'plugin-skill-handbook'].includes(section) : false;
-  const {courses, status: courseStatus} = useHackstartCoursesState(!isPublicCourse);
+  const isPreviewChapter = Boolean((frontMatter as {preview?: boolean}).preview === true);
+  const {courses, status: courseStatus} = useHackstartCoursesState(!isPublicCourse && !isPreviewChapter);
   const course = section ? courses.find((item) => item.docs_path === section) : undefined;
 
   useEffect(() => {
@@ -146,6 +147,9 @@ export default function DocItemLayout({children}: Props): ReactNode {
   if (section) {
     const config = docLibrarySections[section] || {label: course?.title || section, introPath: `/docs/${section}/intro/`};
     const isIntro = isDocLibraryIntro(metadata.id);
+    const showPreviewChrome = !isIntro && !isPublicCourse && isPreviewChapter;
+    const membershipHref = `/membership/?from=${encodeURIComponent(pathname)}`;
+    const redeemHref = `/membership/?from=${encodeURIComponent(pathname)}#redeem`;
     const hasDesktopToc = !isIntro && Boolean(docTOC.desktop);
     const article = isIntro ? (
       <div className={styles.libraryIndex}>
@@ -173,6 +177,24 @@ export default function DocItemLayout({children}: Props): ReactNode {
             )}
           </div>
         </div>
+        {showPreviewChrome && (
+          <div className={styles.previewBanner}>
+            <div className={styles.previewBannerCopy}>
+              <span className={styles.previewBannerPill}><Sparkles aria-hidden="true" />免费试读</span>
+              <span>正在试读《{config.label}》公开章节，试读满意后可解锁全书与全部 7 本实战小册。</span>
+            </div>
+            <div className={styles.previewBannerActions}>
+              <Link className={styles.previewBannerLink} to={membershipHref}>
+                <Crown aria-hidden="true" />
+                <span>解锁全书</span>
+              </Link>
+              <Link className={styles.previewBannerSubLink} to={redeemHref}>
+                <KeyRound aria-hidden="true" />
+                <span>兑换码</span>
+              </Link>
+            </div>
+          </div>
+        )}
         <div className={clsx(styles.libraryGrid, hasDesktopToc && styles.libraryGridWithToc)}>
           <div className={styles.libraryMainCol}>
             {docTOC.mobile}
@@ -181,6 +203,24 @@ export default function DocItemLayout({children}: Props): ReactNode {
               <DocVersionBanner />
               <DocVersionBadge />
               <DocItemContent>{children}</DocItemContent>
+              {showPreviewChrome && (
+                <div className={styles.previewBottomCta}>
+                  <div>
+                    <strong>喜欢这一节的实战密度吗？解锁《{config.label}》完整章节</strong>
+                    <span>一次开通永久会员，畅读全套 7 本 AI 办公、工作流与 Agent 实战小册（161 节）及 5 个 Workshop；已有小红书/私域兑换码也可直接激活。</span>
+                  </div>
+                  <div className={styles.previewBottomActions}>
+                    <Link className={styles.workshopCheckinBtn} to={membershipHref}>
+                      <Crown aria-hidden="true" />
+                      <span>立即开通永久会员</span>
+                    </Link>
+                    <Link className={styles.previewRedeemBtn} to={redeemHref}>
+                      <KeyRound aria-hidden="true" />
+                      <span>使用兑换码激活</span>
+                    </Link>
+                  </div>
+                </div>
+              )}
               <DocItemFooter />
             </article>
             <DocItemPaginator />
@@ -196,7 +236,7 @@ export default function DocItemLayout({children}: Props): ReactNode {
 
     return (
       <div className={clsx(styles.libraryDetail, hasDesktopToc && styles.libraryDetailWide)}>
-        {isIntro || isPublicCourse ? (
+        {isIntro || isPublicCourse || isPreviewChapter ? (
           article
         ) : (
           <CourseAccessGate key={metadata.id} course={course} courseStatus={courseStatus} subjectTitle={`${config.label} · ${metadata.title}`}>
@@ -257,7 +297,7 @@ export default function DocItemLayout({children}: Props): ReactNode {
     </div>
   );
 
-  if (isRootPublicDoc || isFallbackPublicCourse || isFallbackIntro) {
+  if (isRootPublicDoc || isFallbackPublicCourse || isFallbackIntro || isPreviewChapter) {
     return defaultLayout;
   }
 

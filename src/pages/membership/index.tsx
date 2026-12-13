@@ -4,7 +4,7 @@ import {useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {ArrowRight, BookOpenText, Check, Clock3, Copy, Crown, ExternalLink, LoaderCircle, MessageCircle, RefreshCw, Sparkles, Wrench} from 'lucide-react';
+import {ArrowRight, BookOpenText, Check, Clock3, Copy, Crown, ExternalLink, KeyRound, LoaderCircle, MessageCircle, RefreshCw, Sparkles, Wrench} from 'lucide-react';
 
 import {fetchCurrentSub2ApiUser, sub2ApiFetch, type Sub2ApiUser} from '@site/src/lib/sub2api-auth';
 import ResourceSidebar from '@site/src/components/resources/ResourceSidebar';
@@ -52,7 +52,7 @@ function safeReturnPath(value: string | null): string {
 
 export default function MembershipPage(): ReactNode {
   const {siteConfig} = useDocusaurusContext();
-  const {search} = useLocation();
+  const {search, hash} = useLocation();
   const apiURL = String(siteConfig.customFields?.membershipApiUrl || '');
   const returnChapter = useMemo(() => safeReturnPath(new URLSearchParams(search).get('from')), [search]);
   const [session, setSession] = useState<Sub2ApiUser | null | undefined>(undefined);
@@ -63,9 +63,14 @@ export default function MembershipPage(): ReactNode {
   const [cancelling, setCancelling] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [copiedOrderId, setCopiedOrderId] = useState('');
+  const [redeemCode, setRedeemCode] = useState('');
+  const [redeeming, setRedeeming] = useState(false);
+  const [redeemError, setRedeemError] = useState('');
+  const [redeemSuccess, setRedeemSuccess] = useState('');
   const [error, setError] = useState('');
   const pollTimer = useRef<number | undefined>(undefined);
   const paymentRef = useRef<HTMLElement | null>(null);
+  const redeemRef = useRef<HTMLElement | null>(null);
 
   const load = useCallback(async (showSpinner = true) => {
     if (showSpinner) setLoading(true);
@@ -92,8 +97,15 @@ export default function MembershipPage(): ReactNode {
     return () => window.clearTimeout(pollTimer.current);
   }, [load]);
 
+  useEffect(() => {
+    if (hash === '#redeem') {
+      window.setTimeout(() => redeemRef.current?.scrollIntoView({behavior: 'smooth', block: 'center'}), 100);
+    }
+  }, [hash]);
+
   const currentPath = typeof window === 'undefined' ? '/membership/' : `${window.location.pathname}${window.location.search}`;
   const loginHref = useMemo(() => `/login/?redirect=${encodeURIComponent(currentPath)}`, [currentPath]);
+  const redeemLoginHref = useMemo(() => `/login/?redirect=${encodeURIComponent(`${currentPath}#redeem`)}`, [currentPath]);
   const pendingOrder = data?.orders.find((order) => order.status === 'pending');
   const canBuy = Boolean(data?.provider_enabled && !pendingOrder && !data?.membership.active);
   const priceCents = data?.product.amount_cents || 6800;
@@ -135,6 +147,32 @@ export default function MembershipPage(): ReactNode {
     }
   }
 
+  async function submitRedeem(event: React.FormEvent) {
+    event.preventDefault();
+    const trimmed = redeemCode.trim();
+    if (!trimmed || redeeming) return;
+    setRedeeming(true);
+    setRedeemError('');
+    setRedeemSuccess('');
+    try {
+      const response = await sub2ApiFetch(`${apiURL}/redeem`, {
+        method: 'POST',
+        headers: {Accept: 'application/json', 'Content-Type': 'application/json'},
+        body: JSON.stringify({code: trimmed}),
+      });
+      const body = await response.json().catch(() => ({})) as {message?: string; code?: string};
+      if (!response.ok) throw new Error(body.message || '兑换失败，请核对兑换码后重试');
+      setRedeemCode('');
+      setRedeemSuccess(body.message || '兑换成功，HackStart 永久会员已立即生效');
+      setPayment(null);
+      await load(false);
+    } catch (cause) {
+      setRedeemError(cause instanceof Error ? cause.message : '兑换失败，请稍后重试');
+    } finally {
+      setRedeeming(false);
+    }
+  }
+
   async function refreshStatus() {
     setRefreshing(true);
     await load(false);
@@ -158,19 +196,19 @@ export default function MembershipPage(): ReactNode {
   }, [pendingOrder, refreshing]);
 
   return (
-    <Layout title="HackStart 永久会员" description="加入 HackStart 永久会员，永久阅读完整的 Codex 学习内容。">
+    <Layout title="HackStart 永久会员" description="加入 HackStart 永久会员，畅读 7 本 AI 办公、工作流、知识库与 Agent 实战小册及全部 Workshop。">
       <div className={styles.shell}>
         <ResourceSidebar membershipMode />
         <main className={styles.page}>
           <section className={styles.hero}>
             <div className={styles.heroCopy}>
               <p className={styles.kicker}>HACKSTART 永久会员</p>
-              <Heading as="h1">一次加入，把 Codex 学明白</Heading>
-              <p className={styles.lead}>全套 8 本实战小册（457 节）、5 个真实办公与创作 Workshop，以及持续新增的实践案例，一次开通永久可读。</p>
+              <Heading as="h1">一次加入，把 AI 办公与工作流真正用起来</Heading>
+              <p className={styles.lead}>全套 7 本零基础实战小册（161 节扎实教程，每本开放前 2~3 节免费试读）、5 个真实办公与运营 Workshop，支持在线开通或兑换码秒激活。</p>
               <div className={styles.heroPoints}>
-                <span><BookOpenText />8 套系统小册</span>
+                <span><BookOpenText />7 套实战小册 · 17 节试读</span>
                 <span><Wrench />5 个实战 Workshop</span>
-                <span><Sparkles />后续更新永久免费</span>
+                <span><KeyRound />支持在线支付 / 兑换码激活</span>
               </div>
             </div>
             <aside className={styles.priceCard}>
@@ -183,7 +221,7 @@ export default function MembershipPage(): ReactNode {
                 ) : !session ? (
                   <Link className={styles.heroCtaBtn} to={loginHref}>登录并开通永久会员 <ArrowRight /></Link>
                 ) : data?.membership.active ? (
-                  <Link className={styles.heroCtaBtn} to={returnChapter || '/docs/codexstart/intro/'}>
+                  <Link className={styles.heroCtaBtn} to={returnChapter || '/docs/ai-ppt/intro/'}>
                     {returnChapter ? '继续阅读刚才的章节' : '永久会员已生效 · 开始学习'} <ArrowRight />
                   </Link>
                 ) : pendingOrder ? (
@@ -215,10 +253,57 @@ export default function MembershipPage(): ReactNode {
               <p>系统小册、实战工坊与社群支持全部打包，没有二次收费。</p>
             </div>
             <div className={styles.valueList}>
-              <div><BookOpenText /><span><strong>8 套 Codex 系列小册（457 节）</strong><small>覆盖零基础入门、知识库、办公自动化、视频剪辑/制作、图片生成、3D 建模与游戏开发。</small></span></div>
+              <div><BookOpenText /><span><strong>7 套 AI 办公、工作流与 Agent 实战小册（161 节）</strong><small>覆盖 AI 做 PPT、表格与数据分析、文档会议与汇报、飞书零基础自动化、个人 AI 知识库、零代码工作流（Coze/Dify/n8n）与 AI Agent 数字员工。</small></span></div>
               <div><Wrench /><span><strong>5 个真实场景 Workshop 与打卡社区</strong><small>跟着步骤完成工作简报、跨境上新、飞书看板、视觉套件与 Remotion 视频并提交复盘。</small></span></div>
-              <div><Crown /><span><strong>一次开通，永久反复阅读与更新</strong><small>无需按年续费，当前全部会员内容与后续新上架课程均直接解锁。</small></span></div>
-              <div><MessageCircle /><span><strong>技术交流群与远程安装协助</strong><small>支持进入微信技术群交流使用心得，遇到环境与配置问题可获取协助。</small></span></div>
+              <div><Crown /><span><strong>一次开通，永久反复阅读与更新</strong><small>无需按年续费，当前 7 本小册与后续同系列升级更新均直接解锁。</small></span></div>
+              <div><MessageCircle /><span><strong>技术交流群与实操答疑支持</strong><small>支持进入微信技术群交流办公与工作流心得，配合排错手册与社区发帖快速解决卡点。</small></span></div>
+            </div>
+          </section>
+
+          <section ref={redeemRef} className={styles.redeemPanel} aria-label="兑换码激活会员">
+            <div className={styles.redeemIntro}>
+              <p className={styles.eyebrow}>REDEEM CODE</p>
+              <Heading as="h2" id="redeem">已有兑换码？3 秒激活永久会员</Heading>
+              <p>如果你在小红书店铺、微信私域或团队团购中获取了 HackStart 永久会员兑换码，输入下方即可立即解锁全套 7 本实战小册与 Workshop。</p>
+            </div>
+            <div className={styles.redeemBody}>
+              {loading ? (
+                <span className={styles.hint}><LoaderCircle className={styles.spin} /> 正在读取账户状态…</span>
+              ) : !session ? (
+                <div className={styles.redeemGuest}>
+                  <span>请先登录你的 HackStart 账号，再输入兑换码激活永久会员。</span>
+                  <Link className={styles.primary} to={redeemLoginHref}><KeyRound />登录后兑换 <ArrowRight /></Link>
+                </div>
+              ) : data?.membership.active ? (
+                <div className={styles.success}>
+                  <Check />
+                  <span>{redeemSuccess || '你的账号已是 HackStart 永久会员，无需重复兑换；多余兑换码可转赠朋友使用。'}</span>
+                </div>
+              ) : (
+                <form className={styles.redeemForm} onSubmit={(event) => void submitRedeem(event)}>
+                  <div className={styles.redeemInputRow}>
+                    <input
+                      type="text"
+                      className={styles.redeemInput}
+                      value={redeemCode}
+                      onChange={(event) => setRedeemCode(event.target.value.toUpperCase())}
+                      placeholder="请输入兑换码，例如：HS-A7K9-M2P4-Q8X3"
+                      maxLength={64}
+                      autoComplete="off"
+                      spellCheck={false}
+                      disabled={redeeming}
+                      aria-label="会员兑换码"
+                    />
+                    <button type="submit" className={styles.primary} disabled={redeeming || !redeemCode.trim()}>
+                      {redeeming ? <LoaderCircle className={styles.spin} /> : <KeyRound />}
+                      {redeeming ? '正在兑换…' : '立即激活会员'}
+                    </button>
+                  </div>
+                  {redeemError && <p className={styles.redeemError} role="alert">{redeemError}</p>}
+                  {redeemSuccess && <p className={styles.success} role="status"><Check />{redeemSuccess}</p>}
+                  <small className={styles.hint}>兑换码不区分大小写，单个兑换码仅限使用一次，核销后永久生效。</small>
+                </form>
+              )}
             </div>
           </section>
 
@@ -301,9 +386,9 @@ export default function MembershipPage(): ReactNode {
                   <Check />
                   <div>
                     <Heading as="h2">会员已生效</Heading>
-                    <p>现在可以畅读全套 8 本 Codex 小册与全部 Workshop 指南。</p>
+                    <p>现在可以畅读全套 7 本 AI 实战小册与全部 Workshop 指南。</p>
                   </div>
-                  <Link className={styles.primary} to={returnChapter || '/docs/codexstart/intro/'}>
+                  <Link className={styles.primary} to={returnChapter || '/docs/ai-ppt/intro/'}>
                     {returnChapter ? '回到刚才的章节' : '开始阅读课程'} <ArrowRight />
                   </Link>
                 </section>
@@ -348,13 +433,17 @@ export default function MembershipPage(): ReactNode {
               </details>
               <details>
                 <summary>哪些内容是免费的，哪些需要永久会员？</summary>
-                <p>《API 接入指引》《Codex 官方案例》《插件与技能小册》共 173 篇教程以及资源导航、社区讨论完全免费开放；8 套系统小册与 5 个实战 Workshop 正文面向永久会员开放。</p>
+                <p>《API 接入指引》《Codex 官方案例》《插件与技能小册》共 173 篇教程、每本付费小册前 2~3 节免费试读以及资源导航、社区讨论完全免费开放；7 套 AI 办公/工作流/Agent 实战小册（161 节）完整正文与 5 个实战 Workshop 面向永久会员开放。</p>
+              </details>
+              <details>
+                <summary>在小红书或微信获取了兑换码怎么使用？</summary>
+                <p>登录 HackStart 账号后，在本页「已有兑换码？3 秒激活永久会员」输入框中粘贴兑换码并点击激活即可立即开通永久会员，无需再次付款。</p>
               </details>
             </div>
           </section>
 
           <footer className={styles.footer}>
-            <Link to="/docs/codexstart/intro/">先浏览课程目录</Link>
+            <Link to="/">先浏览全部 7 本小册目录</Link>
             <span>课程目录与 173 篇公开教程免费阅读，会员正文开通即享。</span>
           </footer>
         </main>

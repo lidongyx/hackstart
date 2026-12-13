@@ -68,11 +68,16 @@ const config: Config = {
     async parseFrontMatter(params) {
       const result = await params.defaultParseFrontMatter(params);
       if (isProtectedMemberDoc(params.filePath)) {
+        const explicitDesc = typeof result.frontMatter.description === 'string'
+          ? result.frontMatter.description.trim()
+          : '';
         return {
           ...result,
           frontMatter: {
             ...result.frontMatter,
-            description: '',
+            // Preserve the explicit catalog blurb for chapter cards, but prevent
+            // Docusaurus from auto-excerpting protected body content when absent.
+            description: explicitDesc,
           },
         };
       }

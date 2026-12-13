@@ -1,6 +1,6 @@
 ---
-title: CodexStart 零基础课程
-description: 面向零基础用户的 Codex 完整入门课：从第一次对话、Agent 工作方式和权限安全，到浏览器、办公自动化、音视频、HTML 工作台与个人工作流。
+title: 零基础上手 AI Agent：数字员工实战
+description: "面向非程序员与职场进阶者，从大白话理解 Agent、装机安全边界、四要素任务卡、Skill 与 MCP 扩展，到文件批处理、浏览器自动化与一人公司数字员工协作实战。"
 displayed_sidebar: codexstartSidebar
 sidebar_position: 1
 hide_title: true

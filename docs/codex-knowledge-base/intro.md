@@ -1,6 +1,6 @@
 ---
-title: Codex 与知识库
-description: 把文件、网页和经验整理成可检索、可维护、可以持续更新的个人知识库。
+title: 打造个人 AI 知识库与工作台
+description: "告别吃灰收藏夹！面向职场人与自媒体创作者，用飞书知识库、NotebookLM、ima 与本地 Markdown + AI 搭出可检索、可溯源、能持续产出的第二大脑。"
 displayed_sidebar: codex-knowledge-baseSidebar
 sidebar_position: 1
 hide_title: true
