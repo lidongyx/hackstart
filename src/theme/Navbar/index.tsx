@@ -9,6 +9,7 @@ import {
   Boxes,
   Cable,
   ChevronDown,
+  Compass,
   Crown,
   LogOut,
   MessageCircle,
@@ -28,6 +29,9 @@ import {fetchCurrentSub2ApiUser, getStoredSub2ApiUser, subscribeToSub2ApiAuth, t
 const isIntegrationPath = (path: string) =>
   path.startsWith('/docs/integration') || path === '/integration' || path.startsWith('/integration/');
 
+const isBotMapPath = (path: string) =>
+  path.startsWith('/docs/bot-map') || path === '/bot-map' || path.startsWith('/bot-map/');
+
 const primaryItems = [
   {
     label: '系列课程',
@@ -39,7 +43,14 @@ const primaryItems = [
       path === '/book/' ||
       (path.startsWith('/docs/') &&
         !path.startsWith('/docs/workshops/') &&
-        !isIntegrationPath(path)),
+        !isIntegrationPath(path) &&
+        !isBotMapPath(path)),
+  },
+  {
+    label: '选型地图',
+    href: '/docs/bot-map/intro/',
+    icon: Compass,
+    match: isBotMapPath,
   },
   {
     label: '接入教程',

@@ -30,6 +30,10 @@ Workshop 的重点不是展示“AI 生成过什么”，而是让别人可以�
 | [用 Codex + 飞书做一页数据可视化](./feishu-data-dashboard/intro.md) | 数据运营、销售、管理汇报 | 90-120 分钟 | 一页飞书数据报告和下一步行动 |
 | [用 Codex + Remotion + HyperFrames 生成短视频](./remotion-hyperframes-video/intro.md) | 视频剪辑、课程、短视频 | 120-180 分钟 | 一条 30-60 秒视频和可复用工程文件 |
 | [用 Codex 做一份外贸产品上架包](./cross-border-listing/intro.md) | 外贸、跨境电商、客户跟进 | 90-120 分钟 | 一份中英双语产品资料和询盘跟进表 |
+| [30 分钟搭一个 7×24 微信/飞书每日情报 Bot](./bot-daily-radar/intro.md) | 运营、产品、个体创业者 | 60-90 分钟 | 可运行的定时情报摘要规则与群推送卡片 |
+| [做一套电商主图与投流测试素材包](./ecommerce-ad-kit/intro.md) | 国内电商、跨境卖家、投流运营 | 90-120 分钟 | 3 组主图 brief 与成图、10 条投流钩子与保本 ROI 表 |
+| [30 分钟产出一条数字人口播短视频](./digital-human-short-video/intro.md) | 老板 IP、门店获客、短视频带货 | 60-90 分钟 | 一条 45-60 秒可发布数字人口播混剪成片 |
+| [用 AI 做一堂互动公开课课件与随堂测验页](./ai-interactive-lesson/intro.md) | 中小学/高校教师、教培与家长 | 60-90 分钟 | 分层教案、5 道变式题与离线可用 HTML 课堂互动页 |
 
 ## 打卡边界
 

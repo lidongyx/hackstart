@@ -12,8 +12,10 @@ import {
   ChevronRight,
   ClipboardCheck,
   CodeXml,
+  Compass,
   Crown,
   FileText,
+  GraduationCap,
   Home,
   LayoutGrid,
   LogIn,
@@ -23,15 +25,18 @@ import {
   Moon,
   Puzzle,
   Search,
+  ShoppingBag,
   Sun,
   UserRound,
   UsersRound,
+  Video,
   Workflow,
   Wrench,
   X,
 } from 'lucide-react';
 import clsx from 'clsx';
 
+import {TOTAL_BOOK_COUNT} from '@site/src/lib/bookCatalog';
 import {courseIntroPath, isPublicTutorialCourse, useHackstartCourses} from '@site/src/lib/courses';
 import {logoutRemote} from '@site/src/lib/api';
 import {fetchCurrentSub2ApiUser, getStoredSub2ApiUser, subscribeToSub2ApiAuth, type Sub2ApiUser} from '@site/src/lib/sub2api-auth';
@@ -178,9 +183,15 @@ export default function MobileBottomNav(): ReactNode {
   const homeCards: SheetCardItem[] = [
     {
       label: 'HackStart 首页',
-      detail: '回到首页，浏览全部方向与核心内容入口',
+      detail: '回到首页，浏览全部 6 大方向与核心内容入口',
       href: '/',
       icon: <Home aria-hidden="true" />,
+    },
+    {
+      label: '2026 AI Bot 选型地图',
+      detail: '30 秒对比 OpenClaw、Manus、扣子与电商/视频/教育工具（免费）',
+      href: '/docs/bot-map/intro/',
+      icon: <Compass aria-hidden="true" />,
     },
     {
       label: 'API 接入教程',
@@ -190,7 +201,7 @@ export default function MobileBottomNav(): ReactNode {
     },
     {
       label: '永久会员服务',
-      detail: '一次开通，永久畅读全部 9 本实战小册与工坊',
+      detail: `一次开通，永久畅读全部 ${TOTAL_BOOK_COUNT} 本实战小册与工坊`,
       href: '/membership/',
       icon: <Crown aria-hidden="true" />,
     },
@@ -204,7 +215,7 @@ export default function MobileBottomNav(): ReactNode {
 
   const bookCategoryCards: SheetCardItem[] = [
     {
-      label: '全部 9 本实战小册',
+      label: `全部 ${TOTAL_BOOK_COUNT} 本实战小册`,
       detail: '按推荐顺序浏览全部会员小册与免费试读章节',
       href: '/book/',
       icon: <LayoutGrid aria-hidden="true" />,
@@ -222,10 +233,28 @@ export default function MobileBottomNav(): ReactNode {
       icon: <Workflow aria-hidden="true" />,
     },
     {
-      label: 'AI Agent 与数字员工',
-      detail: '数字员工实战、Codex 进阶场景与插件 Skill 扩展',
+      label: 'AI Agent 与最新 Bot',
+      detail: '数字员工、OpenClaw/Manus/扣子、Codex 进阶与零代码造工具',
       href: '/book/?category=agent',
       icon: <Bot aria-hidden="true" />,
+    },
+    {
+      label: 'AI 电商与跨境运营',
+      detail: '商品视觉与智能投流、多店指纹浏览器与 RPA 自动化',
+      href: '/book/?category=ecommerce',
+      icon: <ShoppingBag aria-hidden="true" />,
+    },
+    {
+      label: 'AI 视频与内容营销',
+      detail: '短视频批量剪辑与数字人、小红书/公众号与私域转化',
+      href: '/book/?category=media',
+      icon: <Video aria-hidden="true" />,
+    },
+    {
+      label: 'AI 教育与团队管理',
+      detail: '教师备课批改与家长辅导、老板 AI 销售招聘与管理',
+      href: '/book/?category=industry',
+      icon: <GraduationCap aria-hidden="true" />,
     },
   ];
 
@@ -325,7 +354,7 @@ export default function MobileBottomNav(): ReactNode {
         },
         {
           label: '永久会员服务',
-          detail: '了解 9 本实战小册权益或使用兑换码激活',
+          detail: `了解 ${TOTAL_BOOK_COUNT} 本实战小册权益或使用兑换码激活`,
           href: '/membership/',
           icon: <Crown aria-hidden="true" />,
         },

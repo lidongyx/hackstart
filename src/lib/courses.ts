@@ -18,6 +18,7 @@ export type HackstartCourse = {
 
 export const PUBLIC_TUTORIAL_DOCS_PATHS = new Set([
   'integration',
+  'bot-map',
   'usecase',
   'plugin-skill-handbook',
 ]);

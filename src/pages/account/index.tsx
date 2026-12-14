@@ -4,7 +4,7 @@ import {ArrowUpRight, LoaderCircle} from 'lucide-react';
 import AccountShell from '@site/src/components/account/AccountShell';
 import styles from '@site/src/components/account/styles.module.css';
 import {getCourses, getLearningHistory, getMembership} from '@site/src/lib/api';
-import {bookCatalog, RETIRED_COURSE_CODES} from '@site/src/lib/bookCatalog';
+import {bookCatalog, RETIRED_COURSE_CODES, TOTAL_BOOK_COUNT} from '@site/src/lib/bookCatalog';
 import type {Course, LearningHistoryItem, MembershipResponse} from '@site/src/lib/types';
 
 function Overview() {
@@ -56,7 +56,7 @@ function Overview() {
     <section className={styles.status}>
       <div>
         <h2>{membership?.active ? '永久会员有效' : membership?.member ? '永久会员' : '尚未开通会员'}</h2>
-        <p>{membership?.active ? '永久有效 · 可阅读全部 9 本会员小册与后续更新' : 'HackStart 永久会员 · 支持在线开通或兑换码激活'}</p>
+        <p>{membership?.active ? `永久有效 · 可阅读全部 ${TOTAL_BOOK_COUNT} 本会员小册与后续更新` : 'HackStart 永久会员 · 支持在线开通或兑换码激活'}</p>
       </div>
       <div style={{display: 'flex', flexWrap: 'wrap', gap: '8px'}}>
         {!membership?.active && <Link className={styles.secondary} to="/membership/#redeem">兑换码激活</Link>}

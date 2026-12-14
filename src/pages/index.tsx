@@ -9,14 +9,24 @@ import {
   Bot,
   Briefcase,
   Cable,
+  Compass,
+  GraduationCap,
   History,
   LoaderCircle,
   MessageCircle,
+  ShoppingBag,
   Smartphone,
+  Video,
   Workflow,
 } from 'lucide-react';
 
-import {bookCategoryGroups, bookCatalog, type BookCategoryKey} from '@site/src/lib/bookCatalog';
+import {
+  bookCategoryGroups,
+  bookCatalog,
+  TOTAL_BOOK_COUNT,
+  TOTAL_PREVIEW_COUNT,
+  type BookCategoryKey,
+} from '@site/src/lib/bookCatalog';
 import {
   courseIntroPath,
   isPublicTutorialCourse,
@@ -32,9 +42,18 @@ import styles from './courses.module.css';
 const fallbackCategory = '专题小册';
 type CategoryKey = 'all' | BookCategoryKey;
 
+const VALID_CATEGORY_KEYS = new Set<BookCategoryKey>([
+  'office',
+  'workflow',
+  'agent',
+  'ecommerce',
+  'media',
+  'industry',
+]);
+
 function parseCategoryParam(search: string): CategoryKey {
-  const value = new URLSearchParams(search).get('category');
-  if (value === 'office' || value === 'workflow' || value === 'agent') return value;
+  const value = new URLSearchParams(search).get('category') as BookCategoryKey | null;
+  if (value && VALID_CATEGORY_KEYS.has(value)) return value;
   return 'all';
 }
 
@@ -54,7 +73,10 @@ function courseCategoryKey(course: HackstartCourse): Exclude<CategoryKey, 'all'>
   const label = courseCategory(course);
   if (/办公|职场|PPT|表格|文档|汇报/.test(label)) return 'office';
   if (/工作流|知识库|飞书|自动化/.test(label)) return 'workflow';
-  if (/Agent|数字员工|智能体/.test(label)) return 'agent';
+  if (/Agent|数字员工|智能体|Bot|小工具|落地页/.test(label)) return 'agent';
+  if (/电商|跨境|投流|多店|指纹/.test(label)) return 'ecommerce';
+  if (/视频|剪辑|数字人|内容营销|小红书|私域/.test(label)) return 'media';
+  if (/教育|教学|家长|管理|销售|招聘/.test(label)) return 'industry';
   return 'other';
 }
 
@@ -62,6 +84,9 @@ function categoryIcon(category: CategoryKey) {
   if (category === 'office') return Briefcase;
   if (category === 'workflow') return Workflow;
   if (category === 'agent') return Bot;
+  if (category === 'ecommerce') return ShoppingBag;
+  if (category === 'media') return Video;
+  if (category === 'industry') return GraduationCap;
   return BookOpen;
 }
 
@@ -138,17 +163,14 @@ export default function Home(): React.ReactNode {
     [seriesCourses],
   );
 
-  const totalPreviewChapters = useMemo(
-    () => bookCatalog.reduce((sum, book) => sum + book.previewCount, 0),
-    [],
-  );
-
   const activeHeading = activeCategory === 'all'
     ? '推荐学习顺序'
     : bookCategoryGroups.find((group) => group.key === activeCategory)?.label || '学习路径';
 
   return (
-    <Layout title="HackStart AI 实战小册" description="面向零基础职场人与创作者的 9 本 AI 办公、工作流、知识库与 Codex / Agent 实战小册，永久会员畅读全部章节。">
+    <Layout
+      title="HackStart AI 实战小册"
+      description={`面向零技术初学者的 ${TOTAL_BOOK_COUNT} 本 AI 办公、工作流、Agent & 最新 Bot、电商投流与多店矩阵、短视频数字人、内容营销、教育与团队管理实战小册，永久会员畅读全部章节。`}>
       <main className={styles.page}>
         <div className={styles.shell}>
           <aside className={styles.sidebar} aria-label="小册导航">
@@ -167,14 +189,14 @@ export default function Home(): React.ReactNode {
             <header className={styles.header}>
               <div className={styles.headerMain}>
                 <p className={styles.eyebrow}>HACKSTART COURSE LIBRARY</p>
-                <h1>AI 办公 · 工作流 · Agent 实战小册</h1>
+                <h1>AI 办公 · Bot 工作流 · 商业实战小册</h1>
                 <p className={styles.lead}>
-                  面向零编程基础的职场人士与一人公司，用 9 本系统实战小册打通 PPT、表格、文档汇报、飞书自动化、知识库、零代码工作流、Codex 进阶与插件/Skill 扩展实战。
+                  面向零技术基础的职场人、电商运营、创作者、老师与团队老板，用 {TOTAL_BOOK_COUNT} 本系统实战小册打通日常办公、工作流、最新 AI Bot（OpenClaw / Manus / 扣子 / Codex）、电商投流与多店矩阵、短视频数字人、内容私域、教育教学与企业管理。
                 </p>
               </div>
               <div className={styles.headerStats} aria-label="课程库概览">
                 <div>
-                  <strong>{seriesCourses.length || bookCatalog.length}</strong>
+                  <strong>{seriesCourses.length || TOTAL_BOOK_COUNT}</strong>
                   <span>系列小册</span>
                 </div>
                 <div>
@@ -182,7 +204,7 @@ export default function Home(): React.ReactNode {
                   <span>系统章节</span>
                 </div>
                 <div>
-                  <strong>{totalPreviewChapters}</strong>
+                  <strong>{TOTAL_PREVIEW_COUNT}</strong>
                   <span>免费试读</span>
                 </div>
               </div>
@@ -208,30 +230,20 @@ export default function Home(): React.ReactNode {
                 onClick={() => setActiveCategory('all')}>
                 <BookOpen aria-hidden="true" />全部小册
               </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeCategory === 'office'}
-                className={activeCategory === 'office' ? styles.active : undefined}
-                onClick={() => setActiveCategory('office')}>
-                <Briefcase aria-hidden="true" />AI 办公与职场提效
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeCategory === 'workflow'}
-                className={activeCategory === 'workflow' ? styles.active : undefined}
-                onClick={() => setActiveCategory('workflow')}>
-                <Workflow aria-hidden="true" />AI 工作流与知识库
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeCategory === 'agent'}
-                className={activeCategory === 'agent' ? styles.active : undefined}
-                onClick={() => setActiveCategory('agent')}>
-                <Bot aria-hidden="true" />AI Agent 与数字员工
-              </button>
+              {bookCategoryGroups.map((group) => {
+                const Icon = categoryIcon(group.key);
+                return (
+                  <button
+                    key={group.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeCategory === group.key}
+                    className={activeCategory === group.key ? styles.active : undefined}
+                    onClick={() => setActiveCategory(group.key)}>
+                    <Icon aria-hidden="true" />{group.label}
+                  </button>
+                );
+              })}
             </div>
 
             <div className={styles.listHeading}>
@@ -248,12 +260,28 @@ export default function Home(): React.ReactNode {
               </ol>
             )}
 
-            <section className={styles.freeSection} aria-label="免费 API 接入教程">
+            <section className={styles.freeSection} aria-label="免费公开速查与接入教程">
               <div className={styles.listHeading}>
-                <h2>免费 API 接入教程</h2>
-                <span>无需登录与会员，一页搞定国内最推荐的 Codex + GPT + DeepSeek 组合</span>
+                <h2>免费公开指南（无需登录与会员）</h2>
+                <span>30 秒选对 2026 主流 AI Bot 与工具链，一页搞定国内 API 与桌面端接入</span>
               </div>
-              <div className={styles.freeSingleGrid}>
+              <div className={styles.freeTwoGrid}>
+                <Link className={styles.freeCard} to="/docs/bot-map/intro/">
+                  <div className={styles.freeCardTop}>
+                    <span className={styles.freeIcon} aria-hidden="true"><Compass /></span>
+                    <span className={styles.freeBadge}>公开免费 · 30 秒选型</span>
+                  </div>
+                  <h3>2026 AI 工具与 Bot 选型地图</h3>
+                  <p>
+                    全面对比 OpenClaw、Manus、扣子空间、Claude Cowork 与 Codex，按职场办公、电商多店、短视频数字人、教育与团队管理 6 大场景直接给出黄金工具组合与避坑清单。
+                  </p>
+                  <span className={styles.freeLink}>
+                    <Compass aria-hidden="true" />
+                    查看免费选型地图
+                    <ArrowUpRight aria-hidden="true" />
+                  </span>
+                </Link>
+
                 <Link className={styles.freeCard} to="/docs/integration/intro/">
                   <div className={styles.freeCardTop}>
                     <span className={styles.freeIcon} aria-hidden="true"><Cable /></span>
@@ -261,7 +289,7 @@ export default function Home(): React.ReactNode {
                   </div>
                   <h3>HackStart API 与国内最强 AI 开发工作流接入指南</h3>
                   <p>
-                    完整覆盖账号充值、API Key、Codex 桌面端 &amp; CC Switch、Codex CLI、DeepSeek Harness 与 Cherry Studio；重点介绍 T3 Code 与 Orca，手把手教你在中国国内用手机远程控制电脑桌面端软件开发。
+                    完整覆盖账号充值、API Key、Codex 桌面端 &amp; CC Switch、Codex CLI、DeepSeek Harness 与 Cherry Studio；重点介绍 T3 Code 与 Orca，手把手教你用手机远程控制电脑干活。
                   </p>
                   <span className={styles.freeLink}>
                     <Smartphone aria-hidden="true" />

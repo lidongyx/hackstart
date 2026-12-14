@@ -249,11 +249,10 @@
 }
 
 .tabs {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   margin: 26px 0 26px;
-  overflow-x: auto;
-  scrollbar-width: none;
   border: 1px solid var(--hs-line);
   border-radius: 11px;
   padding: 4px;
@@ -400,6 +399,24 @@ a.card:focus-visible {
   border-color: rgba(124, 58, 237, 0.2);
 }
 
+.card[data-group='ecommerce'] .icon {
+  color: #ea580c;
+  background: rgba(234, 88, 12, 0.09);
+  border-color: rgba(234, 88, 12, 0.2);
+}
+
+.card[data-group='media'] .icon {
+  color: #db2777;
+  background: rgba(219, 39, 119, 0.09);
+  border-color: rgba(219, 39, 119, 0.2);
+}
+
+.card[data-group='industry'] .icon {
+  color: #0d9488;
+  background: rgba(13, 148, 136, 0.09);
+  border-color: rgba(13, 148, 136, 0.2);
+}
+
 [data-theme='dark'] .card[data-group='office'] .icon {
   color: #60a5fa;
   background: rgba(96, 165, 250, 0.14);
@@ -416,6 +433,24 @@ a.card:focus-visible {
   color: #a78bfa;
   background: rgba(167, 139, 250, 0.14);
   border-color: rgba(167, 139, 250, 0.26);
+}
+
+[data-theme='dark'] .card[data-group='ecommerce'] .icon {
+  color: #fb923c;
+  background: rgba(251, 146, 60, 0.14);
+  border-color: rgba(251, 146, 60, 0.26);
+}
+
+[data-theme='dark'] .card[data-group='media'] .icon {
+  color: #f472b6;
+  background: rgba(244, 114, 182, 0.14);
+  border-color: rgba(244, 114, 182, 0.26);
+}
+
+[data-theme='dark'] .card[data-group='industry'] .icon {
+  color: #2dd4bf;
+  background: rgba(45, 212, 191, 0.14);
+  border-color: rgba(45, 212, 191, 0.26);
 }
 
 .icon svg {
@@ -541,6 +576,12 @@ a.card:focus-visible {
 .freeGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.freeTwoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -715,7 +756,8 @@ a.card:focus-visible {
     font-size: 13px;
   }
 
-  .freeGrid {
+  .freeGrid,
+  .freeTwoGrid {
     grid-template-columns: 1fr;
   }
 

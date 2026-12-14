@@ -3,6 +3,7 @@ import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 
+import {TOTAL_BOOK_COUNT} from '@site/src/lib/bookCatalog';
 import styles from './qrcode.module.css';
 
 const groupQrcodeUrl =
@@ -67,7 +68,7 @@ export default function QrcodePage(): ReactNode {
 
           <div className={styles.actions}>
             <Link className={styles.primaryButton} to="/book/">
-              浏览 9 本实战小册
+              浏览 {TOTAL_BOOK_COUNT} 本实战小册
             </Link>
             <Link className={styles.secondaryButton} to="/">
               返回首页

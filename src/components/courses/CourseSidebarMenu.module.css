@@ -74,6 +74,18 @@
   color: #7c3aed;
 }
 
+.group[data-group='ecommerce'] .icon {
+  color: #ea580c;
+}
+
+.group[data-group='media'] .icon {
+  color: #db2777;
+}
+
+.group[data-group='industry'] .icon {
+  color: #0d9488;
+}
+
 .group[data-group='other'] .icon {
   color: var(--hs-muted);
 }
@@ -96,4 +108,16 @@
 
 [data-theme='dark'] .group[data-group='agent'] .icon {
   color: #a78bfa;
+}
+
+[data-theme='dark'] .group[data-group='ecommerce'] .icon {
+  color: #fb923c;
+}
+
+[data-theme='dark'] .group[data-group='media'] .icon {
+  color: #f472b6;
+}
+
+[data-theme='dark'] .group[data-group='industry'] .icon {
+  color: #2dd4bf;
 }

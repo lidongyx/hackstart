@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import clsx from 'clsx';
 
+import {TOTAL_BOOK_COUNT} from '@site/src/lib/bookCatalog';
 import styles from './IntegrationGuidePage.module.css';
 
 type DesktopOS = 'mac-arm' | 'mac-intel' | 'windows';
@@ -1050,13 +1051,13 @@ New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\\.codex" | Out-Null`
               <div>
                 <h3>接入完成后，下一步怎么快速把效率拉满？</h3>
                 <p>
-                  配置跑通只是起点。去浏览全套 9 本零基础 AI 办公、工作流、Codex 进阶与插件/Skill 实战小册（每本均开放免费试读），或扫码加入技术交流群获取安装协助。
+                  配置跑通只是起点。去浏览全套 {TOTAL_BOOK_COUNT} 本零基础 AI 办公、最新 Bot 工作流、电商、短视频数字人、教育与团队管理实战小册（每本均开放免费试读），或扫码加入技术交流群获取安装协助。
                 </p>
               </div>
               <div className={styles.heroActions}>
                 <Link className={styles.primaryBtn} to="/book/">
                   <BookOpen aria-hidden="true" />
-                  浏览 9 本实战小册
+                  浏览 {TOTAL_BOOK_COUNT} 本实战小册
                   <ArrowRight aria-hidden="true" />
                 </Link>
                 <Link className={styles.secondaryBtn} to="/qrcode">

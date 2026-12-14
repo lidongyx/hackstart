@@ -1,6 +1,16 @@
 import React, {useMemo, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
-import {BookOpen, Bot, Briefcase, Cable, Workflow} from 'lucide-react';
+import {
+  BookOpen,
+  Bot,
+  Briefcase,
+  Cable,
+  Compass,
+  GraduationCap,
+  ShoppingBag,
+  Video,
+  Workflow,
+} from 'lucide-react';
 
 import {bookCategoryGroups, bookCatalog, type BookCategoryKey} from '@site/src/lib/bookCatalog';
 import {courseIntroPath, isPublicTutorialCourse, type HackstartCourse} from '@site/src/lib/courses';
@@ -15,6 +25,7 @@ type Props = {
 };
 
 const FREE_TUTORIAL_LINKS = [
+  {label: '2026 AI Bot 选型地图（免费）', href: '/docs/bot-map/intro/', icon: Compass},
   {label: 'API 接入教程（免费一页）', href: '/docs/integration/intro/', icon: Cable},
 ];
 
@@ -24,7 +35,10 @@ function categoryKey(course: HackstartCourse): CategoryKey {
   const label = course.category || course.group || course.nav_group || '';
   if (/办公|职场|PPT|表格|文档|汇报/.test(label)) return 'office';
   if (/工作流|知识库|飞书|自动化/.test(label)) return 'workflow';
-  if (/Agent|数字员工|智能体/.test(label)) return 'agent';
+  if (/Agent|数字员工|智能体|Bot|小工具|落地页/.test(label)) return 'agent';
+  if (/电商|跨境|投流|多店|指纹/.test(label)) return 'ecommerce';
+  if (/视频|剪辑|数字人|内容营销|小红书|私域/.test(label)) return 'media';
+  if (/教育|教学|家长|管理|销售|招聘/.test(label)) return 'industry';
   return 'other';
 }
 
@@ -32,6 +46,9 @@ function categoryIcon(category: CategoryKey) {
   if (category === 'office') return Briefcase;
   if (category === 'workflow') return Workflow;
   if (category === 'agent') return Bot;
+  if (category === 'ecommerce') return ShoppingBag;
+  if (category === 'media') return Video;
+  if (category === 'industry') return GraduationCap;
   return BookOpen;
 }
 

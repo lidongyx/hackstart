@@ -2,6 +2,8 @@ import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import {ExternalLink, MessageCircle} from 'lucide-react';
 
+import {TOTAL_BOOK_COUNT} from '@site/src/lib/bookCatalog';
+import {TOTAL_WORKSHOP_COUNT} from '@site/src/lib/workshops';
 import styles from './SiteFooter.module.css';
 
 export default function SiteFooter(): ReactNode {
@@ -13,7 +15,7 @@ export default function SiteFooter(): ReactNode {
             <img src="/img/hackstart.jpeg" alt="" />
             <span>HackStart</span>
           </Link>
-          <p>把 AI 办公、工作流与 Codex / Agent 放进真实职场：9 本实战小册、免费接入指南、Workshop 工坊与社区交流。</p>
+          <p>把 AI 办公、最新 Bot 工作流与电商/视频/教育/管理放进真实日常：{TOTAL_BOOK_COUNT} 本实战小册、免费选型与接入指南、{TOTAL_WORKSHOP_COUNT} 个 Workshop 工坊与社区交流。</p>
           <Link className={styles.groupBadge} to="/qrcode">
             <MessageCircle aria-hidden="true" />
             <span>加入技术交流群 & 售后答疑</span>
@@ -24,16 +26,17 @@ export default function SiteFooter(): ReactNode {
           <div>
             <h3>快速上手</h3>
             <ul>
+              <li><Link to="/docs/bot-map/intro/">2026 AI Bot 选型地图（免费）</Link></li>
               <li><Link to="/docs/integration/intro/">API 接入教程（免费一页）</Link></li>
-              <li><Link to="/docs/codex-mastery/intro/">Codex 进阶实战与高频场景</Link></li>
-              <li><Link to="/docs/codex-plugins-skills/intro/">Codex 插件、Skill 与 MCP 实战</Link></li>
+              <li><Link to="/docs/ai-bot-agents/intro/">最新 AI Bot 与 7×24 数字员工</Link></li>
+              <li><Link to="/docs/ai-ecommerce-matrix/intro/">AI 电商多店指纹浏览器自动化</Link></li>
             </ul>
           </div>
           <div>
             <h3>学习与实践</h3>
             <ul>
-              <li><Link to="/book/">AI 实战系列小册（9 套）</Link></li>
-              <li><Link to="/workshop/">Workshop 实践工坊</Link></li>
+              <li><Link to="/book/">AI 实战系列小册（{TOTAL_BOOK_COUNT} 套）</Link></li>
+              <li><Link to="/workshop/">Workshop 实践工坊（{TOTAL_WORKSHOP_COUNT} 个）</Link></li>
               <li><Link to="/resources/?category=modeling">资源导航 · Codex 案例</Link></li>
               <li><Link to="/resources/?category=skills">资源导航 · 精选技能</Link></li>
               <li><Link to="/community/">社区技术交流</Link></li>

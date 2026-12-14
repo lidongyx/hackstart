@@ -17,9 +17,11 @@ import DocBreadcrumbs from '@theme/DocBreadcrumbs';
 import ContentVisibility from '@theme/ContentVisibility';
 import type {Props} from '@theme/DocItem/Layout';
 
+import {TOTAL_BOOK_COUNT, TOTAL_CHAPTER_COUNT} from '@site/src/lib/bookCatalog';
 import {docLibrarySections, getDocLibrarySection, isDocLibraryIntro} from '@site/src/lib/docLibrary';
 import CourseAccessGate from '@site/src/components/docs/CourseAccessGate';
 import {useHackstartCoursesState} from '@site/src/lib/courses';
+import {TOTAL_WORKSHOP_COUNT} from '@site/src/lib/workshops';
 import styles from './styles.module.css';
 
 function useDocTOC() {
@@ -181,7 +183,7 @@ export default function DocItemLayout({children}: Props): ReactNode {
           <div className={styles.previewBanner}>
             <div className={styles.previewBannerCopy}>
               <span className={styles.previewBannerPill}><Sparkles aria-hidden="true" />免费试读</span>
-              <span>正在试读《{config.label}》公开章节，试读满意后可解锁全书与全部 9 本实战小册。</span>
+              <span>正在试读《{config.label}》公开章节，试读满意后可解锁全书与全部 {TOTAL_BOOK_COUNT} 本实战小册。</span>
             </div>
             <div className={styles.previewBannerActions}>
               <Link className={styles.previewBannerLink} to={membershipHref}>
@@ -207,7 +209,7 @@ export default function DocItemLayout({children}: Props): ReactNode {
                 <div className={styles.previewBottomCta}>
                   <div>
                     <strong>喜欢这一节的实战密度吗？解锁《{config.label}》完整章节</strong>
-                    <span>一次开通永久会员，畅读全套 9 本 AI 办公、工作流与 Codex / Agent 实战小册（199 节）及 5 个 Workshop；已有小红书/私域兑换码也可直接激活。</span>
+                    <span>一次开通永久会员，畅读全套 {TOTAL_BOOK_COUNT} 本 AI 办公、最新 Bot 工作流、电商、视频数字人、教育与管理实战小册（{TOTAL_CHAPTER_COUNT} 节）及 {TOTAL_WORKSHOP_COUNT} 个 Workshop；已有小红书/私域兑换码也可直接激活。</span>
                   </div>
                   <div className={styles.previewBottomActions}>
                     <Link className={styles.workshopCheckinBtn} to={membershipHref}>

@@ -62,9 +62,13 @@ const BUILTIN_WORKSHOP_COVERS: Record<string, string> = {
   'feishu-data-dashboard': '/img/workshops/feishu-data-dashboard.jpg',
   'remotion-hyperframes-video': '/img/workshops/remotion-hyperframes-video.jpg',
   'cross-border-listing': '/img/workshops/cross-border-listing.jpg',
+  'bot-daily-radar': '/img/workshops/bot-daily-radar.jpg',
+  'ecommerce-ad-kit': '/img/workshops/ecommerce-ad-kit.jpg',
+  'digital-human-short-video': '/img/workshops/digital-human-short-video.jpg',
+  'ai-interactive-lesson': '/img/workshops/ai-interactive-lesson.jpg',
 };
 
-const WORKSHOP_ACCENTS = ['#2563eb', '#7c3aed', '#0d9488', '#ea580c', '#0284c7'] as const;
+const WORKSHOP_ACCENTS = ['#2563eb', '#7c3aed', '#0d9488', '#ea580c', '#0284c7', '#4f46e5', '#d97706', '#db2777', '#059669'] as const;
 
 export function isGenericWorkshopCover(value?: string): boolean {
   const normalized = String(value || '').trim().toLowerCase();
@@ -228,7 +232,73 @@ export const fallbackWorkshops: readonly Workshop[] = [
     position: 50,
     published: true,
   },
+  {
+    id: 6,
+    site_code: 'hackstart',
+    code: 'bot-daily-radar',
+    category: '数字员工',
+    title: '30 分钟搭一个 7×24 微信/飞书每日情报 Bot',
+    docs_path: 'workshops/bot-daily-radar',
+    cover_url: '/img/workshops/bot-daily-radar.jpg',
+    summary: '用 OpenClaw 或扣子搭建自动采集行业热点与竞品动态、每日定时推送的随身情报 Bot。',
+    description: '',
+    difficulty: '入门',
+    difficulty_score: 2,
+    estimated_minutes: 90,
+    position: 60,
+    published: true,
+  },
+  {
+    id: 7,
+    site_code: 'hackstart',
+    code: 'ecommerce-ad-kit',
+    category: '电商投流',
+    title: '做一套电商主图与投流测试素材包',
+    docs_path: 'workshops/ecommerce-ad-kit',
+    cover_url: '/img/workshops/ecommerce-ad-kit.jpg',
+    summary: '从一款商品事实表出发，批量生成 3 组场景主图 brief、10 条投流短视频钩子脚本与保本 ROI 测算表。',
+    description: '',
+    difficulty: '入门',
+    difficulty_score: 2,
+    estimated_minutes: 120,
+    position: 70,
+    published: true,
+  },
+  {
+    id: 8,
+    site_code: 'hackstart',
+    code: 'digital-human-short-video',
+    category: '数字人视频',
+    title: '30 分钟产出一条数字人口播短视频',
+    docs_path: 'workshops/digital-human-short-video',
+    cover_url: '/img/workshops/digital-human-short-video.jpg',
+    summary: '完成去 AI 味口播脚本、合规数字人分身生成、剪映 AI 粗剪与 B-roll 混剪验收。',
+    description: '',
+    difficulty: '入门',
+    difficulty_score: 2,
+    estimated_minutes: 90,
+    position: 80,
+    published: true,
+  },
+  {
+    id: 9,
+    site_code: 'hackstart',
+    code: 'ai-interactive-lesson',
+    category: 'AI 教育',
+    title: '用 AI 做一堂互动公开课课件与随堂测验页',
+    docs_path: 'workshops/ai-interactive-lesson',
+    cover_url: '/img/workshops/ai-interactive-lesson.jpg',
+    summary: '从一节教材知识点出发，生成分层教案、5 道变式题和断网可用的单页 HTML 课堂互动小工具。',
+    description: '',
+    difficulty: '入门',
+    difficulty_score: 2,
+    estimated_minutes: 90,
+    position: 90,
+    published: true,
+  },
 ];
+
+export const TOTAL_WORKSHOP_COUNT = fallbackWorkshops.length;
 
 export function usePublicWorkshops(): WorkshopState {
   const {apiBase} = useWorkshopApi();
