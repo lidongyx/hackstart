@@ -544,6 +544,11 @@ a.card:focus-visible {
   gap: 14px;
 }
 
+.freeSingleGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .freeCard {
   display: flex;
   flex-direction: column;

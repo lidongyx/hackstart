@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   Bookmark,
   BookOpen,
-  BookOpenCheck,
   Boxes,
   Cable,
   ChevronDown,
@@ -15,9 +14,7 @@ import {
   MessageCircle,
   MessagesSquare,
   Moon,
-  Puzzle,
   Search,
-  Sparkles,
   Sun,
   UserRound,
   Wrench,
@@ -28,13 +25,8 @@ import {openSiteSearch} from '@site/src/components/common/SiteSearchModal';
 import {logoutRemote} from '@site/src/lib/api';
 import {fetchCurrentSub2ApiUser, getStoredSub2ApiUser, subscribeToSub2ApiAuth, type Sub2ApiUser} from '@site/src/lib/sub2api-auth';
 
-const PUBLIC_TUTORIAL_PREFIXES = ['/docs/integration/', '/docs/usecase/', '/docs/plugin-skill-handbook/'];
-
-const tutorialItems = [
-  {label: 'API 接入指引', desc: '17 篇 · 账号、Key、Codex 与编辑器配置', href: '/docs/integration/intro/', icon: Cable},
-  {label: 'Codex 官方与用户案例', desc: '109 篇 · 真实场景与能力实践', href: '/docs/usecase/intro/', icon: Sparkles},
-  {label: '插件与技能实践小册', desc: '47 篇 · MCP、插件与工作流指南', href: '/docs/plugin-skill-handbook/intro/', icon: Puzzle},
-];
+const isIntegrationPath = (path: string) =>
+  path.startsWith('/docs/integration') || path === '/integration' || path.startsWith('/integration/');
 
 const primaryItems = [
   {
@@ -43,10 +35,17 @@ const primaryItems = [
     icon: BookOpen,
     match: (path: string) =>
       path === '/' ||
+      path === '/book' ||
       path === '/book/' ||
       (path.startsWith('/docs/') &&
         !path.startsWith('/docs/workshops/') &&
-        !PUBLIC_TUTORIAL_PREFIXES.some((prefix) => path.startsWith(prefix))),
+        !isIntegrationPath(path)),
+  },
+  {
+    label: '接入教程',
+    href: '/docs/integration/intro/',
+    icon: Cable,
+    match: isIntegrationPath,
   },
   {
     label: 'Workshop',
@@ -79,9 +78,7 @@ export default function Navbar(): React.ReactNode {
   const {colorMode, setColorMode} = useColorMode();
   const [user, setUser] = useState<Sub2ApiUser | null>(null);
   const [authReady, setAuthReady] = useState(false);
-  const [tutorialsOpen, setTutorialsOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
-  const tutorialsRef = useRef<HTMLDivElement | null>(null);
   const accountRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -114,20 +111,17 @@ export default function Navbar(): React.ReactNode {
   }, []);
 
   useEffect(() => {
-    setTutorialsOpen(false);
     setAccountOpen(false);
   }, [pathname, search]);
 
   useEffect(() => {
-    if (!tutorialsOpen && !accountOpen) return undefined;
+    if (!accountOpen) return undefined;
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
-      if (tutorialsOpen && !tutorialsRef.current?.contains(target)) setTutorialsOpen(false);
       if (accountOpen && !accountRef.current?.contains(target)) setAccountOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setTutorialsOpen(false);
         setAccountOpen(false);
       }
     };
@@ -137,7 +131,7 @@ export default function Navbar(): React.ReactNode {
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [tutorialsOpen, accountOpen]);
+  }, [accountOpen]);
 
   async function handleLogout() {
     setAccountOpen(false);
@@ -147,7 +141,6 @@ export default function Navbar(): React.ReactNode {
 
   const nextColorMode = colorMode === 'dark' ? 'light' : 'dark';
   const loginHref = `/login/?redirect=${encodeURIComponent(pathname + search)}`;
-  const isTutorialActive = PUBLIC_TUTORIAL_PREFIXES.some((prefix) => pathname.startsWith(prefix));
   const isAccountActive = pathname.startsWith('/account') || pathname.startsWith('/profile');
 
   return (
@@ -159,49 +152,7 @@ export default function Navbar(): React.ReactNode {
         </Link>
 
         <nav className="hs-top-navbar__links" aria-label="主导航">
-          <Link
-            className={`hs-top-navbar__link ${primaryItems[0].match(pathname) ? 'is-active' : ''}`}
-            to={primaryItems[0].href}
-            aria-current={primaryItems[0].match(pathname) ? 'page' : undefined}>
-            <BookOpen aria-hidden="true" />
-            <span>{primaryItems[0].label}</span>
-          </Link>
-
-          <div className="hs-top-navbar__dropdown" ref={tutorialsRef}>
-            <button
-              type="button"
-              className={`hs-top-navbar__link ${isTutorialActive || tutorialsOpen ? 'is-active' : ''}`}
-              aria-haspopup="menu"
-              aria-expanded={tutorialsOpen}
-              onClick={() => {
-                setAccountOpen(false);
-                setTutorialsOpen((value) => !value);
-              }}>
-              <BookOpenCheck aria-hidden="true" />
-              <span>免费教程</span>
-              <ChevronDown className={`hs-top-navbar__chevron ${tutorialsOpen ? 'is-open' : ''}`} aria-hidden="true" />
-            </button>
-            {tutorialsOpen && (
-              <div className="hs-top-navbar__popover" role="menu" aria-label="免费教程库">
-                {tutorialItems.map(({label, desc, href, icon: Icon}) => (
-                  <Link
-                    key={href}
-                    to={href}
-                    role="menuitem"
-                    className={`hs-top-navbar__popover-item ${pathname.startsWith(href.replace(/intro\/$/, '')) ? 'is-active' : ''}`}
-                    onClick={() => setTutorialsOpen(false)}>
-                    <span className="hs-top-navbar__popover-icon" aria-hidden="true"><Icon /></span>
-                    <span className="hs-top-navbar__popover-copy">
-                      <strong>{label}</strong>
-                      <small>{desc}</small>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {primaryItems.slice(1).map(({label, href, icon: Icon, match}) => (
+          {primaryItems.map(({label, href, icon: Icon, match}) => (
             <Link
               key={label}
               className={`hs-top-navbar__link ${match(pathname) ? 'is-active' : ''}`}
@@ -242,7 +193,6 @@ export default function Navbar(): React.ReactNode {
                 aria-haspopup="menu"
                 aria-expanded={accountOpen}
                 onClick={() => {
-                  setTutorialsOpen(false);
                   setAccountOpen((value) => !value);
                 }}>
                 <CommunityAvatar className="hs-top-navbar__account-avatar" user={user} />

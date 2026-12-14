@@ -29,11 +29,7 @@ type CatalogItem = {
   section?: string;
 };
 
-const PUBLIC_TUTORIAL_TABS = [
-  {key: 'integration', label: 'API 接入指引', href: '/docs/integration/intro/'},
-  {key: 'usecase', label: 'Codex 官方案例', href: '/docs/usecase/intro/'},
-  {key: 'plugin-skill-handbook', label: '插件与技能小册', href: '/docs/plugin-skill-handbook/intro/'},
-];
+const PUBLIC_TUTORIAL_TABS: Array<{key: string; label: string; href: string}> = [];
 
 function normalizePath(value: string) {
   return value.replace(/\/+$/, '') || '/';

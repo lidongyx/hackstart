@@ -21,6 +21,9 @@ export const RETIRED_COURSE_CODES = new Set([
   'codex-video-production',
   'codex-3d-modeling',
   'codex-game-development',
+  'integration',
+  'usecase',
+  'plugin-skill-handbook',
 ]);
 
 export const bookCatalog: readonly BookDefinition[] = [
@@ -106,6 +109,30 @@ export const bookCatalog: readonly BookDefinition[] = [
     position: 7,
     chapterCount: 22,
     previewCount: 3,
+    accessMode: 'member',
+  },
+  {
+    code: 'codex-mastery',
+    docsPath: 'codex-mastery',
+    title: 'Codex 进阶实战与高频场景指南',
+    summary: '面向已上手 Codex 的开发者与职场效率玩家，吃透 Worktree 并行、Review 审查、内置浏览器、Automations 定时、Subagents 协作与产品/代码/运营高频实战案例。',
+    category: 'AI Agent 与数字员工',
+    categoryKey: 'agent',
+    position: 8,
+    chapterCount: 20,
+    previewCount: 2,
+    accessMode: 'member',
+  },
+  {
+    code: 'codex-plugins-skills',
+    docsPath: 'codex-plugins-skills',
+    title: 'Codex 插件、Skill 与 MCP 扩展实战',
+    summary: '告别碎片文档！从生态全景、国内弱网本地 Zip 稳装、必备插件与王牌 Skill 组合拳，到亲手用 skill-creator / plugin-creator 打造团队可复用资产。',
+    category: 'AI Agent 与数字员工',
+    categoryKey: 'agent',
+    position: 9,
+    chapterCount: 18,
+    previewCount: 2,
     accessMode: 'member',
   },
 ];

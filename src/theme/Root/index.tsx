@@ -11,14 +11,14 @@ type Props = {children: ReactNode};
 export default function Root({children}: Props): ReactNode {
   const {siteConfig} = useDocusaurusContext();
   const {pathname} = useLocation();
-  const isPublicApiTutorial = ['/docs/integration/', '/docs/usecase/', '/docs/plugin-skill-handbook/']
-    .some((prefix) => pathname.startsWith(prefix));
+  const isPublicIntegrationPage =
+    pathname.startsWith('/docs/integration') || pathname === '/integration' || pathname.startsWith('/integration/');
   configureSub2ApiAuth(
     String(siteConfig.customFields?.authApiUrl || ''),
     String(siteConfig.customFields?.sub2ApiBaseUrl || ''),
     String(siteConfig.customFields?.hackadminApiBaseUrl || ''),
   );
-  if (!isPublicApiTutorial) {
+  if (!isPublicIntegrationPage) {
     configureMemberApi(String(siteConfig.customFields?.hackadminApiBaseUrl || ''), String(siteConfig.customFields?.sub2ApiBaseUrl || ''));
   }
   consumeAuthTokenFromFragment();

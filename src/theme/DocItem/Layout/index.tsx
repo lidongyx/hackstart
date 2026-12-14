@@ -86,7 +86,7 @@ export default function DocItemLayout({children}: Props): ReactNode {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const section = getDocLibrarySection(metadata.id);
-  const isPublicCourse = section ? ['integration', 'usecase', 'plugin-skill-handbook'].includes(section) : false;
+  const isPublicCourse = false;
   const isPreviewChapter = Boolean((frontMatter as {preview?: boolean}).preview === true);
   const {courses, status: courseStatus} = useHackstartCoursesState(!isPublicCourse && !isPreviewChapter);
   const course = section ? courses.find((item) => item.docs_path === section) : undefined;
@@ -181,7 +181,7 @@ export default function DocItemLayout({children}: Props): ReactNode {
           <div className={styles.previewBanner}>
             <div className={styles.previewBannerCopy}>
               <span className={styles.previewBannerPill}><Sparkles aria-hidden="true" />免费试读</span>
-              <span>正在试读《{config.label}》公开章节，试读满意后可解锁全书与全部 7 本实战小册。</span>
+              <span>正在试读《{config.label}》公开章节，试读满意后可解锁全书与全部 9 本实战小册。</span>
             </div>
             <div className={styles.previewBannerActions}>
               <Link className={styles.previewBannerLink} to={membershipHref}>
@@ -207,7 +207,7 @@ export default function DocItemLayout({children}: Props): ReactNode {
                 <div className={styles.previewBottomCta}>
                   <div>
                     <strong>喜欢这一节的实战密度吗？解锁《{config.label}》完整章节</strong>
-                    <span>一次开通永久会员，畅读全套 7 本 AI 办公、工作流与 Agent 实战小册（161 节）及 5 个 Workshop；已有小红书/私域兑换码也可直接激活。</span>
+                    <span>一次开通永久会员，畅读全套 9 本 AI 办公、工作流与 Codex / Agent 实战小册（199 节）及 5 个 Workshop；已有小红书/私域兑换码也可直接激活。</span>
                   </div>
                   <div className={styles.previewBottomActions}>
                     <Link className={styles.workshopCheckinBtn} to={membershipHref}>
@@ -272,9 +272,7 @@ export default function DocItemLayout({children}: Props): ReactNode {
   }
 
   const docParts = metadata.id.split('/');
-  const topLevelDir = docParts.length > 1 ? docParts[0] : '';
   const isRootPublicDoc = metadata.id === 'index' || metadata.id === 'workshops/intro';
-  const isFallbackPublicCourse = ['integration', 'usecase', 'plugin-skill-handbook'].includes(topLevelDir);
   const isFallbackIntro = docParts.length === 2 && (docParts[1] === 'intro' || docParts[1] === 'info');
 
   const defaultLayout = (
@@ -297,7 +295,7 @@ export default function DocItemLayout({children}: Props): ReactNode {
     </div>
   );
 
-  if (isRootPublicDoc || isFallbackPublicCourse || isFallbackIntro || isPreviewChapter) {
+  if (isRootPublicDoc || isFallbackIntro || isPreviewChapter) {
     return defaultLayout;
   }
 

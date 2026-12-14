@@ -6,24 +6,6 @@ export const docLibrarySections: Record<DocLibrarySection, {
   description: string;
   introPath: string;
 }> = {
-  integration: {
-    label: '接入指引',
-    title: 'HackStart API 接入指引',
-    description: '从账号、API Key 到 Codex、聊天客户端、编辑器插件和本地 Agent，按你的使用方式选择文章。',
-    introPath: '/docs/integration/intro/',
-  },
-  usecase: {
-    label: 'Codex案例',
-    title: 'Codex 官方教程与用户案例',
-    description: '按能力主题和真实工作场景浏览 Codex 教程，找到适合当前任务的实践文章。',
-    introPath: '/docs/usecase/intro/',
-  },
-  'plugin-skill-handbook': {
-    label: '插件与技能小册',
-    title: '插件与技能实践小册',
-    description: '系统了解插件、技能、MCP、配置与常用工作流，并进入对应专题继续阅读。',
-    introPath: '/docs/plugin-skill-handbook/intro/',
-  },
   'ai-ppt': {
     label: 'AI 做 PPT 实战小册',
     title: 'AI 做 PPT 实战小册',
@@ -65,6 +47,18 @@ export const docLibrarySections: Record<DocLibrarySection, {
     title: '零基础上手 AI Agent：数字员工实战',
     description: '面向非程序员与职场进阶者，从大白话理解 Agent、装机安全边界、四要素任务卡、Skill 与 MCP 扩展，到文件批处理、浏览器自动化与一人公司数字员工协作实战。',
     introPath: '/docs/codexstart/intro/',
+  },
+  'codex-mastery': {
+    label: 'Codex 进阶实战与高频场景指南',
+    title: 'Codex 进阶实战与高频场景指南',
+    description: '手把手吃透 Codex 工作台、Worktree 并行开发、Review 审查、内置浏览器、权限护栏、Automations 定时与 Subagents 多代理协作，覆盖原型建站、代码工程与团队运营高频场景。',
+    introPath: '/docs/codex-mastery/intro/',
+  },
+  'codex-plugins-skills': {
+    label: 'Codex 插件、Skill 与 MCP 扩展实战',
+    title: 'Codex 插件、Skill 与 MCP 扩展实战',
+    description: '系统理清 Prompt、AGENTS.md、Skill、Plugin 与 MCP 的边界，掌握国内弱网环境本地 Zip 稳装方案、核心插件与王牌技能组合拳，并亲手打造自己的专属 Skill 与团队插件。',
+    introPath: '/docs/codex-plugins-skills/intro/',
   },
 };
 

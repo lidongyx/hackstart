@@ -136,13 +136,13 @@ export default function CourseAccessGate({course, courseStatus = 'ready', subjec
       <span>
         {state === 'loading' && '请稍候。'}
         {state === 'anonymous' && '登录 HackStart 账号即可确认会员权限；开通永久会员后，所有系列课程与实战 Workshop 永久可读。'}
-        {state === 'locked' && '加入 HackStart 永久会员后，即可畅读全套 7 本 AI 办公、工作流与 Agent 实战小册（161 节）、5 个实战 Workshop 及后续更新内容。'}
+        {state === 'locked' && '加入 HackStart 永久会员后，即可畅读全套 9 本 AI 办公、工作流与 Codex / Agent 实战小册（199 节）、5 个实战 Workshop 及后续更新内容。'}
         {state === 'error' && courseStatus === 'ready' && !course && '该课程已下架或尚未在课程管理中启用。'}
         {state === 'error' && !(courseStatus === 'ready' && !course) && '课程权限服务暂时不可用，请稍后重试。'}
       </span>
       {(state === 'anonymous' || state === 'locked') && (
         <div className={styles.highlights}>
-          <span><Sparkles aria-hidden="true" />7 套实战小册 · 161 节干货</span>
+          <span><Sparkles aria-hidden="true" />9 套实战小册 · 199 节干货</span>
           <span><Wrench aria-hidden="true" />5 个真实场景 Workshop</span>
           <span><Check aria-hidden="true" />一次开通 · 永久更新可读</span>
         </div>

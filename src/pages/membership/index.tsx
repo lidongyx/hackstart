@@ -196,7 +196,7 @@ export default function MembershipPage(): ReactNode {
   }, [pendingOrder, refreshing]);
 
   return (
-    <Layout title="HackStart 永久会员" description="加入 HackStart 永久会员，畅读 7 本 AI 办公、工作流、知识库与 Agent 实战小册及全部 Workshop。">
+    <Layout title="HackStart 永久会员" description="加入 HackStart 永久会员，畅读 9 本 AI 办公、工作流、知识库与 Codex / Agent 实战小册及全部 Workshop。">
       <div className={styles.shell}>
         <ResourceSidebar membershipMode />
         <main className={styles.page}>
@@ -204,9 +204,9 @@ export default function MembershipPage(): ReactNode {
             <div className={styles.heroCopy}>
               <p className={styles.kicker}>HACKSTART 永久会员</p>
               <Heading as="h1">一次加入，把 AI 办公与工作流真正用起来</Heading>
-              <p className={styles.lead}>全套 7 本零基础实战小册（161 节扎实教程，每本开放前 2~3 节免费试读）、5 个真实办公与运营 Workshop，支持在线开通或兑换码秒激活。</p>
+              <p className={styles.lead}>全套 9 本零基础实战小册（199 节扎实教程，每本开放前 2~3 节免费试读）、5 个真实办公与运营 Workshop，支持在线开通或兑换码秒激活。</p>
               <div className={styles.heroPoints}>
-                <span><BookOpenText />7 套实战小册 · 17 节试读</span>
+                <span><BookOpenText />9 套实战小册 · 21 节试读</span>
                 <span><Wrench />5 个实战 Workshop</span>
                 <span><KeyRound />支持在线支付 / 兑换码激活</span>
               </div>
@@ -253,9 +253,9 @@ export default function MembershipPage(): ReactNode {
               <p>系统小册、实战工坊与社群支持全部打包，没有二次收费。</p>
             </div>
             <div className={styles.valueList}>
-              <div><BookOpenText /><span><strong>7 套 AI 办公、工作流与 Agent 实战小册（161 节）</strong><small>覆盖 AI 做 PPT、表格与数据分析、文档会议与汇报、飞书零基础自动化、个人 AI 知识库、零代码工作流（Coze/Dify/n8n）与 AI Agent 数字员工。</small></span></div>
+              <div><BookOpenText /><span><strong>9 套 AI 办公、工作流与 Codex / Agent 实战小册（199 节）</strong><small>覆盖 AI 做 PPT、表格与数据分析、文档会议与汇报、飞书零基础自动化、个人 AI 知识库、零代码工作流（Coze/Dify/n8n）、AI Agent 数字员工、Codex 进阶场景与插件/Skill/MCP 扩展实战。</small></span></div>
               <div><Wrench /><span><strong>5 个真实场景 Workshop 与打卡社区</strong><small>跟着步骤完成工作简报、跨境上新、飞书看板、视觉套件与 Remotion 视频并提交复盘。</small></span></div>
-              <div><Crown /><span><strong>一次开通，永久反复阅读与更新</strong><small>无需按年续费，当前 7 本小册与后续同系列升级更新均直接解锁。</small></span></div>
+              <div><Crown /><span><strong>一次开通，永久反复阅读与更新</strong><small>无需按年续费，当前 9 本小册与后续同系列升级更新均直接解锁。</small></span></div>
               <div><MessageCircle /><span><strong>技术交流群与实操答疑支持</strong><small>支持进入微信技术群交流办公与工作流心得，配合排错手册与社区发帖快速解决卡点。</small></span></div>
             </div>
           </section>
@@ -264,7 +264,7 @@ export default function MembershipPage(): ReactNode {
             <div className={styles.redeemIntro}>
               <p className={styles.eyebrow}>REDEEM CODE</p>
               <Heading as="h2" id="redeem">已有兑换码？3 秒激活永久会员</Heading>
-              <p>如果你在小红书店铺、微信私域或团队团购中获取了 HackStart 永久会员兑换码，输入下方即可立即解锁全套 7 本实战小册与 Workshop。</p>
+              <p>如果你在小红书店铺、微信私域或团队团购中获取了 HackStart 永久会员兑换码，输入下方即可立即解锁全套 9 本实战小册与 Workshop。</p>
             </div>
             <div className={styles.redeemBody}>
               {loading ? (
@@ -386,7 +386,7 @@ export default function MembershipPage(): ReactNode {
                   <Check />
                   <div>
                     <Heading as="h2">会员已生效</Heading>
-                    <p>现在可以畅读全套 7 本 AI 实战小册与全部 Workshop 指南。</p>
+                    <p>现在可以畅读全套 9 本 AI 实战小册与全部 Workshop 指南。</p>
                   </div>
                   <Link className={styles.primary} to={returnChapter || '/docs/ai-ppt/intro/'}>
                     {returnChapter ? '回到刚才的章节' : '开始阅读课程'} <ArrowRight />
@@ -433,7 +433,7 @@ export default function MembershipPage(): ReactNode {
               </details>
               <details>
                 <summary>哪些内容是免费的，哪些需要永久会员？</summary>
-                <p>《API 接入指引》《Codex 官方案例》《插件与技能小册》共 173 篇教程、每本付费小册前 2~3 节免费试读以及资源导航、社区讨论完全免费开放；7 套 AI 办公/工作流/Agent 实战小册（161 节）完整正文与 5 个实战 Workshop 面向永久会员开放。</p>
+                <p>《HackStart API 一页接入教程》、每本付费小册前 2~3 节（共 21 节）免费试读以及资源导航、社区讨论完全免费开放；9 套 AI 办公/工作流/Codex 与 Agent 实战小册（199 节）完整正文与 5 个实战 Workshop 面向永久会员开放。</p>
               </details>
               <details>
                 <summary>在小红书或微信获取了兑换码怎么使用？</summary>
@@ -443,8 +443,8 @@ export default function MembershipPage(): ReactNode {
           </section>
 
           <footer className={styles.footer}>
-            <Link to="/">先浏览全部 7 本小册目录</Link>
-            <span>课程目录与 173 篇公开教程免费阅读，会员正文开通即享。</span>
+            <Link to="/book/">先浏览全部 9 本小册目录</Link>
+            <span>API 接入教程与 21 节精选章节免费阅读，会员正文开通即享。</span>
           </footer>
         </main>
       </div>

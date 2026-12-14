@@ -13,7 +13,7 @@ export default function SiteFooter(): ReactNode {
             <img src="/img/hackstart.jpeg" alt="" />
             <span>HackStart</span>
           </Link>
-          <p>把 AI 办公、工作流与 Agent 放进真实职场：7 本实战小册、免费教程、Workshop 工坊与社区交流。</p>
+          <p>把 AI 办公、工作流与 Codex / Agent 放进真实职场：9 本实战小册、免费接入指南、Workshop 工坊与社区交流。</p>
           <Link className={styles.groupBadge} to="/qrcode">
             <MessageCircle aria-hidden="true" />
             <span>加入技术交流群 & 售后答疑</span>
@@ -22,17 +22,17 @@ export default function SiteFooter(): ReactNode {
 
         <div className={styles.linkCols}>
           <div>
-            <h3>免费教程库</h3>
+            <h3>快速上手</h3>
             <ul>
-              <li><Link to="/docs/integration/intro/">API 接入指引（17 篇）</Link></li>
-              <li><Link to="/docs/usecase/intro/">Codex 官方与用户案例（109 篇）</Link></li>
-              <li><Link to="/docs/plugin-skill-handbook/intro/">插件与技能实践小册（47 篇）</Link></li>
+              <li><Link to="/docs/integration/intro/">API 接入教程（免费一页）</Link></li>
+              <li><Link to="/docs/codex-mastery/intro/">Codex 进阶实战与高频场景</Link></li>
+              <li><Link to="/docs/codex-plugins-skills/intro/">Codex 插件、Skill 与 MCP 实战</Link></li>
             </ul>
           </div>
           <div>
             <h3>学习与实践</h3>
             <ul>
-              <li><Link to="/">AI 实战系列小册（7 套）</Link></li>
+              <li><Link to="/book/">AI 实战系列小册（9 套）</Link></li>
               <li><Link to="/workshop/">Workshop 实践工坊</Link></li>
               <li><Link to="/resources/?category=modeling">资源导航 · Codex 案例</Link></li>
               <li><Link to="/resources/?category=skills">资源导航 · 精选技能</Link></li>

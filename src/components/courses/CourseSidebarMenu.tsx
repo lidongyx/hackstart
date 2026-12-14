@@ -1,6 +1,6 @@
 import React, {useMemo, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
-import {BookOpen, Bot, Briefcase, Cable, Puzzle, Sparkles, Workflow} from 'lucide-react';
+import {BookOpen, Bot, Briefcase, Cable, Workflow} from 'lucide-react';
 
 import {bookCategoryGroups, bookCatalog, type BookCategoryKey} from '@site/src/lib/bookCatalog';
 import {courseIntroPath, isPublicTutorialCourse, type HackstartCourse} from '@site/src/lib/courses';
@@ -15,9 +15,7 @@ type Props = {
 };
 
 const FREE_TUTORIAL_LINKS = [
-  {label: 'API 接入指引', href: '/docs/integration/intro/', icon: Cable},
-  {label: 'Codex 官方案例', href: '/docs/usecase/intro/', icon: Sparkles},
-  {label: '插件与技能小册', href: '/docs/plugin-skill-handbook/intro/', icon: Puzzle},
+  {label: 'API 接入教程（免费一页）', href: '/docs/integration/intro/', icon: Cable},
 ];
 
 function categoryKey(course: HackstartCourse): CategoryKey {
@@ -83,7 +81,7 @@ export default function CourseSidebarMenu({courses, pathname, showFreeTutorials 
 
       {showFreeTutorials && (
         <section className={styles.group} data-group="free">
-          <h2 className={styles.groupTitle}>免费教程库</h2>
+          <h2 className={styles.groupTitle}>免费快速上手</h2>
           <div className={styles.courseList}>
             {FREE_TUTORIAL_LINKS.map(({label, href, icon: Icon}) => (
               <Link

@@ -3,11 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import type {LoadContext, Plugin} from '@docusaurus/types';
 
-const publicCourseCodes = new Set([
-  'integration',
-  'usecase',
-  'plugin-skill-handbook',
-]);
+const publicCourseCodes = new Set<string>([]);
 
 function hasPreviewFrontMatter(sourcePath: string): boolean {
   if (!sourcePath) return false;
@@ -111,9 +107,6 @@ type CourseManifestRow = {
 };
 
 const defaultCourseAccessModes: Record<string, CourseManifestRow['access_mode']> = {
-  integration: 'public',
-  usecase: 'public',
-  'plugin-skill-handbook': 'public',
   'ai-ppt': 'member',
   'ai-excel-data': 'member',
   'codex-office': 'member',
@@ -121,6 +114,8 @@ const defaultCourseAccessModes: Record<string, CourseManifestRow['access_mode']>
   'codex-knowledge-base': 'member',
   'ai-workflow': 'member',
   codexstart: 'member',
+  'codex-mastery': 'member',
+  'codex-plugins-skills': 'member',
 };
 
 async function readCategory(siteDir: string, docsPath: string, category?: string) {
@@ -176,15 +171,13 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
       const previewPaths: string[] = [];
       const previewCountByCourse: Record<string, number> = {};
       const nextSearchIndex: SearchIndexEntry[] = [
-        {t: 'AI 办公、工作流与 Agent 实战小册目录', d: '按方向浏览 7 本零基础 AI 办公、工作流与 Agent 实战小册，每本均开放前 2~3 节免费试读', s: '核心入口', p: '/', a: 'public'},
-        {t: 'API 接入指引', d: '17 篇账号、API Key、Codex 与编辑器插件接入教程', s: '免费教程', p: '/docs/integration/intro/', a: 'public'},
-        {t: 'Codex 官方教程与用户案例', d: '109 篇真实工作场景与能力主题教程', s: '免费教程', p: '/docs/usecase/intro/', a: 'public'},
-        {t: '插件与技能实践小册', d: '47 篇插件、技能、MCP 与常用工作流文档', s: '免费教程', p: '/docs/plugin-skill-handbook/intro/', a: 'public'},
+        {t: 'AI 办公、工作流与 Codex / Agent 实战小册目录', d: '按方向浏览 9 本零基础 AI 办公、工作流、Codex 进阶与插件/Skill 实战小册，每本均开放前 2~3 节免费试读', s: '核心入口', p: '/book/', a: 'public'},
+        {t: 'HackStart API 一页接入教程（Codex / T3 Code / Orca / DeepSeek Harness）', d: '国内最推荐的 Codex + GPT + DeepSeek 搭配方案、T3 Code 与 Orca 手机远控桌面端开发及 DeepSeek Harness 完整配置', s: '免费指南', p: '/docs/integration/intro/', a: 'public'},
         {t: 'Workshop 实践工坊', d: '面向真实办公与运营场景的动手任务与打卡', s: '核心入口', p: '/workshop/', a: 'public'},
         {t: '资源导航 · Codex 案例', d: '精选 Codex 实战案例与工作流', s: '资源导航', p: '/resources/?category=modeling', a: 'public'},
         {t: '资源导航 · 精选技能 Skill Atlas', d: '可复用的开源技能、工具与中文 README', s: '资源导航', p: '/resources/?category=skills', a: 'public'},
         {t: '社区讨论 · 技术交流', d: '分享问题、实践经验与工具技巧', s: '社区', p: '/community/', a: 'public'},
-        {t: 'HackStart 永久会员与兑换码激活', d: '一次加入永久阅读全部系列课程，支持在线开通或使用兑换码秒开', s: '会员服务', p: '/membership/', a: 'public'},
+        {t: 'HackStart 永久会员与兑换码激活', d: '一次加入永久阅读全部 9 本系列课程，支持在线开通或使用兑换码秒开', s: '会员服务', p: '/membership/', a: 'public'},
         {t: 'HackStart 技术交流群 & 售后支持', d: '微信扫码进群，获取学习交流与 API 售后支持', s: '服务支持', p: '/qrcode', a: 'public'},
       ];
       const seenPaths = new Set<string>(nextSearchIndex.map((item) => item.p));

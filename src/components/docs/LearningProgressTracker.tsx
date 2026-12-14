@@ -4,7 +4,7 @@ import {useLocation} from '@docusaurus/router';
 import {getSub2ApiToken} from '@site/src/lib/sub2api-auth';
 import {recordLearningProgress} from '@site/src/lib/api';
 
-const PUBLIC_TUTORIAL_PREFIXES = ['/docs/integration/', '/docs/usecase/', '/docs/plugin-skill-handbook/'];
+const PUBLIC_TUTORIAL_PREFIXES = ['/docs/integration'];
 
 function resolvePageTitle(): string {
   if (typeof document === 'undefined') return '';

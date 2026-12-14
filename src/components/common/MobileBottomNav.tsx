@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState, type ReactNode} from 'react';
+import React, {useEffect, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import {useLocation} from '@docusaurus/router';
 import {useColorMode} from '@docusaurus/theme-common';
@@ -6,12 +6,16 @@ import {
   Bookmark,
   BookOpen,
   BookOpenText,
-  Boxes,
+  Bot,
+  Briefcase,
   Cable,
+  ChevronRight,
   ClipboardCheck,
   CodeXml,
   Crown,
   FileText,
+  Home,
+  LayoutGrid,
   LogIn,
   LogOut,
   MessageCircle,
@@ -19,46 +23,97 @@ import {
   Moon,
   Puzzle,
   Search,
-  Sparkles,
   Sun,
   UserRound,
   UsersRound,
+  Workflow,
   Wrench,
   X,
 } from 'lucide-react';
 import clsx from 'clsx';
 
-import {categories} from '@site/src/lib/resources';
-import {courseIntroPath, useHackstartCourses} from '@site/src/lib/courses';
+import {courseIntroPath, isPublicTutorialCourse, useHackstartCourses} from '@site/src/lib/courses';
 import {logoutRemote} from '@site/src/lib/api';
 import {fetchCurrentSub2ApiUser, getStoredSub2ApiUser, subscribeToSub2ApiAuth, type Sub2ApiUser} from '@site/src/lib/sub2api-auth';
 import CommunityAvatar, {communityDisplayName} from '@site/src/components/community/CommunityAvatar';
 import {openSiteSearch} from '@site/src/components/common/SiteSearchModal';
+import styles from './MobileBottomNav.module.css';
 
-type MenuKey = 'courses' | 'workshop' | 'resources' | 'account';
+type TabId = 'home' | 'books' | 'workshop' | 'community' | 'account';
 
-type MenuItem = {
+type SheetCardItem = {
   readonly label: string;
+  readonly detail: string;
   readonly href: string;
   readonly icon: ReactNode;
-  readonly badge?: string;
 };
-
-const PUBLIC_TUTORIAL_PREFIXES = ['/docs/integration', '/docs/usecase', '/docs/plugin-skill-handbook'];
 
 function normalizePath(pathname: string) {
   return pathname === '/' ? pathname : pathname.replace(/\/$/, '');
 }
+
+function isTabActive(normalizedPath: string, id: TabId): boolean {
+  if (id === 'home') {
+    return (
+      normalizedPath === '/' ||
+      normalizedPath.startsWith('/docs/integration') ||
+      normalizedPath === '/integration' ||
+      normalizedPath === '/qrcode'
+    );
+  }
+  if (id === 'books') {
+    return (
+      normalizedPath === '/book' ||
+      (normalizedPath.startsWith('/docs/') &&
+        !normalizedPath.startsWith('/docs/workshops') &&
+        !normalizedPath.startsWith('/docs/integration'))
+    );
+  }
+  if (id === 'workshop') {
+    return normalizedPath.startsWith('/workshop') || normalizedPath.startsWith('/docs/workshops');
+  }
+  if (id === 'community') {
+    return normalizedPath.startsWith('/community') || normalizedPath.startsWith('/resources');
+  }
+  return (
+    normalizedPath.startsWith('/profile') ||
+    normalizedPath.startsWith('/account') ||
+    normalizedPath.startsWith('/membership') ||
+    normalizedPath.startsWith('/login')
+  );
+}
+
+const SHEET_META: Record<TabId, {title: string; description: string}> = {
+  home: {
+    title: '首页与常用页面',
+    description: '快速进入 HackStart 首页、免费一页接入教程与核心入口。',
+  },
+  books: {
+    title: 'AI 实战小册',
+    description: '按办公提效、工作流知识库与 AI Agent 三个方向循序学习。',
+  },
+  workshop: {
+    title: 'Workshop 实战工坊',
+    description: '把 AI 能力落到可验证的真实办公与项目实践中。',
+  },
+  community: {
+    title: '社区与资源导航',
+    description: '在社区交流复盘，或从资源库挑选 Codex 案例与精选技能。',
+  },
+  account: {
+    title: '我的',
+    description: '管理账号、永久会员进度、个人资料与收藏。',
+  },
+};
 
 export default function MobileBottomNav(): ReactNode {
   const {pathname, search} = useLocation();
   const {colorMode, setColorMode} = useColorMode();
   const normalizedPath = normalizePath(pathname);
   const courses = useHackstartCourses();
-  const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
+  const [openMenu, setOpenMenu] = useState<TabId | null>(null);
   const [currentUser, setCurrentUser] = useState<Sub2ApiUser | null>(null);
   const [authReady, setAuthReady] = useState(false);
-  const rootRef = useRef<HTMLDivElement | null>(null);
   const nextColorMode = colorMode === 'dark' ? 'light' : 'dark';
 
   useEffect(() => {
@@ -95,17 +150,12 @@ export default function MobileBottomNav(): ReactNode {
     if (!openMenu) return undefined;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const closeOnOutsidePointer = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpenMenu(null);
-    };
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpenMenu(null);
     };
-    document.addEventListener('pointerdown', closeOnOutsidePointer);
     document.addEventListener('keydown', closeOnEscape);
     return () => {
       document.body.style.overflow = prevOverflow;
-      document.removeEventListener('pointerdown', closeOnOutsidePointer);
       document.removeEventListener('keydown', closeOnEscape);
     };
   }, [openMenu]);
@@ -114,49 +164,10 @@ export default function MobileBottomNav(): ReactNode {
     setOpenMenu(null);
   }, [pathname, search]);
 
-  const freeTutorialItems: MenuItem[] = [
-    {label: 'API 接入指引', href: '/docs/integration/intro/', icon: <Cable />, badge: '17 篇'},
-    {label: 'Codex 官方与用户案例', href: '/docs/usecase/intro/', icon: <Sparkles />, badge: '109 篇'},
-    {label: '插件与技能实践小册', href: '/docs/plugin-skill-handbook/intro/', icon: <Puzzle />, badge: '47 篇'},
-  ];
-
-  const memberCourseItems: MenuItem[] = courses
-    .filter((course) => !['integration', 'usecase', 'plugin-skill-handbook'].includes(course.docs_path))
-    .map((course) => ({
-      label: course.title,
-      href: courseIntroPath(course),
-      icon: <BookOpenText />,
-    }));
-
-  const resourceItems: MenuItem[] = categories.map((category) => ({
-    label: category.label,
-    href: `/resources/?category=${category.id}`,
-    icon: category.id === 'modeling' ? <CodeXml /> : <Puzzle />,
-  }));
-
-  const workshopItems: MenuItem[] = [
-    {label: 'Workshop 目录', href: '/workshop/', icon: <Wrench />},
-    {label: '我的任务', href: '/workshop/tasks/', icon: <ClipboardCheck />},
-    {label: '社区打卡', href: '/workshop/results/', icon: <UsersRound />},
-  ];
-
-  const isCoursesActive =
-    normalizedPath === '/' ||
-    normalizedPath === '/book' ||
-    (normalizedPath.startsWith('/docs') && !normalizedPath.startsWith('/docs/workshops'));
-  const isWorkshopActive = normalizedPath.startsWith('/workshop') || normalizedPath.startsWith('/docs/workshops');
-  const isResourcesActive = normalizedPath.startsWith('/resources');
-  const isCommunityActive = normalizedPath.startsWith('/community') && !normalizedPath.startsWith('/community/mine');
-  const isAccountActive =
-    normalizedPath.startsWith('/profile') ||
-    normalizedPath.startsWith('/account') ||
-    normalizedPath.startsWith('/membership') ||
-    normalizedPath.startsWith('/community/mine') ||
-    normalizedPath.startsWith('/qrcode');
-
+  const memberCourses = courses.filter((course) => !isPublicTutorialCourse(course));
   const loginHref = `/login/?redirect=${encodeURIComponent(pathname + search)}`;
   const closeMenu = () => setOpenMenu(null);
-  const toggleMenu = (menu: MenuKey) => setOpenMenu((value) => (value === menu ? null : menu));
+  const toggleMenu = (menu: TabId) => setOpenMenu((value) => (value === menu ? null : menu));
 
   async function handleLogout() {
     closeMenu();
@@ -164,17 +175,186 @@ export default function MobileBottomNav(): ReactNode {
     window.location.assign('/');
   }
 
-  const renderMenuItems = (items: MenuItem[]) => (
-    <div className="hs-mobile-bottom-nav__menu-list">
+  const homeCards: SheetCardItem[] = [
+    {
+      label: 'HackStart 首页',
+      detail: '回到首页，浏览全部方向与核心内容入口',
+      href: '/',
+      icon: <Home aria-hidden="true" />,
+    },
+    {
+      label: 'API 接入教程',
+      detail: '一页搞定 Codex、T3 Code、Orca 与 DeepSeek Harness（免费）',
+      href: '/docs/integration/intro/',
+      icon: <Cable aria-hidden="true" />,
+    },
+    {
+      label: '永久会员服务',
+      detail: '一次开通，永久畅读全部 9 本实战小册与工坊',
+      href: '/membership/',
+      icon: <Crown aria-hidden="true" />,
+    },
+    {
+      label: '技术交流群',
+      detail: '微信扫码进群，获取安装协助与售后支持',
+      href: '/qrcode',
+      icon: <MessageCircle aria-hidden="true" />,
+    },
+  ];
+
+  const bookCategoryCards: SheetCardItem[] = [
+    {
+      label: '全部 9 本实战小册',
+      detail: '按推荐顺序浏览全部会员小册与免费试读章节',
+      href: '/book/',
+      icon: <LayoutGrid aria-hidden="true" />,
+    },
+    {
+      label: 'AI 办公与职场提效',
+      detail: 'PPT、表格数据分析、文档会议与汇报提效',
+      href: '/book/?category=office',
+      icon: <Briefcase aria-hidden="true" />,
+    },
+    {
+      label: 'AI 工作流与知识库',
+      detail: '飞书办公自动化、个人 AI 知识库与零代码工作流',
+      href: '/book/?category=workflow',
+      icon: <Workflow aria-hidden="true" />,
+    },
+    {
+      label: 'AI Agent 与数字员工',
+      detail: '数字员工实战、Codex 进阶场景与插件 Skill 扩展',
+      href: '/book/?category=agent',
+      icon: <Bot aria-hidden="true" />,
+    },
+  ];
+
+  const workshopCards: SheetCardItem[] = [
+    {
+      label: 'Workshop 目录',
+      detail: '挑选真实办公与运营场景任务，动手做出成品',
+      href: '/workshop/',
+      icon: <LayoutGrid aria-hidden="true" />,
+    },
+    {
+      label: '我的任务',
+      detail: '继续当前实践任务，提交复盘记录与截图',
+      href: '/workshop/tasks/',
+      icon: <ClipboardCheck aria-hidden="true" />,
+    },
+    {
+      label: '社区打卡',
+      detail: '查看其他学习者的 Workshop 实战成果',
+      href: '/workshop/results/',
+      icon: <UsersRound aria-hidden="true" />,
+    },
+  ];
+
+  const communityResourceCards: SheetCardItem[] = [
+    {
+      label: '技术交流社区',
+      detail: '发起讨论、查看帖子与 AI 工具实践复盘',
+      href: '/community/',
+      icon: <MessagesSquare aria-hidden="true" />,
+    },
+    {
+      label: 'Codex 实战案例',
+      detail: '精选 Codex 实战案例与工作流资源导航',
+      href: '/resources/?category=modeling',
+      icon: <CodeXml aria-hidden="true" />,
+    },
+    {
+      label: '精选技能 Skill Atlas',
+      detail: '可复用的开源技能、工具与中文说明',
+      href: '/resources/?category=skills',
+      icon: <Puzzle aria-hidden="true" />,
+    },
+    {
+      label: '我的帖子',
+      detail: '查看你在社区发起的提问与分享',
+      href: '/community/mine/?tab=posts',
+      icon: <FileText aria-hidden="true" />,
+    },
+    {
+      label: '我的评论',
+      detail: '查看你参与过的社区交流回复',
+      href: '/community/mine/?tab=comments',
+      icon: <MessageCircle aria-hidden="true" />,
+    },
+  ];
+
+  const accountCards: SheetCardItem[] = authReady && currentUser
+    ? [
+        {
+          label: '会员中心与学习记录',
+          detail: '查看已解锁小册与最近阅读进度',
+          href: '/account/',
+          icon: <ClipboardCheck aria-hidden="true" />,
+        },
+        {
+          label: '永久会员服务',
+          detail: '查看会员权益或输入兑换码激活',
+          href: '/membership/',
+          icon: <Crown aria-hidden="true" />,
+        },
+        {
+          label: '个人资料',
+          detail: '修改昵称、头像与个人主页信息',
+          href: '/profile/',
+          icon: <UserRound aria-hidden="true" />,
+        },
+        {
+          label: '我的收藏',
+          detail: '查看收藏的社区帖子与实用内容',
+          href: '/community/mine/?tab=favorites',
+          icon: <Bookmark aria-hidden="true" />,
+        },
+        {
+          label: '技术交流群',
+          detail: '微信扫码进群，获取安装协助与答疑',
+          href: '/qrcode',
+          icon: <UsersRound aria-hidden="true" />,
+        },
+      ]
+    : [
+        {
+          label: '登录 / 注册',
+          detail: '登录后同步学习历史与永久会员权益',
+          href: loginHref,
+          icon: <LogIn aria-hidden="true" />,
+        },
+        {
+          label: '永久会员服务',
+          detail: '了解 9 本实战小册权益或使用兑换码激活',
+          href: '/membership/',
+          icon: <Crown aria-hidden="true" />,
+        },
+        {
+          label: '技术交流群',
+          detail: '微信扫码进群，获取交流答疑与远程协助',
+          href: '/qrcode',
+          icon: <UsersRound aria-hidden="true" />,
+        },
+      ];
+
+  const tabs: Array<{id: TabId; label: string; icon: ReactNode}> = [
+    {id: 'home', label: '首页', icon: <Home aria-hidden="true" />},
+    {id: 'books', label: '小册', icon: <BookOpen aria-hidden="true" />},
+    {id: 'workshop', label: '工坊', icon: <Wrench aria-hidden="true" />},
+    {id: 'community', label: '社区', icon: <UsersRound aria-hidden="true" />},
+    {id: 'account', label: '我的', icon: <UserRound aria-hidden="true" />},
+  ];
+
+  const renderCardGrid = (items: SheetCardItem[]) => (
+    <div className={styles.sheetList}>
       {items.map((item) => (
-        <Link
-          key={`${item.href}-${item.label}`}
-          className="hs-mobile-bottom-nav__menu-item"
-          to={item.href}
-          onClick={closeMenu}>
-          <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true">{item.icon}</span>
-          <span>{item.label}</span>
-          {item.badge && <em className="hs-mobile-bottom-nav__badge">{item.badge}</em>}
+        <Link key={`${item.href}-${item.label}`} className={styles.sheetCard} to={item.href} onClick={closeMenu}>
+          <span className={styles.sheetCardIcon}>{item.icon}</span>
+          <span className={styles.sheetCardCopy}>
+            <strong>{item.label}</strong>
+            <small>{item.detail}</small>
+          </span>
+          <ChevronRight className={styles.sheetCardArrow} aria-hidden="true" />
         </Link>
       ))}
     </div>
@@ -182,22 +362,22 @@ export default function MobileBottomNav(): ReactNode {
 
   return (
     <>
-      <header className="hs-mobile-topbar" aria-label="移动端顶部栏">
-        <Link className="hs-mobile-topbar__brand" to="/">
+      <header className={styles.topbar} aria-label="移动端顶部栏">
+        <Link className={styles.brand} to="/">
           <img src="/img/hackstart.jpeg" alt="" />
           <span>HackStart</span>
         </Link>
-        <div className="hs-mobile-topbar__actions">
+        <div className={styles.topbarActions}>
           <button
             type="button"
-            className="hs-mobile-topbar__btn"
+            className={styles.topbarBtn}
             aria-label="搜索课程与文档"
             onClick={openSiteSearch}>
             <Search aria-hidden="true" />
           </button>
           <button
             type="button"
-            className="hs-mobile-topbar__btn"
+            className={styles.topbarBtn}
             aria-label={colorMode === 'dark' ? '切换亮色主题' : '切换暗色主题'}
             onClick={() => setColorMode(nextColorMode)}>
             {colorMode === 'dark' ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
@@ -205,211 +385,115 @@ export default function MobileBottomNav(): ReactNode {
         </div>
       </header>
 
-      {openMenu && <div className="hs-mobile-bottom-nav__backdrop" aria-hidden="true" onClick={closeMenu} />}
+      <nav className={styles.mobileNav} aria-label="移动端主导航">
+        {tabs.map((tab) => {
+          const active = openMenu ? openMenu === tab.id : isTabActive(normalizedPath, tab.id);
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              className={clsx(active && styles.mobileActive)}
+              aria-label={tab.label}
+              aria-pressed={active}
+              aria-expanded={openMenu === tab.id}
+              aria-controls="hs-mobile-sheet"
+              onClick={() => toggleMenu(tab.id)}>
+              {tab.icon}
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </nav>
 
-      <div className="hs-mobile-bottom-nav-shell" ref={rootRef}>
-        {openMenu && (
-          <div
-            id="hs-mobile-bottom-nav-menu"
-            className={clsx('hs-mobile-bottom-nav__panel', openMenu === 'account' && 'hs-mobile-bottom-nav__panel--account')}
+      {openMenu && (
+        <div className={styles.sheetBackdrop} onClick={closeMenu}>
+          <section
+            id="hs-mobile-sheet"
+            className={styles.sheet}
             role="dialog"
-            aria-label={
-              openMenu === 'account'
-                ? '我的菜单'
-                : openMenu === 'courses'
-                  ? '课程与教程菜单'
-                  : openMenu === 'workshop'
-                    ? 'Workshop 菜单'
-                    : '资源菜单'
-            }>
-            <div className="hs-mobile-bottom-nav__panel-head">
-              <strong>
-                {openMenu === 'courses'
-                  ? '系列课程与免费教程'
-                  : openMenu === 'workshop'
-                    ? 'Workshop 实践工坊'
-                    : openMenu === 'resources'
-                      ? '资源导航'
-                      : '我的 HackStart'}
-              </strong>
-              <button type="button" className="hs-mobile-bottom-nav__panel-close" aria-label="关闭菜单" onClick={closeMenu}>
+            aria-modal="true"
+            aria-label={SHEET_META[openMenu].title}
+            onClick={(event) => event.stopPropagation()}>
+            <header className={styles.sheetHeader}>
+              <div>
+                <strong>{SHEET_META[openMenu].title}</strong>
+                <span>{SHEET_META[openMenu].description}</span>
+              </div>
+              <button type="button" className={styles.sheetClose} aria-label="关闭" onClick={closeMenu}>
                 <X aria-hidden="true" />
               </button>
-            </div>
-            <div className="hs-mobile-bottom-nav__panel-body">
-              {openMenu === 'courses' && (
-                <div className="hs-mobile-bottom-nav__menu-list">
-                  <Link className="hs-mobile-bottom-nav__menu-item" to="/" onClick={closeMenu}>
-                    <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><BookOpen /></span>
-                    <span>全部系列课程首页</span>
-                  </Link>
-                  <div className="hs-mobile-bottom-nav__section-label">免费教程库</div>
-                  {freeTutorialItems.map((item) => (
-                    <Link key={item.href} className="hs-mobile-bottom-nav__menu-item" to={item.href} onClick={closeMenu}>
-                      <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true">{item.icon}</span>
-                      <span>{item.label}</span>
-                      {item.badge && <em className="hs-mobile-bottom-nav__badge">{item.badge}</em>}
-                    </Link>
-                  ))}
-                  <div className="hs-mobile-bottom-nav__section-label">Codex 系列小册</div>
-                  {memberCourseItems.map((item) => (
-                    <Link key={item.href} className="hs-mobile-bottom-nav__menu-item" to={item.href} onClick={closeMenu}>
-                      <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true">{item.icon}</span>
-                      <span>{item.label}</span>
-                    </Link>
-                  ))}
-                </div>
+            </header>
+
+            <div className={styles.sheetBody}>
+              {openMenu === 'home' && renderCardGrid(homeCards)}
+
+              {openMenu === 'books' && (
+                <>
+                  {renderCardGrid(bookCategoryCards)}
+                  {memberCourses.length > 0 && (
+                    <>
+                      <div className={styles.sheetSectionTitle}>直达单本小册（{memberCourses.length} 本）</div>
+                      <div className={styles.bookCompactList}>
+                        {memberCourses.map((course) => (
+                          <Link
+                            key={course.code}
+                            className={styles.bookCompactItem}
+                            to={courseIntroPath(course)}
+                            onClick={closeMenu}>
+                            <BookOpenText aria-hidden="true" />
+                            <span>{course.title}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </>
               )}
 
-              {openMenu === 'workshop' && renderMenuItems(workshopItems)}
-              {openMenu === 'resources' && renderMenuItems(resourceItems)}
+              {openMenu === 'workshop' && renderCardGrid(workshopCards)}
+
+              {openMenu === 'community' && renderCardGrid(communityResourceCards)}
 
               {openMenu === 'account' && (
-                <div className="hs-mobile-bottom-nav__account-menu">
-                  <div className="hs-mobile-bottom-nav__account-identity">
+                <>
+                  <div className={styles.accountIdentity}>
                     {currentUser ? (
                       <>
-                        <CommunityAvatar className="hs-mobile-bottom-nav__account-avatar" user={currentUser} />
-                        <span>
+                        <CommunityAvatar className={styles.accountAvatar} user={currentUser} />
+                        <span className={styles.accountCopy}>
                           <strong>{communityDisplayName(currentUser)}</strong>
                           <small>{currentUser.email || '已登录'}</small>
                         </span>
                       </>
                     ) : (
-                      <span>
+                      <span className={styles.accountCopy}>
                         <strong>未登录</strong>
-                        <small>登录后同步学习记录与会员权益</small>
+                        <small>登录后同步学习历史与永久会员权益</small>
                       </span>
                     )}
                   </div>
-
-                  <Link className="hs-mobile-bottom-nav__menu-item" to="/membership/" onClick={closeMenu}>
-                    <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><Crown /></span>
-                    <span>永久会员服务</span>
-                  </Link>
-
-                  {authReady && currentUser ? (
-                    <>
-                      <Link className="hs-mobile-bottom-nav__menu-item" to="/account/" onClick={closeMenu}>
-                        <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><BookOpen /></span>
-                        <span>会员中心与学习历史</span>
-                      </Link>
-                      <Link className="hs-mobile-bottom-nav__menu-item" to="/profile/" onClick={closeMenu}>
-                        <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><UserRound /></span>
-                        <span>个人资料</span>
-                      </Link>
-                      <Link className="hs-mobile-bottom-nav__menu-item" to="/community/mine/?tab=favorites" onClick={closeMenu}>
-                        <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><Bookmark /></span>
-                        <span>我的收藏</span>
-                      </Link>
-                      <Link className="hs-mobile-bottom-nav__menu-item" to="/community/mine/?tab=posts" onClick={closeMenu}>
-                        <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><FileText /></span>
-                        <span>我的帖子</span>
-                      </Link>
-                      <Link className="hs-mobile-bottom-nav__menu-item" to="/community/mine/?tab=comments" onClick={closeMenu}>
-                        <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><MessageCircle /></span>
-                        <span>我的评论</span>
-                      </Link>
-                    </>
-                  ) : (
-                    <Link className="hs-mobile-bottom-nav__menu-item" to={loginHref} onClick={closeMenu}>
-                      <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><LogIn /></span>
-                      <span>登录 / 注册</span>
-                      <span className="hs-mobile-bottom-nav__external" aria-hidden="true">↗</span>
-                    </Link>
-                  )}
-
-                  <Link className="hs-mobile-bottom-nav__menu-item" to="/qrcode" onClick={closeMenu}>
-                    <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><UsersRound /></span>
-                    <span>技术交流群 & 远程协助</span>
-                  </Link>
-
+                  {renderCardGrid(accountCards)}
                   {currentUser && (
-                    <button
-                      type="button"
-                      className="hs-mobile-bottom-nav__menu-item hs-mobile-bottom-nav__menu-item--danger"
-                      onClick={() => void handleLogout()}>
-                      <span className="hs-mobile-bottom-nav__menu-icon" aria-hidden="true"><LogOut /></span>
-                      <span>退出登录</span>
-                    </button>
+                    <div className={styles.sheetList}>
+                      <button
+                        type="button"
+                        className={clsx(styles.sheetCard, styles.sheetCardDanger)}
+                        onClick={() => void handleLogout()}>
+                        <span className={styles.sheetCardIcon}><LogOut aria-hidden="true" /></span>
+                        <span className={styles.sheetCardCopy}>
+                          <strong>退出登录</strong>
+                          <small>退出当前 HackStart 账号</small>
+                        </span>
+                        <ChevronRight className={styles.sheetCardArrow} aria-hidden="true" />
+                      </button>
+                    </div>
                   )}
-                </div>
+                </>
               )}
             </div>
-          </div>
-        )}
-
-        <nav className="hs-mobile-bottom-nav" aria-label="移动端底部导航">
-          <button
-            type="button"
-            className={clsx(
-              'hs-mobile-bottom-nav__item',
-              isCoursesActive && 'hs-mobile-bottom-nav__item--active',
-              openMenu === 'courses' && 'hs-mobile-bottom-nav__item--expanded',
-            )}
-            aria-current={isCoursesActive ? 'page' : undefined}
-            aria-expanded={openMenu === 'courses'}
-            aria-controls="hs-mobile-bottom-nav-menu"
-            onClick={() => toggleMenu('courses')}>
-            <span className="hs-mobile-bottom-nav__icon"><BookOpenText aria-hidden="true" /></span>
-            <span>课程</span>
-          </button>
-
-          <button
-            type="button"
-            className={clsx(
-              'hs-mobile-bottom-nav__item',
-              isWorkshopActive && 'hs-mobile-bottom-nav__item--active',
-              openMenu === 'workshop' && 'hs-mobile-bottom-nav__item--expanded',
-            )}
-            aria-current={isWorkshopActive ? 'page' : undefined}
-            aria-expanded={openMenu === 'workshop'}
-            aria-controls="hs-mobile-bottom-nav-menu"
-            onClick={() => toggleMenu('workshop')}>
-            <span className="hs-mobile-bottom-nav__icon"><Wrench aria-hidden="true" /></span>
-            <span>工坊</span>
-          </button>
-
-          <button
-            type="button"
-            className={clsx(
-              'hs-mobile-bottom-nav__item',
-              isResourcesActive && 'hs-mobile-bottom-nav__item--active',
-              openMenu === 'resources' && 'hs-mobile-bottom-nav__item--expanded',
-            )}
-            aria-current={isResourcesActive ? 'page' : undefined}
-            aria-expanded={openMenu === 'resources'}
-            aria-controls="hs-mobile-bottom-nav-menu"
-            onClick={() => toggleMenu('resources')}>
-            <span className="hs-mobile-bottom-nav__icon"><Boxes aria-hidden="true" /></span>
-            <span>资源</span>
-          </button>
-
-          <Link
-            className={clsx('hs-mobile-bottom-nav__item', isCommunityActive && 'hs-mobile-bottom-nav__item--active')}
-            to="/community/"
-            aria-current={isCommunityActive ? 'page' : undefined}
-            onClick={closeMenu}>
-            <span className="hs-mobile-bottom-nav__icon"><MessagesSquare aria-hidden="true" /></span>
-            <span>社区</span>
-          </Link>
-
-          <button
-            type="button"
-            className={clsx(
-              'hs-mobile-bottom-nav__item',
-              isAccountActive && 'hs-mobile-bottom-nav__item--active',
-              openMenu === 'account' && 'hs-mobile-bottom-nav__item--expanded',
-            )}
-            aria-current={isAccountActive ? 'page' : undefined}
-            aria-expanded={openMenu === 'account'}
-            aria-controls="hs-mobile-bottom-nav-menu"
-            onClick={() => toggleMenu('account')}>
-            <span className="hs-mobile-bottom-nav__icon"><UserRound aria-hidden="true" /></span>
-            <span>我的</span>
-          </button>
-        </nav>
-      </div>
+          </section>
+        </div>
+      )}
     </>
   );
 }

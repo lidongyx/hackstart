@@ -1,5 +1,6 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import Link from '@docusaurus/Link';
+import {useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
 import {
   ArrowRight,
@@ -11,8 +12,7 @@ import {
   History,
   LoaderCircle,
   MessageCircle,
-  Puzzle,
-  Sparkles,
+  Smartphone,
   Workflow,
 } from 'lucide-react';
 
@@ -32,29 +32,11 @@ import styles from './courses.module.css';
 const fallbackCategory = '专题小册';
 type CategoryKey = 'all' | BookCategoryKey;
 
-const freeTutorialLibraries = [
-  {
-    title: 'API 接入指引',
-    count: '17 篇',
-    desc: '从账号、API Key 到 Codex、聊天客户端、编辑器插件与本地 Agent 的完整配置。',
-    href: '/docs/integration/intro/',
-    icon: Cable,
-  },
-  {
-    title: 'Codex 官方与用户案例',
-    count: '109 篇',
-    desc: '按能力主题与真实工作场景整理的 Codex 实战教程与参考案例。',
-    href: '/docs/usecase/intro/',
-    icon: Sparkles,
-  },
-  {
-    title: '插件与技能实践小册',
-    count: '47 篇',
-    desc: '系统了解插件、Skill、MCP、配置技巧与高复用工作流。',
-    href: '/docs/plugin-skill-handbook/intro/',
-    icon: Puzzle,
-  },
-];
+function parseCategoryParam(search: string): CategoryKey {
+  const value = new URLSearchParams(search).get('category');
+  if (value === 'office' || value === 'workflow' || value === 'agent') return value;
+  return 'all';
+}
 
 function lookupCatalog(course: HackstartCourse) {
   const normalizedPath = String(course.docs_path || '').replace(/^\/+|\/+$/g, '');
@@ -116,9 +98,14 @@ function CourseCard({course, index}: {course: HackstartCourse; index: number}): 
 }
 
 export default function Home(): React.ReactNode {
+  const {search} = useLocation();
   const {courses, status} = useHackstartCoursesState();
-  const [activeCategory, setActiveCategory] = useState<CategoryKey>('all');
+  const [activeCategory, setActiveCategory] = useState<CategoryKey>(() => parseCategoryParam(search));
   const [lastLearning, setLastLearning] = useState<LearningHistoryItem | null>(null);
+
+  useEffect(() => {
+    setActiveCategory(parseCategoryParam(search));
+  }, [search]);
 
   useEffect(() => {
     if (!getSub2ApiToken()) return undefined;
@@ -151,12 +138,17 @@ export default function Home(): React.ReactNode {
     [seriesCourses],
   );
 
+  const totalPreviewChapters = useMemo(
+    () => bookCatalog.reduce((sum, book) => sum + book.previewCount, 0),
+    [],
+  );
+
   const activeHeading = activeCategory === 'all'
     ? '推荐学习顺序'
     : bookCategoryGroups.find((group) => group.key === activeCategory)?.label || '学习路径';
 
   return (
-    <Layout title="HackStart AI 实战小册" description="面向零基础职场人与创作者的 7 本 AI 办公、工作流、知识库与 Agent 实战小册，永久会员畅读全部章节。">
+    <Layout title="HackStart AI 实战小册" description="面向零基础职场人与创作者的 9 本 AI 办公、工作流、知识库与 Codex / Agent 实战小册，永久会员畅读全部章节。">
       <main className={styles.page}>
         <div className={styles.shell}>
           <aside className={styles.sidebar} aria-label="小册导航">
@@ -177,7 +169,7 @@ export default function Home(): React.ReactNode {
                 <p className={styles.eyebrow}>HACKSTART COURSE LIBRARY</p>
                 <h1>AI 办公 · 工作流 · Agent 实战小册</h1>
                 <p className={styles.lead}>
-                  面向零编程基础的职场人士与一人公司，用 7 本系统实战小册打通 PPT、表格、文档汇报、飞书自动化、知识库、零代码工作流与 AI Agent 数字员工。
+                  面向零编程基础的职场人士与一人公司，用 9 本系统实战小册打通 PPT、表格、文档汇报、飞书自动化、知识库、零代码工作流、Codex 进阶与插件/Skill 扩展实战。
                 </p>
               </div>
               <div className={styles.headerStats} aria-label="课程库概览">
@@ -190,8 +182,8 @@ export default function Home(): React.ReactNode {
                   <span>系统章节</span>
                 </div>
                 <div>
-                  <strong>173</strong>
-                  <span>免费教程</span>
+                  <strong>{totalPreviewChapters}</strong>
+                  <span>免费试读</span>
                 </div>
               </div>
             </header>
@@ -256,23 +248,27 @@ export default function Home(): React.ReactNode {
               </ol>
             )}
 
-            <section className={styles.freeSection} aria-label="免费公开教程库">
+            <section className={styles.freeSection} aria-label="免费 API 接入教程">
               <div className={styles.listHeading}>
-                <h2>免费公开教程库</h2>
-                <span>无需开通会员，直接阅读全部 173 篇公开文档</span>
+                <h2>免费 API 接入教程</h2>
+                <span>无需登录与会员，一页搞定国内最推荐的 Codex + GPT + DeepSeek 组合</span>
               </div>
-              <div className={styles.freeGrid}>
-                {freeTutorialLibraries.map(({title, count, desc, href, icon: Icon}) => (
-                  <Link className={styles.freeCard} key={href} to={href}>
-                    <div className={styles.freeCardTop}>
-                      <span className={styles.freeIcon} aria-hidden="true"><Icon /></span>
-                      <span className={styles.freeBadge}>{count} · 免费</span>
-                    </div>
-                    <h3>{title}</h3>
-                    <p>{desc}</p>
-                    <span className={styles.freeLink}>立即浏览<ArrowUpRight aria-hidden="true" /></span>
-                  </Link>
-                ))}
+              <div className={styles.freeSingleGrid}>
+                <Link className={styles.freeCard} to="/docs/integration/intro/">
+                  <div className={styles.freeCardTop}>
+                    <span className={styles.freeIcon} aria-hidden="true"><Cable /></span>
+                    <span className={styles.freeBadge}>公开免费 · 一页速通</span>
+                  </div>
+                  <h3>HackStart API 与国内最强 AI 开发工作流接入指南</h3>
+                  <p>
+                    完整覆盖账号充值、API Key、Codex 桌面端 &amp; CC Switch、Codex CLI、DeepSeek Harness 与 Cherry Studio；重点介绍 T3 Code 与 Orca，手把手教你在中国国内用手机远程控制电脑桌面端软件开发。
+                  </p>
+                  <span className={styles.freeLink}>
+                    <Smartphone aria-hidden="true" />
+                    打开一页接入教程
+                    <ArrowUpRight aria-hidden="true" />
+                  </span>
+                </Link>
               </div>
             </section>
           </div>
