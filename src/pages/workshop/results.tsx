@@ -19,6 +19,7 @@ import {getSub2ApiToken} from '@site/src/lib/sub2api-auth';
 import {
   fetchHackstartWorkshopResults,
   fetchPublicHackstartWorkshopResults,
+  TOTAL_WORKSHOP_COUNT,
   usePublicWorkshops,
   useWorkshopApi,
   useWorkshopSelection,
@@ -158,7 +159,7 @@ export default function WorkshopResultsPage(): React.ReactNode {
             <section className={styles.state} style={publicPreviewItems.length > 0 ? {marginTop: 20, padding: '36px 24px'} : undefined}>
               <LogIn />
               <strong>{publicPreviewItems.length > 0 ? '登录查看完整社区打卡并提交你的作品' : '登录后查看社区打卡'}</strong>
-              <span>登录 HackStart 永久会员账号，可浏览全部学员交付复盘、参与 9 个真实场景实战工坊打卡。</span>
+              <span>登录 HackStart 永久会员账号，可浏览全部学员交付复盘、参与 {workshops.length || TOTAL_WORKSHOP_COUNT} 个真实场景实战工坊打卡。</span>
               <div style={{display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center'}}>
                 <Link to={loginHref}>登录 / 站内注册</Link>
                 <Link to="/membership/"><Crown size={15} aria-hidden="true" />了解永久会员</Link>

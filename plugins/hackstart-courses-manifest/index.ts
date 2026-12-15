@@ -182,11 +182,11 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
         {t: 'AI 办公、Bot 工作流与商业实战小册目录', d: '按 6 大方向浏览 17 本零基础 AI 实战小册（办公、工作流、最新 Bot、电商投流与多店矩阵、短视频数字人、内容营销、教育与管理），每本均开放免费试读', s: '核心入口', p: '/book/', a: 'public'},
         {t: '2026 AI 工具与 Bot 选型地图（公开免费）', d: '对比 OpenClaw、Manus、扣子空间、Claude Cowork 与 Codex，按办公/电商/短视频/教育/管理 6 大场景给出黄金工具组合与避坑指南', s: '免费指南', p: '/docs/bot-map/intro/', a: 'public'},
         {t: 'HackStart API 一页接入教程（Codex / T3 Code / Orca / DeepSeek Harness）', d: '国内最推荐的 Codex + GPT + DeepSeek 搭配方案、T3 Code 与 Orca 手机远控桌面端开发及 DeepSeek Harness 完整配置', s: '免费指南', p: '/docs/integration/intro/', a: 'public'},
-        {t: 'Workshop 实践工坊', d: '面向真实办公、Bot、电商、数字人短视频与教育场景的 9 个动手任务与打卡', s: '核心入口', p: '/workshop/', a: 'public'},
+        {t: 'Workshop 实践工坊', d: '面向真实办公、表格对账、飞书与知识工作流、AI Bot、零代码产品、电商矩阵、短视频数字人、内容营销、教育与管理的 24 个动手任务与打卡', s: '核心入口', p: '/workshop/', a: 'public'},
         {t: '资源导航 · Codex 案例', d: '精选 Codex 实战案例与工作流', s: '资源导航', p: '/resources/?category=modeling', a: 'public'},
         {t: '资源导航 · 精选技能 Skill Atlas', d: '可复用的开源技能、工具与中文 README', s: '资源导航', p: '/resources/?category=skills', a: 'public'},
         {t: '社区讨论 · 技术交流', d: '分享问题、实践经验与工具技巧', s: '社区', p: '/community/', a: 'public'},
-        {t: 'HackStart 永久会员与兑换码激活', d: '一次加入永久阅读全部 17 本系列课程与 9 个 Workshop，支持在线开通或使用兑换码秒开', s: '会员服务', p: '/membership/', a: 'public'},
+        {t: 'HackStart 永久会员与兑换码激活', d: '一次加入永久阅读全部 17 本系列课程与 24 个 Workshop，支持在线开通或使用兑换码秒开', s: '会员服务', p: '/membership/', a: 'public'},
         {t: 'HackStart 技术交流群 & 售后支持', d: '微信扫码进群，获取学习交流与 API 售后支持', s: '服务支持', p: '/qrcode', a: 'public'},
       ];
       const seenPaths = new Set<string>(nextSearchIndex.map((item) => item.p));

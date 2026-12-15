@@ -29,10 +29,10 @@ import {
 import styles from '@site/src/components/workshops/styles.module.css';
 
 function WorkshopFallbackIcon({code}: {code: string}) {
-  if (code.includes('image') || code.includes('visual')) return <ImageIcon aria-hidden="true" />;
-  if (code.includes('data') || code.includes('feishu')) return <FileSpreadsheet aria-hidden="true" />;
+  if (code.includes('image') || code.includes('visual') || code.includes('xiaohongshu')) return <ImageIcon aria-hidden="true" />;
+  if (code.includes('data') || code.includes('feishu') || code.includes('excel')) return <FileSpreadsheet aria-hidden="true" />;
   if (code.includes('video') || code.includes('remotion')) return <Film aria-hidden="true" />;
-  if (code.includes('cross-border') || code.includes('listing')) return <Globe2 aria-hidden="true" />;
+  if (code.includes('cross-border') || code.includes('listing') || code.includes('ecommerce')) return <Globe2 aria-hidden="true" />;
   return <Layers3 aria-hidden="true" />;
 }
 
@@ -133,7 +133,7 @@ export default function WorkshopIndexPage(): React.ReactNode {
   }, [activeCategory, indexedItems]);
 
   return (
-    <Layout title="Workshop 实践工坊" description="HackStart 面向办公、视觉、数据、视频与外贸场景的 Codex 实战任务">
+    <Layout title="Workshop 实践工坊" description="HackStart 面向 AI 办公、数据表格、飞书与知识工作流、数字员工 Bot、零代码产品、电商运营、短视频数字人、内容营销、教育与团队管理的 24 个实战任务">
       <WorkshopShell>
         <main className={styles.page}>
           <header className={styles.directoryHeader}>
