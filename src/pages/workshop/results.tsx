@@ -1,14 +1,28 @@
 import React, {useEffect, useState} from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
-import {ArrowLeft, ArrowRight, CheckCircle2, LoaderCircle, LockKeyhole, LogIn, RefreshCw, UsersRound, X} from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Crown,
+  LoaderCircle,
+  LockKeyhole,
+  LogIn,
+  RefreshCw,
+  Sparkles,
+  UsersRound,
+  X,
+} from 'lucide-react';
 
 import {getSub2ApiToken} from '@site/src/lib/sub2api-auth';
 import {
   fetchHackstartWorkshopResults,
+  fetchPublicHackstartWorkshopResults,
   usePublicWorkshops,
   useWorkshopApi,
   useWorkshopSelection,
+  workshopAssetURL,
   type WorkshopResult,
 } from '@site/src/lib/workshops';
 import PrivateWorkshopImage from '@site/src/components/workshops/PrivateWorkshopImage';
@@ -21,6 +35,7 @@ export default function WorkshopResultsPage(): React.ReactNode {
   const selected = useWorkshopSelection();
   const {items: workshops} = usePublicWorkshops();
   const [items, setItems] = useState<WorkshopResult[]>([]);
+  const [publicPreviewItems, setPublicPreviewItems] = useState<WorkshopResult[]>([]);
   const [pagination, setPagination] = useState({page: 1, pages: 1, total: 0});
   const [state, setState] = useState<'loading' | 'anonymous' | 'forbidden' | 'ready' | 'error'>('loading');
   const [lightbox, setLightbox] = useState('');
@@ -30,6 +45,8 @@ export default function WorkshopResultsPage(): React.ReactNode {
   const load = async (page = 1) => {
     setState('loading');
     if (!getSub2ApiToken()) {
+      const preview = await fetchPublicHackstartWorkshopResults(apiBase, {workshop: selected}).catch(() => ({items: []}));
+      setPublicPreviewItems(preview.items || []);
       setState('anonymous');
       return;
     }
@@ -37,10 +54,17 @@ export default function WorkshopResultsPage(): React.ReactNode {
       const result = await fetchHackstartWorkshopResults(apiBase, {workshop: selected, page});
       setItems(result.items || []);
       setPagination(result.pagination || {page, pages: 1, total: 0});
+      setPublicPreviewItems([]);
       setState('ready');
     } catch (cause) {
       const status = (cause as Error & {status?: number}).status;
-      setState(status === 401 ? 'anonymous' : status === 403 ? 'forbidden' : 'error');
+      if (status === 401 || status === 403) {
+        const preview = await fetchPublicHackstartWorkshopResults(apiBase, {workshop: selected}).catch(() => ({items: []}));
+        setPublicPreviewItems(preview.items || []);
+        setState(status === 401 ? 'anonymous' : 'forbidden');
+      } else {
+        setState('error');
+      }
     }
   };
 
@@ -61,8 +85,10 @@ export default function WorkshopResultsPage(): React.ReactNode {
     typeof window === 'undefined' ? '/workshop/results/' : window.location.pathname + window.location.search,
   )}`;
 
+  const isPreviewMode = state === 'anonymous' || state === 'forbidden';
+
   return (
-    <Layout title="社区打卡 · Workshop" description="查看 HackStart Workshop 实践成果">
+    <Layout title="社区打卡 · Workshop" description="查看 HackStart Workshop 学员真实交付成果与实践复盘">
       <WorkshopShell>
         <main className={styles.page}>
           <WorkshopTabs />
@@ -75,21 +101,80 @@ export default function WorkshopResultsPage(): React.ReactNode {
             </section>
           )}
 
+          {isPreviewMode && publicPreviewItems.length > 0 && (
+            <>
+              <div className={styles.resultToolbar}>
+                <div className={styles.resultFilterInfo}>
+                  <span>
+                    <Sparkles size={14} style={{display: 'inline', verticalAlign: '-2px', marginRight: 6}} aria-hidden="true" />
+                    精选学员实战成果预览（脱敏展示）
+                  </span>
+                </div>
+                <Link to="/membership/" style={{fontWeight: 600, fontSize: 13}}>
+                  开通永久会员解锁全部打卡与任务提交 →
+                </Link>
+              </div>
+
+              <section className={styles.feed}>
+                {publicPreviewItems.map((item) => (
+                  <article className={styles.entry} key={item.id}>
+                    <header>
+                      <span className={styles.avatar}>
+                        {(item.user.nickname || '学').slice(0, 1).toUpperCase()}
+                      </span>
+                      <div>
+                        <strong>{item.user.nickname || 'HackStart 学员'}</strong>
+                        <small>
+                          {item.workshop.category || '实战'} · {item.workshop.title} ·{' '}
+                          {new Date(item.updated_at).toLocaleString('zh-CN', {hour12: false})}
+                        </small>
+                      </div>
+                      <b><CheckCircle2 aria-hidden="true" />精选成果</b>
+                    </header>
+                    <div className={styles.entryBody}>
+                      <p>{item.content}</p>
+                      {item.screenshots.length > 0 && (
+                        <div className={styles.resultImages}>
+                          {item.screenshots.map((src) => {
+                            const fullSrc = workshopAssetURL(hackadminBase, src);
+                            return (
+                              <button
+                                key={src}
+                                type="button"
+                                className="hs-workshop-image-button"
+                                style={{width: 148, height: 108, borderRadius: 8, overflow: 'hidden', border: '1px solid var(--hs-line)'}}
+                                onClick={() => setLightbox(fullSrc)}>
+                                <img src={fullSrc} alt={`${item.workshop.title}精选成果`} loading="lazy" />
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </section>
+            </>
+          )}
+
           {state === 'anonymous' && (
-            <section className={styles.state}>
+            <section className={styles.state} style={publicPreviewItems.length > 0 ? {marginTop: 20, padding: '36px 24px'} : undefined}>
               <LogIn />
-              <strong>登录后查看社区打卡</strong>
-              <span>登录 HackStart 永久会员账号，查看其他同学的实践复盘与交付成果。</span>
-              <Link to={loginHref}>登录 / 注册</Link>
+              <strong>{publicPreviewItems.length > 0 ? '登录查看完整社区打卡并提交你的作品' : '登录后查看社区打卡'}</strong>
+              <span>登录 HackStart 永久会员账号，可浏览全部学员交付复盘、参与 9 个真实场景实战工坊打卡。</span>
+              <div style={{display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center'}}>
+                <Link to={loginHref}>登录 / 站内注册</Link>
+                <Link to="/membership/"><Crown size={15} aria-hidden="true" />了解永久会员</Link>
+              </div>
             </section>
           )}
 
           {state === 'forbidden' && (
-            <section className={styles.state}>
+            <section className={styles.state} style={publicPreviewItems.length > 0 ? {marginTop: 20, padding: '36px 24px'} : undefined}>
               <LockKeyhole />
-              <strong>需要 HackStart 永久会员</strong>
-              <span>加入永久会员后，可以查看完整 Workshop 实践指南、提交任务并浏览社区打卡。</span>
-              <Link to="/membership/">了解永久会员</Link>
+              <strong>{publicPreviewItems.length > 0 ? '加入永久会员，解锁全部打卡与任务提交' : '需要 HackStart 永久会员'}</strong>
+              <span>加入永久会员后，可以查看完整 Workshop 实践指南、提交实战打卡并浏览全部学员复盘。</span>
+              <Link to="/membership/"><Crown size={15} aria-hidden="true" />开通永久会员</Link>
             </section>
           )}
 

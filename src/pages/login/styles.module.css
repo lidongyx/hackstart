@@ -319,6 +319,130 @@
   animation: spin 0.9s linear infinite;
 }
 
+.modeTabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 22px;
+  padding: 4px;
+  border: 1px solid var(--hs-line);
+  border-radius: var(--hs-radius-sm);
+  background: var(--hs-bg);
+}
+
+.modeTab,
+.modeTabActive {
+  height: 36px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s var(--hs-ease), color 0.15s var(--hs-ease);
+}
+
+.modeTab {
+  background: transparent;
+  color: var(--hs-muted);
+}
+
+.modeTab:hover {
+  color: var(--hs-text);
+}
+
+.modeTabActive {
+  background: var(--hs-surface-strong);
+  color: var(--hs-primary);
+  box-shadow: var(--hs-shadow-xs);
+}
+
+.verifyRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.sendCodeBtn {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--hs-primary-ring);
+  border-radius: var(--hs-radius-sm);
+  background: var(--hs-primary-soft);
+  color: var(--hs-primary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s var(--hs-ease);
+}
+
+.sendCodeBtn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--hs-primary) 16%, transparent);
+}
+
+.sendCodeBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.successNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--hs-radius-sm);
+  background: var(--hs-success-soft);
+  color: var(--hs-success);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.successNotice svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  margin-top: 2px;
+}
+
+.agreementRow {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--hs-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.55;
+  cursor: pointer;
+}
+
+.agreementRow input {
+  margin-top: 3px;
+  accent-color: var(--hs-primary);
+}
+
+.agreementRow a {
+  color: var(--hs-primary);
+  font-weight: 600;
+}
+
+.registerSwitchBtn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--hs-primary);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.registerSwitchBtn:hover {
+  text-decoration: underline;
+}
+
 @keyframes spin {
   to { transform: rotate(360deg); }
 }

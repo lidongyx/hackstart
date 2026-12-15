@@ -4,6 +4,7 @@ import {ExternalLink, MessageCircle} from 'lucide-react';
 
 import {TOTAL_BOOK_COUNT} from '@site/src/lib/bookCatalog';
 import {TOTAL_WORKSHOP_COUNT} from '@site/src/lib/workshops';
+import {LEGAL_LINKS, SUPPORT_EMAIL, SUPPORT_WECHAT} from '@site/src/config/site-legal';
 import styles from './SiteFooter.module.css';
 
 export default function SiteFooter(): ReactNode {
@@ -43,15 +44,18 @@ export default function SiteFooter(): ReactNode {
             </ul>
           </div>
           <div>
-            <h3>会员与账号</h3>
+            <h3>会员与合规</h3>
             <ul>
-              <li><Link to="/membership/">永久会员服务</Link></li>
+              <li><Link to="/membership/">永久会员与兑换码</Link></li>
               <li><Link to="/account/">会员中心与学习记录</Link></li>
               <li><Link to="/qrcode">微信交流群与售后客服</Link></li>
+              {LEGAL_LINKS.map((item) => (
+                <li key={item.to}><Link to={item.to}>{item.label}</Link></li>
+              ))}
               <li>
-                <a href="https://hackstart.org/register" target="_blank" rel="noreferrer">
-                  注册统一账号 <ExternalLink className={styles.extIcon} aria-hidden="true" />
-                </a>
+                <Link to="/login/?mode=register">
+                  站内快速注册账号 <ExternalLink className={styles.extIcon} aria-hidden="true" />
+                </Link>
               </li>
             </ul>
           </div>
@@ -59,7 +63,7 @@ export default function SiteFooter(): ReactNode {
       </div>
       <div className={styles.bottom}>
         <span>© {new Date().getFullYear()} HackStart · Learn by Doing</span>
-        <span>课程与社区内容持续更新</span>
+        <span>售后邮箱：{SUPPORT_EMAIL} · 微信客服：{SUPPORT_WECHAT}</span>
       </div>
     </footer>
   );

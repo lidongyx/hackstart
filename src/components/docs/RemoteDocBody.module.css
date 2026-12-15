@@ -140,9 +140,19 @@
 }
 
 .body {
+  position: relative;
   color: var(--hs-text-secondary);
   font-size: 15.5px;
   line-height: 1.85;
+}
+
+.watermark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  background-repeat: repeat;
 }
 
 .body h1,

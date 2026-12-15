@@ -680,6 +680,141 @@ a.card:focus-visible {
   animation: spin 0.9s linear infinite;
 }
 
+.roleStrip {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid var(--hs-line);
+  border-radius: var(--hs-radius-md);
+  background: var(--hs-surface-strong);
+  box-shadow: var(--hs-shadow-xs);
+}
+
+.roleStripHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.roleStripHead > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--hs-text);
+  font-size: 13.5px;
+}
+
+.roleStripHead > span svg {
+  width: 15px;
+  height: 15px;
+  color: var(--hs-primary);
+}
+
+.memberStripCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--hs-primary-ring);
+  border-radius: 999px;
+  background: var(--hs-primary-soft);
+  color: var(--hs-primary);
+  font-size: 12.5px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 0.15s var(--hs-ease);
+}
+
+.memberStripCta:hover {
+  background: color-mix(in srgb, var(--hs-primary) 16%, transparent);
+  color: var(--hs-primary);
+  text-decoration: none;
+}
+
+.memberStripCta svg {
+  width: 14px;
+  height: 14px;
+}
+
+.roleGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.roleCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 13px;
+  border: 1px solid var(--hs-line);
+  border-radius: var(--hs-radius-sm);
+  background: var(--hs-bg);
+  transition: border-color 0.15s var(--hs-ease);
+}
+
+.roleCard:hover {
+  border-color: var(--hs-primary-ring);
+}
+
+.roleFilterBtn {
+  display: grid;
+  gap: 4px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.roleFilterBtn strong {
+  color: var(--hs-text);
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.roleFilterBtn small {
+  color: var(--hs-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.roleStarterLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--hs-primary);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.roleStarterLink:hover {
+  text-decoration: underline;
+}
+
+.roleStarterLink svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (max-width: 1080px) {
+  .roleGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .roleGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @keyframes spin {
   to { transform: rotate(360deg); }
 }

@@ -1,0 +1,128 @@
+.page {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+  color: var(--hs-text);
+}
+
+.header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--hs-line);
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--hs-primary);
+  text-transform: uppercase;
+}
+
+.header h1 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: 1.24;
+  color: var(--hs-text);
+}
+
+.updated {
+  margin: 0;
+  font-size: 13px;
+  color: var(--hs-muted);
+}
+
+.highlight {
+  padding: 15px 18px;
+  border-radius: var(--hs-radius-md);
+  border: 1px solid var(--hs-primary-ring);
+  background: var(--hs-primary-soft);
+  margin-bottom: 24px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--hs-text);
+}
+
+.section {
+  margin-bottom: 20px;
+  padding: 22px 24px;
+  border: 1px solid var(--hs-line);
+  border-radius: var(--hs-radius-lg);
+  background: var(--hs-surface-strong);
+  box-shadow: var(--hs-shadow-xs);
+}
+
+.section h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--hs-text);
+}
+
+.section p {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  line-height: 1.78;
+  color: var(--hs-text-secondary);
+}
+
+.section p:last-child {
+  margin-bottom: 0;
+}
+
+.section ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.section li {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--hs-text-secondary);
+}
+
+.section a {
+  color: var(--hs-primary);
+  font-weight: 600;
+}
+
+.navRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.navRow a {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 15px;
+  border-radius: var(--hs-radius-sm);
+  border: 1px solid var(--hs-line-strong);
+  background: var(--hs-surface-strong);
+  color: var(--hs-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s var(--hs-ease), color 0.15s var(--hs-ease);
+}
+
+.navRow a:hover {
+  border-color: var(--hs-primary);
+  color: var(--hs-primary);
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 28px 16px 56px;
+  }
+
+  .section {
+    padding: 18px 16px;
+  }
+}

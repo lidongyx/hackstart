@@ -50,6 +50,9 @@ const config: Config = {
     membershipApiUrl:
       process.env.HACKSTART_MEMBERSHIP_API_URL ||
       'https://hackadmin.hackweek.org/api/hackstart/membership',
+    membershipOfferApiUrl:
+      process.env.HACKSTART_MEMBERSHIP_OFFER_API_URL ||
+      'https://hackadmin.hackweek.org/api/hackstart/membership-offer',
     communityApiBaseUrl:
       process.env.HACKSTART_COMMUNITY_API_BASE_URL ||
       'https://hackadmin.hackweek.org/api/hackstart/community',

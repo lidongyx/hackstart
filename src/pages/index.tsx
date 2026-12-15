@@ -10,12 +10,14 @@ import {
   Briefcase,
   Cable,
   Compass,
+  Crown,
   GraduationCap,
   History,
   LoaderCircle,
   MessageCircle,
   ShoppingBag,
   Smartphone,
+  Sparkles,
   Video,
   Workflow,
 } from 'lucide-react';
@@ -35,9 +37,47 @@ import {
 } from '@site/src/lib/courses';
 import {getLearningHistory} from '@site/src/lib/api';
 import {getSub2ApiToken} from '@site/src/lib/sub2api-auth';
+import {trackHackstartEvent} from '@site/src/lib/telemetry';
 import type {LearningHistoryItem} from '@site/src/lib/types';
 import CourseSidebarMenu from '@site/src/components/courses/CourseSidebarMenu';
 import styles from './courses.module.css';
+
+const ROLE_QUICK_PATHS: Array<{
+  role: string;
+  desc: string;
+  category: BookCategoryKey;
+  starterPath: string;
+  starterLabel: string;
+}> = [
+  {
+    role: '职场办公人',
+    desc: 'PPT、Excel 洗表对账、飞书看板与周报提效',
+    category: 'office',
+    starterPath: '/docs/ai-ppt/intro/',
+    starterLabel: '从 AI 做 PPT 开始',
+  },
+  {
+    role: '效率玩家 / 一人公司',
+    desc: 'OpenClaw / Manus / Codex 7×24 随身数字员工',
+    category: 'agent',
+    starterPath: '/docs/ai-bot-agents/intro/',
+    starterLabel: '从最新 AI Bot 开始',
+  },
+  {
+    role: '电商与内容创业者',
+    desc: '商品主图投流、多店指纹防关联、数字人短视频',
+    category: 'ecommerce',
+    starterPath: '/docs/ai-ecommerce-ads/intro/',
+    starterLabel: '从 AI 电商投流开始',
+  },
+  {
+    role: '老师、家长与管理者',
+    desc: 'AI 备课出题批改、销售招聘复盘与团队 SOP',
+    category: 'industry',
+    starterPath: '/docs/ai-education/intro/',
+    starterLabel: '从教育与管理开始',
+  },
+];
 
 const fallbackCategory = '专题小册';
 type CategoryKey = 'all' | BookCategoryKey;
@@ -220,6 +260,37 @@ export default function Home(): React.ReactNode {
                 <span className={styles.resumeAction}>继续阅读<ArrowRight aria-hidden="true" /></span>
               </Link>
             )}
+
+            <section className={styles.roleStrip} aria-label="按身份快速定位学习路径">
+              <div className={styles.roleStripHead}>
+                <span><Sparkles aria-hidden="true" /><strong>不知道先看哪本？按你的身份 3 秒定位</strong></span>
+                <Link
+                  className={styles.memberStripCta}
+                  to="/membership/"
+                  onClick={() => trackHackstartEvent('cta_click', {path: '/#membership-strip'})}>
+                  <Crown aria-hidden="true" />
+                  <span>永久会员畅读全部 {TOTAL_BOOK_COUNT} 本</span>
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </div>
+              <div className={styles.roleGrid}>
+                {ROLE_QUICK_PATHS.map((item) => (
+                  <div key={item.role} className={styles.roleCard}>
+                    <button
+                      type="button"
+                      className={styles.roleFilterBtn}
+                      onClick={() => setActiveCategory(item.category)}>
+                      <strong>{item.role}</strong>
+                      <small>{item.desc}</small>
+                    </button>
+                    <Link className={styles.roleStarterLink} to={item.starterPath}>
+                      <span>{item.starterLabel}</span>
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                  </div>
+                ))}
+              </div>
+            </section>
 
             <div className={styles.tabs} role="tablist" aria-label="系列课程分类">
               <button

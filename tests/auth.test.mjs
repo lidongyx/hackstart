@@ -148,3 +148,50 @@ test('sub2ApiFetch does not leak Authorization header to untrusted origins', asy
   await auth.sub2ApiFetch('https://third-party.example/image.png');
   assert.equal(sentAuth, null);
 });
+
+test('sendSub2ApiVerifyCode and registerWithSub2Api work cleanly and store session tokens', async () => {
+  storage.clear();
+  const previousFetch = globalThis.fetch;
+  globalThis.fetch = async (input, init) => {
+    const url = String(input);
+    const body = JSON.parse(init.body);
+    if (url === 'https://hackstart.org/api/v1/auth/send-verify-code') {
+      assert.deepEqual(body, {email: 'newbie@example.com'});
+      return json({code: 0, data: {message: 'sent', countdown: 60}});
+    }
+    if (url === 'https://hackstart.org/api/v1/auth/register') {
+      assert.deepEqual(body, {
+        email: 'newbie@example.com',
+        password: 'password123',
+        verify_code: '654321',
+        aff_code: 'XHS01',
+      });
+      return json({
+        code: 0,
+        data: {
+          access_token: 'reg-access',
+          refresh_token: 'reg-refresh',
+          expires_in: 7200,
+          user: {id: 99, email: 'newbie@example.com'},
+        },
+      });
+    }
+    throw new Error(`unexpected url: ${url}`);
+  };
+  try {
+    const codeRes = await auth.sendSub2ApiVerifyCode('newbie@example.com');
+    assert.equal(codeRes.countdown, 60);
+    const regRes = await auth.registerWithSub2Api({
+      email: 'newbie@example.com',
+      password: 'password123',
+      verifyCode: '654321',
+      affCode: 'XHS01',
+    });
+    assert.equal(regRes.access_token, 'reg-access');
+    assert.equal(storage.get('auth_token'), 'reg-access');
+    assert.equal(storage.get('refresh_token'), 'reg-refresh');
+    assert.deepEqual(JSON.parse(storage.get('auth_user')), {id: 99, email: 'newbie@example.com'});
+  } finally {
+    globalThis.fetch = previousFetch;
+  }
+});

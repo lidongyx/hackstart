@@ -148,6 +148,66 @@ export async function loginWithSub2Api(email: string, password: string): Promise
   return result;
 }
 
+export async function sendSub2ApiVerifyCode(email: string): Promise<{message: string; countdown: number}> {
+  const response = await fetch(`${sub2ApiBaseURL}/auth/send-verify-code`, {
+    method: 'POST',
+    credentials: 'omit',
+    headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
+    body: JSON.stringify({email}),
+  });
+  const body = await response.json().catch(() => ({})) as {
+    data?: {message?: string; countdown?: number};
+    message?: string;
+    error?: string;
+  };
+  if (!response.ok) {
+    throw new Error(body.message || body.error || '验证码发送失败，请检查邮箱地址后重试');
+  }
+  return {
+    message: body.data?.message || body.message || '验证码已发送，请查收邮箱（含垃圾邮件箱）',
+    countdown: Number(body.data?.countdown) > 0 ? Number(body.data?.countdown) : 60,
+  };
+}
+
+export async function registerWithSub2Api(params: {
+  email: string;
+  password: string;
+  verifyCode: string;
+  affCode?: string;
+}): Promise<Sub2ApiLoginResult> {
+  const payloadBody: Record<string, string> = {
+    email: params.email,
+    password: params.password,
+    verify_code: params.verifyCode,
+  };
+  if (params.affCode?.trim()) {
+    payloadBody.aff_code = params.affCode.trim();
+  }
+  const response = await fetch(`${sub2ApiBaseURL}/auth/register`, {
+    method: 'POST',
+    credentials: 'omit',
+    headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
+    body: JSON.stringify(payloadBody),
+  });
+  const body = await response.json().catch(() => ({})) as LoginResponse;
+  const payload = body.data && typeof body.data === 'object' ? body.data : body;
+  if (!response.ok || !payload.access_token) {
+    throw new Error(body.message || body.error || '注册失败，请检查邮箱验证码和密码');
+  }
+  const result: Sub2ApiLoginResult = {
+    access_token: payload.access_token,
+    refresh_token: payload.refresh_token,
+    expires_in: payload.expires_in,
+    user: payload.user,
+  };
+  window.localStorage.setItem(AUTH_TOKEN_KEY, result.access_token);
+  if (result.refresh_token) window.localStorage.setItem(REFRESH_TOKEN_KEY, result.refresh_token);
+  if (result.expires_in) window.localStorage.setItem(TOKEN_EXPIRES_AT_KEY, String(Date.now() + result.expires_in * 1000));
+  if (result.user) window.localStorage.setItem(AUTH_USER_KEY, JSON.stringify(result.user));
+  notifySub2ApiAuthChanged();
+  return result;
+}
+
 export function consumeAuthTokenFromFragment(): void {
   if (typeof window === 'undefined' || !window.location.hash) return;
 

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /login/
+Disallow: /account/
+Disallow: /profile/
+Disallow: /community/mine/
+Disallow: /workshop/tasks/
+
+Sitemap: https://i.hackstart.org/sitemap.xml

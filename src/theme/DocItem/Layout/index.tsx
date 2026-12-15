@@ -22,6 +22,7 @@ import {docLibrarySections, getDocLibrarySection, isDocLibraryIntro} from '@site
 import CourseAccessGate from '@site/src/components/docs/CourseAccessGate';
 import {useHackstartCoursesState} from '@site/src/lib/courses';
 import {TOTAL_WORKSHOP_COUNT} from '@site/src/lib/workshops';
+import {trackHackstartEvent} from '@site/src/lib/telemetry';
 import styles from './styles.module.css';
 
 function useDocTOC() {
@@ -96,6 +97,12 @@ export default function DocItemLayout({children}: Props): ReactNode {
   useEffect(() => {
     setDrawerOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (isPreviewChapter) {
+      trackHackstartEvent('preview_read', {path: pathname, title: metadata.title});
+    }
+  }, [isPreviewChapter, metadata.title, pathname]);
 
   useEffect(() => {
     if (!drawerOpen) return undefined;

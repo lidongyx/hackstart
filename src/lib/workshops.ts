@@ -340,6 +340,18 @@ export async function fetchHackstartWorkshopResults(apiBase: string, params: {wo
   return request(`${apiBase}/workshop-results?${query.toString()}`);
 }
 
+export async function fetchPublicHackstartWorkshopResults(apiBase: string, params: {workshop?: string} = {}): Promise<{items: WorkshopResult[]}> {
+  const query = new URLSearchParams();
+  if (params.workshop) query.set('workshop', params.workshop);
+  const qs = query.toString();
+  const response = await fetch(`${apiBase}/workshop-results/public${qs ? `?${qs}` : ''}`, {
+    headers: {Accept: 'application/json'},
+  });
+  const body = await response.json().catch(() => ({})) as {items?: WorkshopResult[]};
+  if (!response.ok) return {items: []};
+  return {items: body.items || []};
+}
+
 export async function saveHackstartWorkshopSubmission(apiBase: string, taskID: number, content: string, completed: boolean) {
   return request<{id: number; status: WorkshopSubmission['status']; completed: boolean; screenshots: string[]; updated_at: string}>(`${apiBase}/workshop-tasks/${taskID}/submission`, {
     method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({content, completed}),

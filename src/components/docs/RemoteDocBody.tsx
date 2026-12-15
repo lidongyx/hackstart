@@ -6,8 +6,16 @@ import remarkGfm from 'remark-gfm';
 import {Highlight, themes} from 'prism-react-renderer';
 import {Check, Copy, ListTree, RefreshCw} from 'lucide-react';
 
-import {sub2ApiFetch} from '@site/src/lib/sub2api-auth';
+import {getStoredSub2ApiUser, sub2ApiFetch} from '@site/src/lib/sub2api-auth';
 import styles from './RemoteDocBody.module.css';
+
+function buildWatermarkDataUri(label: string, isDark: boolean): string {
+  const safeText = label.replace(/[<>&"'`]/g, '').slice(0, 48);
+  if (!safeText) return '';
+  const color = isDark ? 'rgba(226,232,240,0.055)' : 'rgba(15,23,42,0.045)';
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="190"><text x="20" y="95" fill="${color}" font-size="13" font-family="system-ui,sans-serif" transform="rotate(-22 160 95)">${safeText}</text></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
 
 type Props = {course: string; path: string};
 type ResponseBody = {content?: string};
@@ -106,11 +114,18 @@ function CodeBlock({className, children}: {className?: string; children?: ReactN
 
 export default function RemoteDocBody({course, path}: Props): React.JSX.Element {
   const {siteConfig} = useDocusaurusContext();
+  const {colorMode} = useColorMode();
   const apiBase = String(siteConfig.customFields?.courseContentApiBaseUrl || '').replace(/\/$/, '');
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [content, setContent] = useState('');
   const [retryKey, setRetryKey] = useState(0);
   const encodedPath = useMemo(() => path.split('/').map((segment) => encodeURIComponent(segment)).join('/'), [path]);
+  const watermarkBg = useMemo(() => {
+    const user = getStoredSub2ApiUser();
+    const identity = user?.email || (user?.id ? `UID-${user.id}` : '');
+    if (!identity) return '';
+    return buildWatermarkDataUri(`HackStart · ${identity}`, colorMode === 'dark');
+  }, [colorMode]);
 
   useEffect(() => {
     if (!apiBase) {
@@ -170,6 +185,13 @@ export default function RemoteDocBody({course, path}: Props): React.JSX.Element 
 
   return (
     <div className={styles.body} data-remote-doc-body>
+      {watermarkBg && (
+        <div
+          className={styles.watermark}
+          aria-hidden="true"
+          style={{backgroundImage: watermarkBg}}
+        />
+      )}
       {headings.length >= 2 && (
         <details className={styles.toc}>
           <summary>
