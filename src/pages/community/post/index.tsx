@@ -8,7 +8,6 @@ import remarkGfm from 'remark-gfm';
 import {Bookmark, Check, ChevronRight, Eye, LoaderCircle, MessageCircle, Pencil, Send, Share2} from 'lucide-react';
 
 import CommunityAvatar, {communityDisplayName, type CommunityUser} from '@site/src/components/community/CommunityAvatar';
-import ResourceSidebar from '@site/src/components/resources/ResourceSidebar';
 import {fetchCurrentSub2ApiUser, sub2ApiFetch, subscribeToSub2ApiAuth, type Sub2ApiUser} from '@site/src/lib/sub2api-auth';
 import styles from '../styles.module.css';
 
@@ -133,7 +132,6 @@ export default function CommunityPostPage(): ReactNode {
 
   return <Layout title={post ? `${post.title} · HackStart 社区` : '社区帖子 · HackStart'} description="HackStart 社区帖子详情">
     <main className={styles.postPage}>
-      <ResourceSidebar />
       <section className={styles.postPageContent}>
         {loading ? <div className={styles.postState}><LoaderCircle className={styles.spin} /><span>正在读取帖子</span></div> : error || !post ? <div className={styles.postState}><MessageCircle /><strong>{error || '帖子不存在'}</strong><Link to="/community/">返回社区</Link></div> : <article className={styles.postArticle}>
           <nav className={styles.postBreadcrumb} aria-label="面包屑"><Link to="/community/">社区</Link><ChevronRight /><span>{post.topic?.name || '讨论'}</span></nav>

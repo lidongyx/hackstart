@@ -1,7 +1,6 @@
 import React, {useEffect, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import {useLocation} from '@docusaurus/router';
-import {useColorMode} from '@docusaurus/theme-common';
 import {
   Bookmark,
   BookOpen,
@@ -22,11 +21,8 @@ import {
   LogOut,
   MessageCircle,
   MessagesSquare,
-  Moon,
   Puzzle,
-  Search,
   ShoppingBag,
-  Sun,
   UserRound,
   UsersRound,
   Video,
@@ -41,7 +37,6 @@ import {courseIntroPath, isPublicTutorialCourse, useHackstartCourses} from '@sit
 import {logoutRemote} from '@site/src/lib/api';
 import {fetchCurrentSub2ApiUser, getStoredSub2ApiUser, subscribeToSub2ApiAuth, type Sub2ApiUser} from '@site/src/lib/sub2api-auth';
 import CommunityAvatar, {communityDisplayName} from '@site/src/components/community/CommunityAvatar';
-import {openSiteSearch} from '@site/src/components/common/SiteSearchModal';
 import styles from './MobileBottomNav.module.css';
 
 type TabId = 'home' | 'books' | 'workshop' | 'community' | 'account';
@@ -113,13 +108,11 @@ const SHEET_META: Record<TabId, {title: string; description: string}> = {
 
 export default function MobileBottomNav(): ReactNode {
   const {pathname, search} = useLocation();
-  const {colorMode, setColorMode} = useColorMode();
   const normalizedPath = normalizePath(pathname);
   const courses = useHackstartCourses();
   const [openMenu, setOpenMenu] = useState<TabId | null>(null);
   const [currentUser, setCurrentUser] = useState<Sub2ApiUser | null>(null);
   const [authReady, setAuthReady] = useState(false);
-  const nextColorMode = colorMode === 'dark' ? 'light' : 'dark';
 
   useEffect(() => {
     let mounted = true;
@@ -391,29 +384,6 @@ export default function MobileBottomNav(): ReactNode {
 
   return (
     <>
-      <header className={styles.topbar} aria-label="移动端顶部栏">
-        <Link className={styles.brand} to="/">
-          <img src="/img/hackstart.jpeg" alt="" />
-          <span>HackStart</span>
-        </Link>
-        <div className={styles.topbarActions}>
-          <button
-            type="button"
-            className={styles.topbarBtn}
-            aria-label="搜索课程与文档"
-            onClick={openSiteSearch}>
-            <Search aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className={styles.topbarBtn}
-            aria-label={colorMode === 'dark' ? '切换亮色主题' : '切换暗色主题'}
-            onClick={() => setColorMode(nextColorMode)}>
-            {colorMode === 'dark' ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
-          </button>
-        </div>
-      </header>
-
       <nav className={styles.mobileNav} aria-label="移动端主导航">
         {tabs.map((tab) => {
           const active = openMenu ? openMenu === tab.id : isTabActive(normalizedPath, tab.id);

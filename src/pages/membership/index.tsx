@@ -27,7 +27,6 @@ import {TOTAL_WORKSHOP_COUNT} from '@site/src/lib/workshops';
 import {fetchCurrentSub2ApiUser, sub2ApiFetch, type Sub2ApiUser} from '@site/src/lib/sub2api-auth';
 import {buildAttributedSourcePage, trackHackstartEvent} from '@site/src/lib/telemetry';
 import {SUPPORT_EMAIL, SUPPORT_HOURS, SUPPORT_WECHAT} from '@site/src/config/site-legal';
-import ResourceSidebar from '@site/src/components/resources/ResourceSidebar';
 import styles from './styles.module.css';
 
 type Membership = {
@@ -392,7 +391,6 @@ export default function MembershipPage(): ReactNode {
   return (
     <Layout title="HackStart 永久会员" description={`加入 HackStart 永久会员，畅读 ${TOTAL_BOOK_COUNT} 本 AI 办公、工作流、最新 Bot、电商、短视频数字人、内容营销、教育与管理实战小册及全部 Workshop。`}>
       <div className={styles.shell}>
-        <ResourceSidebar membershipMode />
         <main className={styles.page}>
           <section className={styles.hero}>
             <div className={styles.heroCopy}>

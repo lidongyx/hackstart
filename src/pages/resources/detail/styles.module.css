@@ -1,15 +1,12 @@
 .shell {
-  display: flex;
-  min-height: calc(100vh - 64px);
+  display: block;
   color: var(--hs-text);
 }
 
 .content {
-  flex: 1;
-  min-width: 0;
-  max-width: 960px;
+  width: min(960px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 36px 36px 80px;
+  padding: 28px 0 88px;
 }
 
 .topbar {
@@ -390,11 +387,9 @@
 
 /* Skill Atlas Detail Layout */
 .skillPage {
-  flex: 1;
-  min-width: 0;
-  max-width: 1180px;
+  width: min(1140px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 36px 44px 80px;
+  padding: 28px 0 88px;
   color: var(--hs-text);
 }
 
@@ -700,7 +695,8 @@
 
 @media (max-width: 1000px) {
   .skillPage {
-    padding: 28px 24px 72px;
+    width: min(100% - 32px, 1000px);
+    padding: 24px 0 72px;
   }
 
   .skillHero {
@@ -715,13 +711,10 @@
 }
 
 @media (max-width: 760px) {
-  .shell {
-    display: block;
-  }
-
   .content,
   .skillPage {
-    padding: 22px 16px 88px;
+    width: calc(100% - 28px);
+    padding: 20px 0 72px;
   }
 
   .header {

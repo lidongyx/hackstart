@@ -8,7 +8,6 @@ import remarkGfm from 'remark-gfm';
 import {ArrowRight, Bold, Code2, Eye, Heading2, Image, Italic, Link2, List, LoaderCircle, MessageCircle, MessagesSquare, Pin, Plus, Quote, Search, Send, X} from 'lucide-react';
 
 import CommunityAvatar, {communityDisplayName, type CommunityUser} from '@site/src/components/community/CommunityAvatar';
-import ResourceSidebar from '@site/src/components/resources/ResourceSidebar';
 import {fetchCurrentSub2ApiUser, sub2ApiFetch, subscribeToSub2ApiAuth, type Sub2ApiUser} from '@site/src/lib/sub2api-auth';
 import styles from './styles.module.css';
 
@@ -362,7 +361,6 @@ export default function CommunityPage(): React.ReactNode {
 
   return <Layout title="社区 · 技术交流" description="HackStart 社区技术交流">
     <main className={styles.shell}>
-      <ResourceSidebar />
       <section className={styles.content}>
         <header className={styles.header}>
           <div className={styles.headerCopy}>

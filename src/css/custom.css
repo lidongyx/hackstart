@@ -64,8 +64,8 @@
   --ifm-color-primary-lightest: #93c5fd;
   --ifm-background-color: var(--hs-bg);
   --ifm-font-color-base: var(--hs-text);
-  --ifm-navbar-height: 64px;
-  --doc-sidebar-width: 260px !important;
+  --ifm-navbar-height: 60px;
+  --doc-sidebar-width: 248px;
   --ifm-code-font-size: 90%;
   --ifm-h1-font-size: 2rem;
   --ifm-dropdown-link-color: var(--hs-text);
@@ -190,11 +190,11 @@ h2 {
 /* ============================================================================
    Top Navigation Bar
    ============================================================================ */
-.navbar {
-  display: none;
+.hs-workspace-topbar.navbar {
+  height: 60px;
+  padding: 0;
   border-bottom: 1px solid var(--hs-line);
-  background: var(--hs-surface);
-  backdrop-filter: saturate(180%) blur(18px);
+  background: transparent;
   box-shadow: none;
 }
 
@@ -706,17 +706,55 @@ h2 {
 }
 
 /* ============================================================================
+   Unified AppShell & Booklet Chapter Shell Overrides (aligned with HackWork)
+   ============================================================================ */
+html:root {
+  --ifm-navbar-height: 60px;
+  --doc-sidebar-width: 248px;
+}
+
+.hs-app-shell .theme-doc-sidebar-container {
+  display: none !important;
+}
+
+.hs-app-shell [class*='docMainContainer'] {
+  max-width: none !important;
+}
+
+.hs-booklet-chapter-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (min-width: 997px) {
+  .hs-booklet-chapter-shell .main-wrapper {
+    padding-top: 60px;
+  }
+
+  .hs-chapter-footer {
+    margin-left: var(--doc-sidebar-width, 248px);
+  }
+}
+
+@media (max-width: 1280px) {
+  html:root {
+    --doc-sidebar-width: 210px;
+  }
+}
+
+/* ============================================================================
    Docusaurus Sidebar & Docs Reading Experience
    ============================================================================ */
 .hs-doc-sidebar {
   display: flex;
   flex-direction: column;
-  width: 260px;
+  width: var(--doc-sidebar-width, 248px);
   height: 100%;
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - 60px);
   border-right: 1px solid var(--hs-line);
-  background: var(--hs-bg);
-  padding: 18px 12px 14px;
+  background: var(--hs-surface-strong);
+  padding: 16px 12px 14px;
+  box-sizing: border-box;
 }
 
 .hs-doc-sidebar--hidden {
@@ -814,10 +852,10 @@ h2 {
 @media (min-width: 997px) {
   .theme-doc-sidebar-container {
     position: sticky;
-    top: 64px;
-    width: 260px;
-    flex: 0 0 260px;
-    height: calc(100vh - 64px);
+    top: 60px;
+    width: var(--doc-sidebar-width, 248px);
+    flex: 0 0 var(--doc-sidebar-width, 248px);
+    height: calc(100vh - 60px);
     margin-top: 0 !important;
     align-self: flex-start;
   }
@@ -1417,16 +1455,15 @@ div[class^='announcementBar_'] {
     display: none !important;
   }
 
-  :root {
-    --ifm-navbar-height: 52px;
+  html:root {
+    --ifm-navbar-height: 56px;
   }
 
   .hs-top-navbar {
     display: none !important;
   }
 
-  body {
-    padding-top: calc(52px + env(safe-area-inset-top));
+  .hs-booklet-chapter-shell .main-wrapper {
     padding-bottom: calc(92px + env(safe-area-inset-bottom));
   }
 

@@ -14,7 +14,6 @@ import {
   GraduationCap,
   History,
   LoaderCircle,
-  MessageCircle,
   ShoppingBag,
   Smartphone,
   Sparkles,
@@ -39,7 +38,6 @@ import {getLearningHistory} from '@site/src/lib/api';
 import {getSub2ApiToken} from '@site/src/lib/sub2api-auth';
 import {trackHackstartEvent} from '@site/src/lib/telemetry';
 import type {LearningHistoryItem} from '@site/src/lib/types';
-import CourseSidebarMenu from '@site/src/components/courses/CourseSidebarMenu';
 import styles from './courses.module.css';
 
 const ROLE_QUICK_PATHS: Array<{
@@ -212,21 +210,8 @@ export default function Home(): React.ReactNode {
       title="HackStart AI 实战小册"
       description={`面向零技术初学者的 ${TOTAL_BOOK_COUNT} 本 AI 办公、工作流、Agent & 最新 Bot、电商投流与多店矩阵、短视频数字人、内容营销、教育与团队管理实战小册，永久会员畅读全部章节。`}>
       <main className={styles.page}>
-        <div className={styles.shell}>
-          <aside className={styles.sidebar} aria-label="小册导航">
-            <div className={styles.sidebarScroll}>
-              <CourseSidebarMenu courses={seriesCourses} />
-            </div>
-            <div className={styles.sidebarSupport}>
-              <Link className={styles.supportLink} to="/qrcode">
-                <MessageCircle aria-hidden="true" />
-                <span><strong>技术交流群</strong><small>安装协助与答疑支持</small></span>
-              </Link>
-            </div>
-          </aside>
-
-          <div className={styles.content}>
-            <header className={styles.header}>
+        <div className={styles.content}>
+          <header className={styles.header}>
               <div className={styles.headerMain}>
                 <p className={styles.eyebrow}>HACKSTART COURSE LIBRARY</p>
                 <h1>AI 办公 · Bot 工作流 · 商业实战小册</h1>
@@ -370,7 +355,6 @@ export default function Home(): React.ReactNode {
                 </Link>
               </div>
             </section>
-          </div>
         </div>
       </main>
     </Layout>

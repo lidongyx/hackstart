@@ -18,7 +18,6 @@ import {
   type ResourceCategory,
   type Skill,
 } from '@site/src/lib/resources';
-import ResourceSidebar from '@site/src/components/resources/ResourceSidebar';
 import styles from './index.module.css';
 
 type ResourceResponse = {
@@ -239,8 +238,6 @@ export default function Home(): React.ReactNode {
   return (
     <Layout title="HackStart 资源导航" description="建模、工程、技能与 AI 创作资源导航">
       <main className={styles.shell}>
-        <ResourceSidebar activeCategory={active} onCategorySelect={selectCategory} />
-
         <section className={styles.content}>
           <header className={styles.header}>
             <div>

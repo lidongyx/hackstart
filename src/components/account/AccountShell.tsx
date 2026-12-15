@@ -3,7 +3,6 @@ import Link from '@docusaurus/Link';
 import {useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
 import {LoaderCircle, LogOut} from 'lucide-react';
-import ResourceSidebar from '@site/src/components/resources/ResourceSidebar';
 import {getMe, logoutRemote} from '@site/src/lib/api';
 import {getSub2ApiToken, subscribeToSub2ApiAuth} from '@site/src/lib/sub2api-auth';
 import type {User} from '@site/src/lib/types';
@@ -32,7 +31,6 @@ export default function AccountShell({title, children}: Props): ReactNode {
   }, [revision]);
   const loginURL = `/login/?redirect=${encodeURIComponent(typeof window === 'undefined' ? '/account/' : window.location.pathname + window.location.search)}`;
   return <Layout title={title}><div className={styles.shell}>
-    <ResourceSidebar membershipMode />
     <main className={styles.page}>
       <header className={styles.header}><h1>{title}</h1>{user && <button className={styles.secondary} disabled={loggingOut} onClick={async () => {
         setLoggingOut(true); await logoutRemote(); setUser(null); setLoggingOut(false);

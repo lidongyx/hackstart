@@ -1,14 +1,13 @@
 .shell {
-  display: flex;
-  min-height: calc(100vh - 64px);
+  display: block;
   background: var(--hs-bg);
 }
 
 .page {
   min-width: 0;
-  width: min(1060px, 100%);
+  width: min(1140px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 44px 44px 90px;
+  padding: 28px 0 88px;
   color: var(--hs-text);
 }
 
@@ -975,7 +974,8 @@
 
 @media (max-width: 1140px) {
   .page {
-    padding: 36px 28px 84px;
+    width: min(100% - 40px, 1060px);
+    padding: 24px 0 72px;
   }
 
   .hero {
@@ -986,7 +986,8 @@
 
 @media (max-width: 760px) {
   .page {
-    padding: 24px 16px 96px;
+    width: calc(100% - 28px);
+    padding: 20px 0 72px;
   }
 
   .hero {

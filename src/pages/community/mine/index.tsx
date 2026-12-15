@@ -5,7 +5,6 @@ import {useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
 import {Bookmark, Eye, FileText, LoaderCircle, MessageCircle} from 'lucide-react';
 
-import ResourceSidebar from '@site/src/components/resources/ResourceSidebar';
 import type {CommunityUser} from '@site/src/components/community/CommunityAvatar';
 import {fetchCurrentSub2ApiUser, sub2ApiFetch, type Sub2ApiUser} from '@site/src/lib/sub2api-auth';
 import styles from '../styles.module.css';
@@ -95,7 +94,6 @@ export default function CommunityMinePage(): ReactNode {
 
   return <Layout title={`${title} · HackStart`} description="HackStart 社区个人中心">
     <main className={styles.minePage}>
-      <ResourceSidebar />
       <section className={styles.mineContent}><div className={styles.mineInner}>
         <header className={styles.mineHeader}><div><p>COMMUNITY ACCOUNT</p><h1>{title}</h1></div><Link to="/community/">返回社区</Link></header>
         <nav className={styles.mineTabs} aria-label="社区个人中心"><Link to="/community/mine/?tab=favorites" data-active={tab === 'favorites'}><Bookmark />我的收藏</Link><Link to="/community/mine/?tab=posts" data-active={tab === 'posts'}><FileText />我的帖子</Link><Link to="/community/mine/?tab=comments" data-active={tab === 'comments'}><MessageCircle />我的评论</Link></nav>

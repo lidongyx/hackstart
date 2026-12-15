@@ -84,10 +84,5 @@ export function WorkshopSidebar({embedded = false}: {embedded?: boolean}): React
 }
 
 export default function WorkshopShell({children}: Props): ReactNode {
-  return (
-    <div className={styles.workspace}>
-      <WorkshopSidebar />
-      <div className={styles.content}>{children}</div>
-    </div>
-  );
+  return <>{children}</>;
 }

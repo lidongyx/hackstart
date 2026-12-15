@@ -6,8 +6,7 @@ import Layout from '@theme/Layout';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
-import ResourceSidebar from '@site/src/components/resources/ResourceSidebar';
-import {categories, categoryLabel, normalizeResource, normalizeSkill, resourceImage, seedResources, type Resource, type ResourceCategory, type Skill} from '@site/src/lib/resources';
+import {categories, categoryLabel, normalizeResource, normalizeSkill, resourceImage, seedResources, type Resource, type Skill} from '@site/src/lib/resources';
 import styles from './styles.module.css';
 
 function stringList(value: unknown): string[] {
@@ -118,7 +117,6 @@ export default function ResourceDetail(): React.ReactNode {
     return (
       <Layout title={resource.title} description={resource.summary}>
         <main className={styles.shell}>
-          <ResourceSidebar activeCategory="skills" />
           <section className={styles.skillPage}>
             <Link className={styles.skillBackLink} to="/resources/?category=skills">← 返回 Skill Atlas</Link>
             <article className={styles.skillHero}>
@@ -178,7 +176,6 @@ export default function ResourceDetail(): React.ReactNode {
   return (
     <Layout title={resource.title} description={resource.summary}>
       <main className={styles.shell}>
-        <ResourceSidebar activeCategory={categories.some((item) => item.id === category) ? category as ResourceCategory : undefined} />
         <section className={styles.content}>
           <div className={styles.topbar}><Link to={backResourcesHref}>← 返回资源库</Link><span>{loading ? '正在同步' : categoryLabel(category)}</span></div>
           <article className={styles.article}>

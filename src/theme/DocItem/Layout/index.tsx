@@ -19,6 +19,7 @@ import type {Props} from '@theme/DocItem/Layout';
 
 import {TOTAL_BOOK_COUNT, TOTAL_CHAPTER_COUNT} from '@site/src/lib/bookCatalog';
 import {docLibrarySections, getDocLibrarySection, isDocLibraryIntro} from '@site/src/lib/docLibrary';
+import {OPEN_CHAPTER_DRAWER_EVENT} from '@site/src/components/AppShell';
 import CourseAccessGate from '@site/src/components/docs/CourseAccessGate';
 import {useHackstartCoursesState} from '@site/src/lib/courses';
 import {TOTAL_WORKSHOP_COUNT} from '@site/src/lib/workshops';
@@ -97,6 +98,12 @@ export default function DocItemLayout({children}: Props): ReactNode {
   useEffect(() => {
     setDrawerOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onOpenDrawer = () => setDrawerOpen(true);
+    window.addEventListener(OPEN_CHAPTER_DRAWER_EVENT, onOpenDrawer);
+    return () => window.removeEventListener(OPEN_CHAPTER_DRAWER_EVENT, onOpenDrawer);
+  }, []);
 
   useEffect(() => {
     if (isPreviewChapter) {
@@ -256,6 +263,7 @@ export default function DocItemLayout({children}: Props): ReactNode {
         {drawerOpen && sidebar && (
           <div className={styles.drawerBackdrop} onClick={() => setDrawerOpen(false)}>
             <aside
+              id="hs-chapter-drawer"
               className={styles.drawer}
               role="dialog"
               aria-modal="true"

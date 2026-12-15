@@ -1,5 +1,6 @@
-import React, {useMemo, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
 import Link from '@docusaurus/Link';
+import {useHistory, useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
 import {
   ArrowRight,
@@ -15,7 +16,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-import WorkshopTabs from '@site/src/components/workshops/WorkshopTabs';
 import WorkshopShell from '@site/src/components/workshops/WorkshopShell';
 import {
   formatWorkshopNumber,
@@ -87,9 +87,27 @@ function DifficultyMeter({score, label}: {score: number; label: string}) {
 }
 
 export default function WorkshopIndexPage(): React.ReactNode {
+  const location = useLocation();
+  const history = useHistory();
   const {items, status, retry} = usePublicWorkshops();
   const {hackadminBase} = useWorkshopApi();
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [activeCategory, setActiveCategory] = useState(
+    () => new URLSearchParams(location.search).get('category') || 'all',
+  );
+
+  useEffect(() => {
+    const next = new URLSearchParams(location.search).get('category') || 'all';
+    setActiveCategory(next);
+  }, [location.search]);
+
+  function selectCategory(next: string) {
+    setActiveCategory(next);
+    const params = new URLSearchParams(location.search);
+    if (!next || next === 'all') params.delete('category');
+    else params.set('category', next);
+    const qs = params.toString();
+    history.replace(qs ? `/workshop/?${qs}` : '/workshop/');
+  }
 
   const categories = useMemo(() => {
     const seen = new Set<string>();
@@ -118,8 +136,6 @@ export default function WorkshopIndexPage(): React.ReactNode {
     <Layout title="Workshop 实践工坊" description="HackStart 面向办公、视觉、数据、视频与外贸场景的 Codex 实战任务">
       <WorkshopShell>
         <main className={styles.page}>
-          <WorkshopTabs />
-
           <header className={styles.directoryHeader}>
             <div className={styles.directoryHeaderMain}>
               <p className={styles.eyebrow}>HACKSTART WORKSHOP</p>
@@ -147,7 +163,7 @@ export default function WorkshopIndexPage(): React.ReactNode {
               <button
                 type="button"
                 className={activeCategory === 'all' ? styles.categoryPillActive : styles.categoryPill}
-                onClick={() => setActiveCategory('all')}>
+                onClick={() => selectCategory('all')}>
                 <Sparkles aria-hidden="true" />
                 全部工坊 ({items.length})
               </button>
@@ -156,7 +172,7 @@ export default function WorkshopIndexPage(): React.ReactNode {
                   key={cat}
                   type="button"
                   className={activeCategory === cat ? styles.categoryPillActive : styles.categoryPill}
-                  onClick={() => setActiveCategory(cat)}>
+                  onClick={() => selectCategory(cat)}>
                   {cat}
                 </button>
               ))}
@@ -235,7 +251,7 @@ export default function WorkshopIndexPage(): React.ReactNode {
                   <strong>暂时没有匹配的 Workshop</strong>
                   <span>切换到全部工坊，或稍后查看最新发布的实践任务。</span>
                   {activeCategory !== 'all' && (
-                    <button type="button" onClick={() => setActiveCategory('all')}>查看全部工坊</button>
+                    <button type="button" onClick={() => selectCategory('all')}>查看全部工坊</button>
                   )}
                 </li>
               )}

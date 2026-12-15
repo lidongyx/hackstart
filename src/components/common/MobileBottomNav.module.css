@@ -1,75 +1,9 @@
-.topbar,
 .mobileNav,
 .sheetBackdrop {
   display: none;
 }
 
 @media screen and (max-width: 996px) {
-  .topbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 90;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    height: calc(52px + env(safe-area-inset-top));
-    padding: env(safe-area-inset-top) max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
-    border-bottom: 1px solid var(--hs-line);
-    background: color-mix(in srgb, var(--hs-surface-strong) 90%, transparent);
-    -webkit-backdrop-filter: saturate(180%) blur(18px);
-    backdrop-filter: saturate(180%) blur(18px);
-    box-sizing: border-box;
-  }
-
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--hs-text);
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-  }
-
-  .brand:hover {
-    color: var(--hs-text);
-    text-decoration: none;
-  }
-
-  .brand img {
-    width: 26px;
-    height: 26px;
-    border-radius: 7px;
-    object-fit: cover;
-  }
-
-  .topbarActions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .topbarBtn {
-    display: inline-grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--hs-line);
-    border-radius: 9px;
-    background: var(--hs-surface-strong);
-    color: var(--hs-text-secondary);
-    cursor: pointer;
-  }
-
-  .topbarBtn svg {
-    width: 16px;
-    height: 16px;
-  }
-
   /* Floating bottom tab bar — aligned with HackWork mobile style */
   .mobileNav {
     position: fixed;

@@ -1,15 +1,12 @@
 .shell {
-  display: flex;
-  min-height: calc(100vh - 64px);
+  display: block;
   color: var(--hs-text);
 }
 
 .content {
-  flex: 1;
-  min-width: 0;
-  max-width: 1120px;
+  width: min(1140px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 36px 44px 80px;
+  padding: 28px 0 88px;
 }
 
 .header {
@@ -870,17 +867,14 @@
 
 /* Post Detail Page */
 .postPage {
-  display: flex;
-  min-height: calc(100vh - 64px);
+  display: block;
   color: var(--hs-text);
 }
 
 .postPageContent {
-  flex: 1;
-  min-width: 0;
-  max-width: 920px;
+  width: min(920px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 36px 44px 80px;
+  padding: 28px 0 88px;
 }
 
 .postBreadcrumb {
@@ -1210,17 +1204,14 @@
 
 /* My Community Page */
 .minePage {
-  display: flex;
-  min-height: calc(100vh - 64px);
+  display: block;
   color: var(--hs-text);
 }
 
 .mineContent {
-  flex: 1;
-  min-width: 0;
-  max-width: 960px;
+  width: min(960px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 36px 44px 80px;
+  padding: 28px 0 88px;
 }
 
 .mineInner {
@@ -1430,21 +1421,34 @@
   .content,
   .postPageContent,
   .mineContent {
-    padding: 32px 24px 72px;
+    width: min(100% - 32px, 1020px);
+    padding: 24px 0 72px;
   }
 }
 
 @media (max-width: 760px) {
-  .shell,
-  .postPage,
-  .minePage {
-    display: block;
-  }
-
   .content,
   .postPageContent,
   .mineContent {
-    padding: 22px 16px 88px;
+    width: calc(100% - 28px);
+    padding: 20px 0 72px;
+  }
+
+  .content > .topicRail {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 16px 0 4px;
+  }
+
+  .content > .topicRail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topicItem {
+    flex: 0 0 auto;
+    height: 36px;
   }
 
   .postList {

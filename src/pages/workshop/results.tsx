@@ -26,7 +26,6 @@ import {
   type WorkshopResult,
 } from '@site/src/lib/workshops';
 import PrivateWorkshopImage from '@site/src/components/workshops/PrivateWorkshopImage';
-import WorkshopTabs from '@site/src/components/workshops/WorkshopTabs';
 import styles from '@site/src/components/workshops/styles.module.css';
 import WorkshopShell from '@site/src/components/workshops/WorkshopShell';
 
@@ -91,8 +90,6 @@ export default function WorkshopResultsPage(): React.ReactNode {
     <Layout title="社区打卡 · Workshop" description="查看 HackStart Workshop 学员真实交付成果与实践复盘">
       <WorkshopShell>
         <main className={styles.page}>
-          <WorkshopTabs />
-
           {state === 'loading' && (
             <section className={styles.state}>
               <LoaderCircle className={styles.spin} />

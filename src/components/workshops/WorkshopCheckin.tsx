@@ -16,7 +16,6 @@ import {
   type WorkshopTask,
 } from '@site/src/lib/workshops';
 import PrivateWorkshopImage from './PrivateWorkshopImage';
-import WorkshopTabs from './WorkshopTabs';
 import styles from './styles.module.css';
 
 const STATUS_LABELS = {draft: '草稿', submitted: '已完成', approved: '已完成', changes_requested: '需修改'} as const;
@@ -122,7 +121,7 @@ export default function WorkshopCheckin(): React.ReactNode {
     finally {setBusy('');}
   }
 
-  return <main className={styles.page}><WorkshopTabs />
+  return <main className={styles.page}>
     {notice && <p className={styles.success} role="status"><CheckCircle2 />{notice}</p>}
     {error && <p className={styles.error} role="alert">{error}</p>}
     {state === 'loading' && <section className={styles.state}><LoaderCircle className={styles.spin} /><strong>正在读取 Workshop 任务</strong><span>请稍候。</span></section>}

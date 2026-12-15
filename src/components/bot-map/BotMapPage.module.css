@@ -1,5 +1,5 @@
 .page {
-  min-height: 100vh;
+  min-height: 0;
   background: var(--hs-bg);
   color: var(--hs-text);
   padding-bottom: 80px;
@@ -13,7 +13,7 @@
     radial-gradient(880px 420px at 12% -10%, rgba(124, 58, 237, 0.12), transparent 62%),
     radial-gradient(760px 380px at 88% 0%, rgba(13, 148, 136, 0.11), transparent 58%),
     var(--hs-surface-strong);
-  padding: 48px 24px 44px;
+  padding: 36px 24px 34px;
 }
 
 [data-theme='dark'] .hero {
@@ -199,8 +199,13 @@
 }
 
 .section {
+  scroll-margin-top: 84px;
   display: grid;
   gap: 20px;
+}
+
+.section h2 {
+  scroll-margin-top: 84px;
 }
 
 .sectionHead {
@@ -631,6 +636,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+@media (max-width: 1200px) {
+  .heroInner,
+  .stackGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 900px) {
