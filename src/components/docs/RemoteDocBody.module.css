@@ -166,6 +166,17 @@
   scroll-margin-top: calc(var(--ifm-navbar-height) + 20px);
 }
 
+.body [data-doc-anchor='block'] {
+  display: block;
+  height: 0;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 20px);
+}
+
+.body [data-doc-anchor='inline'] {
+  display: inline;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 20px);
+}
+
 .body h1 {
   font-size: 30px;
 }

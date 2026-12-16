@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import {Highlight, themes} from 'prism-react-renderer';
 import {Check, Copy, ListTree, RefreshCw} from 'lucide-react';
 
+import remarkSafeDocHtml from '@site/src/lib/remarkSafeDocHtml';
 import {getStoredSub2ApiUser, sub2ApiFetch} from '@site/src/lib/sub2api-auth';
 import styles from './RemoteDocBody.module.css';
 
@@ -155,6 +156,22 @@ export default function RemoteDocBody({course, path}: Props): React.JSX.Element 
 
   const headings = useMemo(() => extractHeadings(content), [content]);
 
+  useEffect(() => {
+    if (state !== 'ready' || typeof window === 'undefined') return;
+    const rawHash = window.location.hash;
+    if (!rawHash || rawHash.length <= 1 || rawHash.includes('=')) return;
+    let targetId = rawHash.slice(1);
+    try {
+      targetId = decodeURIComponent(targetId);
+    } catch {
+      // Keep raw fragment when percent-encoding is malformed.
+    }
+    const target = document.getElementById(targetId);
+    if (target) {
+      target.scrollIntoView();
+    }
+  }, [state, content]);
+
   if (state === 'loading') {
     return (
       <div className={styles.skeleton} aria-label="正在加载课程正文">
@@ -208,7 +225,7 @@ export default function RemoteDocBody({course, path}: Props): React.JSX.Element 
         </details>
       )}
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[remarkGfm, remarkSafeDocHtml]}
         components={{
           h2: ({node: _node, children, ...props}) => {
             const id = slugify(extractNodeText(children), seenHeadingIds);
