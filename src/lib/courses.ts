@@ -6,6 +6,7 @@ export type HackstartCourse = {
   code: string;
   title: string;
   docs_path: string;
+  cover_url?: string;
   access_mode: 'public' | 'member';
   position: number;
   published: boolean;
@@ -46,6 +47,7 @@ export const fallbackCourses: readonly HackstartCourse[] = bookCatalog.map((book
   code: book.code,
   title: book.title,
   docs_path: book.docsPath,
+  cover_url: book.coverUrl,
   access_mode: book.accessMode,
   position: book.position,
   published: true,
@@ -67,10 +69,12 @@ function normalizedCourses(items: HackstartCourse[] | undefined) {
     if (code === 'workshop' || docsPath === 'workshop' || docsPath === 'workshops' || docsPath.startsWith('workshops/')) continue;
     if (RETIRED_COURSE_CODES.has(code) || RETIRED_COURSE_CODES.has(docsPath)) continue;
     const catalog = bookCatalog.find((book) => book.code === item.code || book.docsPath === docsPath);
+    const remoteCover = item.cover_url && !item.cover_url.includes('hackstart.jpeg') ? item.cover_url : undefined;
     byCode.set(item.code, {
       ...item,
       title: catalog ? catalog.title : item.title,
       docs_path: item.docs_path.replace(/^\/+|\/+$/g, ''),
+      cover_url: catalog?.coverUrl || remoteCover,
       access_mode: defaultCourseAccessModes[item.code] || item.access_mode || 'member',
       category: catalog?.category || item.category || item.group || item.nav_group,
       group: catalog?.category || item.group,
