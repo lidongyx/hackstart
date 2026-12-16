@@ -20,6 +20,7 @@ import WorkshopShell from '@site/src/components/workshops/WorkshopShell';
 import {
   formatWorkshopNumber,
   resolveWorkshopCover,
+  TOTAL_WORKSHOP_COUNT,
   usePublicWorkshops,
   useWorkshopApi,
   workshopAccentColor,
@@ -133,7 +134,7 @@ export default function WorkshopIndexPage(): React.ReactNode {
   }, [activeCategory, indexedItems]);
 
   return (
-    <Layout title="Workshop 实践工坊" description="HackStart 面向 Office 与 PDF、视觉与数据可视化、音视频剪辑、工作流与 Bot、营销与团队管理的 26 个零技术实战任务">
+    <Layout title="Workshop 实践工坊" description={`HackStart 面向 Agent 底座与 Skill/MCP、Office 与 PDF、视觉与数据可视化、音视频剪辑、模型 API 与 GPU 算力、工作流与 Bot、电商营销与团队管理的 ${TOTAL_WORKSHOP_COUNT} 个零技术实战任务`}>
       <WorkshopShell>
         <main className={styles.page}>
           <header className={styles.directoryHeader}>

@@ -389,7 +389,7 @@ export default function MembershipPage(): ReactNode {
   );
 
   return (
-    <Layout title="HackStart 永久会员" description={`加入 HackStart 永久会员，畅读 ${TOTAL_BOOK_COUNT} 本零技术 AI 办公、PDF、数据可视化、音视频剪辑、工作流与 Bot、营销与团队管理实战小册及全部 ${TOTAL_WORKSHOP_COUNT} 个 Workshop。`}>
+    <Layout title="HackStart 永久会员" description={`加入 HackStart 永久会员，畅读 ${TOTAL_BOOK_COUNT} 本零技术 AI 实战小册（Agent 底座、GitHub Skill/MCP、Office/PDF、音视频与 GPU 算力、工作流与 Bot、电商指纹浏览器与团队管理）及全部 ${TOTAL_WORKSHOP_COUNT} 个 Workshop。`}>
       <div className={styles.shell}>
         <main className={styles.page}>
           <section className={styles.hero}>
@@ -505,8 +505,8 @@ export default function MembershipPage(): ReactNode {
               <p>系统小册、实战工坊与社群交流全部打包，按需自助学习，没有二次阅读收费。</p>
             </div>
             <div className={styles.valueList}>
-              <div><BookOpenText /><span><strong>{TOTAL_BOOK_COUNT} 套零技术职场 AI 效率实战小册（{TOTAL_CHAPTER_COUNT} 节）</strong><small>覆盖 PPT/Excel/Word/PDF 办公全家桶、数据可视化与商业图表、商业视觉与零出镜音视频剪辑、零代码工作流与 7×24 AI Bot、本地文件批处理与零代码小工具、内容营销与广告复盘、飞书协同、知识库与团队管理 SOP。</small></span></div>
-              <div><Wrench /><span><strong>{TOTAL_WORKSHOP_COUNT} 个 45–60 分钟实战 Workshop 与打卡社区</strong><small>跟着步骤做出可编辑 PPT、多表自动对账、50 份 PDF 发票入表、业务流程图与信息图、PPT 转 AI 配音讲解视频、7×24 情报/秘书 Bot、Deep Research 竞品报告并提交复盘。</small></span></div>
+              <div><BookOpenText /><span><strong>{TOTAL_BOOK_COUNT} 套全场景 AI 实战小册（{TOTAL_CHAPTER_COUNT} 节）</strong><small>覆盖 Agent 权限与 10 大基础装机、Codex Skydive / Antigravity / Muse / Grok Bot / Orca / T3 Code、GitHub 高赞 Skill &amp; MCP、PPT/Excel/Word/PDF、音视频与外部 API 工具开发、GPU 采购租赁与开源部署、电商指纹浏览器运营、飞书协同与团队管理 SOP。</small></span></div>
+              <div><Wrench /><span><strong>{TOTAL_WORKSHOP_COUNT} 个 45–75 分钟实战 Workshop 与打卡社区</strong><small>跟着步骤配齐本机权限与基础软件、用 Codex Skydive 操控桌面浏览器、精选安装 GitHub 高赞 Skill/MCP、用指纹浏览器 + MCP 巡店、自建外部音图视频 API 工作台、租赁云端 GPU 部署 ComfyUI 并提交复盘。</small></span></div>
               <div><Crown /><span><strong>一次开通，永久反复阅读与同系列更新</strong><small>无需按年续费，当前 {TOTAL_BOOK_COUNT} 本小册与后续持续新增的职场效率专题均直接解锁。</small></span></div>
               <div><MessageCircle /><span><strong>学员交流群与社区排错支持</strong><small>可进入学员交流群交流办公、工作流与工具落地心得，配合社区发帖排查常见问题（不含无限次 1v1 远程代操作）。</small></span></div>
             </div>

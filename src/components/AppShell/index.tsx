@@ -85,10 +85,11 @@ function courseCategoryKey(course: HackstartCourse): CategoryKey {
   const catalog = bookCatalog.find((book) => book.code === course.code || book.docsPath === course.docs_path);
   if (catalog) return catalog.categoryKey;
   const label = course.category || course.group || course.nav_group || '';
+  if (/底座|权限|Skill|MCP|Skydive|Antigravity|桌面助手/.test(label)) return 'foundation';
   if (/办公|Office|PPT|表格|文档|PDF|汇报/.test(label)) return 'office';
-  if (/视觉|图表|可视化|视频|音频|剪辑|数字人/.test(label)) return 'media';
-  if (/工作流|Agent|数字员工|桌面助手|Bot|小工具|落地页/.test(label)) return 'agent';
-  if (/营销|运营|广告|投放|小红书|私域|增长/.test(label)) return 'ecommerce';
+  if (/视觉|图表|可视化|视频|音频|剪辑|数字人|算力|GPU|模型/.test(label)) return 'media';
+  if (/工作流|Agent|数字员工|Bot|小工具|落地页/.test(label)) return 'agent';
+  if (/电商|指纹浏览器|营销|运营|广告|投放|小红书|私域|增长/.test(label)) return 'ecommerce';
   if (/协同|知识库|飞书|管理|SOP|招聘|销售/.test(label)) return 'workflow';
   return 'other';
 }
@@ -675,17 +676,18 @@ type AnchorNavItem = {
 };
 
 const INTEGRATION_SECTIONS: readonly AnchorNavItem[] = [
-  {id: 'recommended-stack', label: '零基础推荐组合', icon: Sparkles},
+  {id: 'recommended-stack', label: '2026 推荐软件组合', icon: Sparkles},
+  {id: 'agent-prerequisites', label: '0. 权限与 10 大必装软件', icon: Terminal},
   {id: 'account-key', label: '1. 注册与 API Key', icon: KeyRound},
   {id: 'chat-clients', label: '2. 桌面对话软件（必装）', icon: MessageSquare},
-  {id: 'codex-desktop', label: '3. 桌面 AI 文件管家', icon: Monitor},
+  {id: 'codex-desktop', label: '3. Codex 与 Skydive 底座', icon: Monitor},
   {id: 'troubleshooting', label: '4. 排错与省钱习惯', icon: AlertTriangle},
-  {id: 'advanced-remote', label: '进阶：命令行与手机远控', icon: Smartphone},
+  {id: 'advanced-remote', label: '进阶：CLI 与 Orca / T3 远控', icon: Smartphone},
 ];
 
 const BOT_MAP_SECTIONS: readonly AnchorNavItem[] = [
-  {id: 'bot-matrix-title', label: '01 五大 AI 工具/Bot 横评', icon: Compass},
-  {id: 'scenario-guide', label: '02 按效率场景配工具链', icon: Layers},
+  {id: 'bot-matrix-title', label: '01 顶配 Agent 与 Bot 横评', icon: Compass},
+  {id: 'scenario-guide', label: '02 按 6 大场景配工具链', icon: Layers},
   {id: 'quick-path-title', label: '03 周末速通路线', icon: Route},
 ];
 

@@ -10,6 +10,7 @@ import {
   Briefcase,
   Cable,
   Compass,
+  Cpu,
   Crown,
   History,
   LoaderCircle,
@@ -47,32 +48,32 @@ const ROLE_QUICK_PATHS: Array<{
   starterLabel: string;
 }> = [
   {
-    role: 'Office 与 PDF 办公提效',
-    desc: '可编辑 PPT、Excel 洗表对账、PDF 批量提数与会议纪要',
+    role: 'AI Agent 底座、生态与 Skill/MCP',
+    desc: '系统权限与 10 大基础软件、Codex Skydive / Antigravity / Muse / Grok Bot / Orca / T3 Code 与 GitHub 高赞技能',
+    category: 'foundation',
+    starterPath: '/docs/agent-foundation-setup/intro/',
+    starterLabel: '从权限与基础装机开始',
+  },
+  {
+    role: 'Office 与 PDF 高频办公',
+    desc: '可编辑 PPT、Excel 洗表对账、PDF 批量提数与会议纪要汇报',
     category: 'office',
     starterPath: '/docs/ai-ppt/intro/',
     starterLabel: '从 AI 做 PPT 开始',
   },
   {
-    role: '可视化、商业视觉与音视频',
-    desc: '经营看板图表、流程图信息图、海报修图与零出镜视频剪辑',
+    role: '音视频、模型 API 与 GPU 算力',
+    desc: '数据可视化、零出镜音视频、外部音图视频 API 自建工具与云端/本地 GPU 开源部署',
     category: 'media',
-    starterPath: '/docs/ai-data-viz/intro/',
-    starterLabel: '从数据可视化开始',
+    starterPath: '/docs/ai-media-api-dev/intro/',
+    starterLabel: '从外部 API 工作台开始',
   },
   {
-    role: '工作流、Bot 与桌面自动化',
-    desc: '扣子/Dify 流水线、7×24 随身 Bot、本地文件批处理与零代码小工具',
-    category: 'agent',
-    starterPath: '/docs/ai-workflow/intro/',
-    starterLabel: '从零代码工作流开始',
-  },
-  {
-    role: '营销运营与团队协同管理',
-    desc: '小红书/公众号私域增长、广告投放复盘、飞书自动化、知识库与 SOP',
+    role: '电商指纹浏览器、工作流与协同',
+    desc: '指纹浏览器 + AI MCP 巡店选品、扣子/Bot 自动化、内容私域增长、飞书与团队 SOP',
     category: 'ecommerce',
-    starterPath: '/docs/ai-content-marketing/intro/',
-    starterLabel: '从 AI 内容营销开始',
+    starterPath: '/docs/ai-ecommerce-fingerprint-browser/intro/',
+    starterLabel: '从指纹浏览器 + AI 开始',
   },
 ];
 
@@ -80,6 +81,7 @@ const fallbackCategory = '专题小册';
 type CategoryKey = 'all' | BookCategoryKey;
 
 const VALID_CATEGORY_KEYS = new Set<BookCategoryKey>([
+  'foundation',
   'office',
   'media',
   'agent',
@@ -107,15 +109,17 @@ function courseCategoryKey(course: HackstartCourse): Exclude<CategoryKey, 'all'>
   const catalog = lookupCatalog(course);
   if (catalog) return catalog.categoryKey;
   const label = courseCategory(course);
+  if (/底座|权限|Skill|MCP|Skydive|Antigravity|桌面助手/.test(label)) return 'foundation';
   if (/办公|Office|PPT|表格|文档|PDF|汇报/.test(label)) return 'office';
-  if (/视觉|图表|可视化|视频|音频|剪辑|数字人/.test(label)) return 'media';
-  if (/工作流|Agent|数字员工|桌面助手|Bot|小工具|落地页/.test(label)) return 'agent';
-  if (/营销|运营|广告|投放|小红书|私域|增长/.test(label)) return 'ecommerce';
+  if (/视觉|图表|可视化|视频|音频|剪辑|数字人|算力|GPU|模型/.test(label)) return 'media';
+  if (/工作流|Agent|数字员工|Bot|小工具|落地页/.test(label)) return 'agent';
+  if (/电商|指纹浏览器|营销|运营|广告|投放|小红书|私域|增长/.test(label)) return 'ecommerce';
   if (/协同|知识库|飞书|管理|SOP|招聘|销售/.test(label)) return 'workflow';
   return 'other';
 }
 
 function categoryIcon(category: CategoryKey) {
+  if (category === 'foundation') return Cpu;
   if (category === 'office') return Briefcase;
   if (category === 'media') return Video;
   if (category === 'agent') return Bot;
@@ -204,15 +208,15 @@ export default function Home(): React.ReactNode {
   return (
     <Layout
       title="HackStart 职场 AI 效率实战小册"
-      description={`专为不懂技术的职场人打造的 ${TOTAL_BOOK_COUNT} 本 AI 效率实战小册，覆盖 PPT/Excel/Word/PDF、数据可视化、商业视觉与音视频剪辑、零代码工作流与 Bot、营销运营与协同管理，永久会员畅读全部章节。`}>
+      description={`专为零基础职场人与业务运营打造的 ${TOTAL_BOOK_COUNT} 本 AI 实战小册，覆盖 AI Agent 权限与基础装机、Codex Skydive / Antigravity / Muse / Grok Bot / Orca / T3 Code、GitHub 高赞 Skill 与 MCP、Office/PDF、电商指纹浏览器、外部音图视频 API 与 GPU 算力部署，永久会员畅读全部章节。`}>
       <main className={styles.page}>
         <div className={styles.content}>
           <header className={styles.header}>
               <div className={styles.headerMain}>
                 <p className={styles.eyebrow}>HACKSTART WORKPLACE AI LIBRARY</p>
-                <h1>不懂技术也能用好 AI：职场效率实战小册</h1>
+                <h1>不懂技术也能用好 AI：全场景实战小册</h1>
                 <p className={styles.lead}>
-                  专为零代码基础的职场人与运营管理者打造，用 {TOTAL_BOOK_COUNT} 本系统实战小册打通 PPT / Excel / Word / PDF、数据可视化、商业视觉与音视频剪辑、零代码工作流与 7×24 AI Bot、营销增长与团队协同管理。
+                  专为零基础职场人、电商卖家与一人公司打造，用 {TOTAL_BOOK_COUNT} 本系统实战小册打通 Agent 权限与 10 大基础装机、Codex Skydive / Antigravity / Muse / Grok Bot / Orca / T3 Code、GitHub 高赞 Skill &amp; MCP、Office/PDF、指纹浏览器多店运营，以及音图视频外部 API 开发与 GPU 算力部署。
                 </p>
               </div>
               <div className={styles.headerStats} aria-label="课程库概览">

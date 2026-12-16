@@ -125,6 +125,10 @@ npx t3@latest`;
 
 const FIRST_TEST_PROMPT = `请用中文概括这个文件夹里有哪些文档、表格或 PDF，以及它们大概分别用于什么。先只看不改，不要修改任何文件。`;
 
+const ENV_AUDIT_PROMPT = `请先以只读方式帮我体检当前电脑是否已安装以下 AI Agent 常用基础工具：
+Homebrew/winget、git、node、npm、python3、uv、ffmpeg、soffice(LibreOffice)、pandoc、pdftotext(Poppler)、playwright。
+请用中文表格输出“工具名称 / 是否已装 / 版本号 / 缺失会影响什么办公任务”，先不要擅自安装任何软件，等我确认后再分步引导我安装。`;
+
 const SUPPORT_TEMPLATE = `使用的软件名称和版本（如 Cherry Studio / 桌面助手）：
 电脑系统（Mac / Windows）：
 填写的接口地址（Base URL）：
@@ -217,22 +221,25 @@ export default function IntegrationGuidePage(): ReactNode {
         <nav className={styles.anchorBar} aria-label="本页快捷导航">
           <div className={styles.anchorBarInner}>
             <a className={clsx(styles.anchorChip, styles.anchorChipHighlight)} href="#recommended-stack">
-              <Sparkles aria-hidden="true" />推荐组合
+              <Sparkles aria-hidden="true" />推荐软件矩阵
+            </a>
+            <a className={clsx(styles.anchorChip, styles.anchorChipHighlight)} href="#agent-prerequisites">
+              <Terminal aria-hidden="true" />0. 权限与 10 大基础软件
             </a>
             <a className={styles.anchorChip} href="#account-key">
               <KeyRound aria-hidden="true" />1. 注册与 Key
             </a>
-            <a className={clsx(styles.anchorChip, styles.anchorChipHighlight)} href="#chat-clients">
+            <a className={styles.anchorChip} href="#chat-clients">
               <MessageSquare aria-hidden="true" />2. Cherry Studio
             </a>
             <a className={styles.anchorChip} href="#codex-desktop">
-              <Monitor aria-hidden="true" />3. 桌面文件管家
+              <Monitor aria-hidden="true" />3. Codex 与 Skydive
             </a>
             <a className={styles.anchorChip} href="#troubleshooting">
               <AlertTriangle aria-hidden="true" />4. 排错与省钱
             </a>
             <a className={styles.anchorChip} href="#advanced-remote">
-              <Smartphone aria-hidden="true" />进阶：手机远控与 CLI
+              <Smartphone aria-hidden="true" />进阶：CLI 与 Orca / T3 远控
             </a>
           </div>
         </nav>
@@ -268,27 +275,27 @@ export default function IntegrationGuidePage(): ReactNode {
               <article className={styles.comboCard}>
                 <div className={styles.comboTop}>
                   <span className={clsx(styles.comboIcon, styles.comboIconGreen)}><Monitor aria-hidden="true" /></span>
-                  <span className={styles.comboRole}>本地文件批处理</span>
+                  <span className={styles.comboRole}>桌面实操与浏览器控制</span>
                 </div>
-                <h3>桌面 AI 文件管家（Codex App）</h3>
-                <p>不仅能聊天，还能直接帮你操作电脑文件夹：一键重命名 500 个文件、批量把 50 张发票汇总进 Excel、30 分钟生成交互式 HTML 经营看板。</p>
+                <h3>Codex（含 Skydive）& Gemini Antigravity</h3>
+                <p>Codex 最新 Skydive 可实时操作电脑桌面与控制浏览器，Antigravity 擅长多代理并行与 Artifact 交互验收，批量整理文件、做看板、写 API 音视频工具一步到位。</p>
                 <ul className={styles.comboBullets}>
-                  <li><CheckCircle2 aria-hidden="true" /><span>配合 CC Switch 一键导入配置，不用手动改配置文件</span></li>
-                  <li><CheckCircle2 aria-hidden="true" /><span>敏感业务表格留在本机沙盒文件夹处理更安心</span></li>
-                  <li><CheckCircle2 aria-hidden="true" /><span>支持挂载现成 PPT / PDF / 表格办公技能包</span></li>
+                  <li><CheckCircle2 aria-hidden="true" /><span>配合 CC Switch 30 秒接入 HackStart API，免手改配置</span></li>
+                  <li><CheckCircle2 aria-hidden="true" /><span>可挂载 GitHub 高赞 Skill & MCP 与指纹浏览器 MCP</span></li>
+                  <li><CheckCircle2 aria-hidden="true" /><span>搭配 Orca / T3 Code 即可用手机远程指挥家里电脑</span></li>
                 </ul>
               </article>
 
               <article className={styles.comboCard}>
                 <div className={styles.comboTop}>
                   <span className={clsx(styles.comboIcon, styles.comboIconAmber)}><Workflow aria-hidden="true" /></span>
-                  <span className={styles.comboRole}>7×24 自动化与 Bot</span>
+                  <span className={styles.comboRole}>7×24 云端与群聊 Bot</span>
                 </div>
-                <h3>扣子工作流 & OpenClaw 随身 Bot</h3>
-                <p>把固定重复的活连成自动流水线：每天早 8 点自动抓行业热点推到飞书/企微群、自动催办会议待办、自动回复高频客户咨询。</p>
+                <h3>Muse / Grok Bot & 扣子 / OpenClaw</h3>
+                <p>关掉电脑照样干活：海外与跨平台代办优先 Meta Muse（Secure VM）与 xAI Grok Bot（常驻云电脑）；国内微信/企微/飞书群巡检首选扣子与 OpenClaw。</p>
                 <ul className={styles.comboBullets}>
-                  <li><CheckCircle2 aria-hidden="true" /><span>扣子（Coze）网页拖拽搭流程，国内直连免装机</span></li>
-                  <li><CheckCircle2 aria-hidden="true" /><span>OpenClaw 接入 HackStart API，按量计费防失控</span></li>
+                  <li><CheckCircle2 aria-hidden="true" /><span>定时巡检行业动态、店铺数据、催办会议待办</span></li>
+                  <li><CheckCircle2 aria-hidden="true" /><span>内置人工审批闸门与每日预算上限，安全防失控</span></li>
                   <li><CheckCircle2 aria-hidden="true" /><span>人不在电脑前，手机聊天群照样定时收到成品简报</span></li>
                 </ul>
               </article>
@@ -299,6 +306,69 @@ export default function IntegrationGuidePage(): ReactNode {
               <div>
                 <strong>职场省钱小技巧：“高端模型攻坚 + 高性价比模型跑批”混搭</strong>
                 做重要汇报 PPT 大纲、复杂合同风险审查、高颜值可视化看板时用 HackStart 接入的 <strong>GPT 旗舰模型</strong>一次到位；日常短文案改写、会议逐字稿初筛与批量分类交给 <strong>DeepSeek / 轻量模型</strong>分担，个人每月 API 花费往往不到一杯咖啡钱。
+              </div>
+            </div>
+          </section>
+
+          {/* Section 0.5: Permissions & 10 Essential Foundation Tools */}
+          <section id="agent-prerequisites" className={styles.section}>
+            <div className={styles.sectionHead}>
+              <div>
+                <p className={styles.stepLabel}><Terminal aria-hidden="true" />STEP 00 · PERMISSIONS &amp; ESSENTIAL TOOLS</p>
+                <h2>最容易漏的第 0 步：给 AI Agent 开对权限 + 装齐 10 大基础软件</h2>
+                <p className={styles.sectionDesc}>
+                  很多人装完 Codex 或 Antigravity 后发现它“打不开 PDF、剪不了视频、转不了 Word、装不上 GitHub Skill”，其实不是 AI 变笨了，而是电脑缺少必要权限和基础工具链。零基础不用死背命令——先划好安全沙盒目录，再把下方体检指令发给 AI，让它一步步带你装齐即可。
+                </p>
+              </div>
+            </div>
+
+            <div className={styles.panel}>
+              <div className={styles.tableWrap}>
+                <table className={styles.table}>
+                  <thead>
+                    <tr>
+                      <th>底座类别</th>
+                      <th>建议开通的权限 / 安装的基础软件</th>
+                      <th>装好后 AI 能直接替你做什么</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>系统安全权限</strong></td>
+                      <td>独立工作沙盒目录读写；macOS 按需开启辅助功能、屏幕录制与自动化（供 Skydive / 浏览器操控）；Windows 开启脚本执行与杀毒白名单</td>
+                      <td>安全限制 AI 只在指定文件夹干活，放行桌面操控与浏览器自动化且随时可一键接管</td>
+                    </tr>
+                    <tr>
+                      <td><strong>装机与运行底座</strong></td>
+                      <td><code>Homebrew</code>（Mac）/ <code>winget</code>（Win）、<code>Node.js</code>、<code>Python + uv</code>、<code>Git</code></td>
+                      <td>一键安装 GitHub 高赞 Skill、运行 MCP 服务器、让 AI 自动帮你搭本地网页小工具与外部 API 工作台</td>
+                    </tr>
+                    <tr>
+                      <td><strong>文档与 PDF 工具链</strong></td>
+                      <td><code>LibreOffice</code>、<code>Pandoc</code>、<code>Poppler (pdftotext)</code></td>
+                      <td>批量无损提取 PDF 文字表格、Word/PPT/PDF 自动互转与生成可编辑汇报文件</td>
+                    </tr>
+                    <tr>
+                      <td><strong>音视频与浏览器引擎</strong></td>
+                      <td><code>FFmpeg</code>、<code>ImageMagick</code>、<code>Chrome + Playwright</code></td>
+                      <td>自动压制拼接短视频、音频降噪响度统一、批量裁图以及驱动浏览器/指纹浏览器巡检与留证</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <CodeCard title="复制发给 Codex / Antigravity：30 秒只读体检本机 10 大基础软件" code={ENV_AUDIT_PROMPT} />
+
+              <div className={styles.calloutStrip}>
+                <BookOpen aria-hidden="true" />
+                <div>
+                  <strong>想要 Mac / Windows 逐屏图文授权教程与一键装机排错？</strong>
+                  前往必修小册{' '}
+                  <Link to="/docs/agent-foundation-setup/intro/">《AI Agent 权限配置与必装基础软件实战指南》</Link>{' '}
+                  或直接实操 45 分钟{' '}
+                  <Link to="/docs/workshops/agent-env-bootstrap-audit/intro/">环境权限体检 Workshop</Link>
+                  （前 3 节免费试读）。
+                </div>
               </div>
             </div>
           </section>
@@ -817,7 +887,7 @@ New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\\.codex" | Out-Null`
               <div>
                 <h3>工具配好了，下一步立刻开始省时间！</h3>
                 <p>
-                  去浏览全套 {TOTAL_BOOK_COUNT} 本零技术职场 AI 实战小册（涵盖 PPT/Excel/PDF、数据可视化、商业视觉与音视频剪辑、工作流与 Bot、营销协同管理，每本均开放免费试读），或扫码进群获取安装答疑。
+                  去浏览全套 {TOTAL_BOOK_COUNT} 本零技术实战小册（涵盖 Agent 权限与 10 大基础软件、Codex Skydive / Antigravity / Muse / Grok Bot / Orca / T3 Code、GitHub 高赞 Skill &amp; MCP、Office/PDF、电商指纹浏览器、外部音图视频 API 与 GPU 算力部署，每本均开放免费试读），或扫码进群获取安装答疑。
                 </p>
               </div>
               <div className={styles.heroActions}>

@@ -165,6 +165,8 @@ export const modelingSubcategories = [
 ] as const;
 
 export const codexLinks = [
+  {id: 'agent-foundation-setup', label: 'AI Agent 权限与基础软件实战', href: '/docs/agent-foundation-setup/intro/'},
+  {id: 'github-skills-mcp-office', label: 'GitHub 高赞 Skill 与 MCP 精选', href: '/docs/github-skills-mcp-office/intro/'},
   {id: 'codexstart', label: '零基础 AI 桌面助手实战', href: '/docs/codexstart/intro/'},
 ];
 

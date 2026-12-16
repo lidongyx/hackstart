@@ -379,6 +379,12 @@ a.card:focus-visible {
   transition: background-color 0.18s var(--hs-ease), border-color 0.18s var(--hs-ease);
 }
 
+.card[data-group='foundation'] .icon {
+  color: #0284c7;
+  background: rgba(2, 132, 199, 0.09);
+  border-color: rgba(2, 132, 199, 0.2);
+}
+
 .card[data-group='office'] .icon {
   color: #2563eb;
   background: rgba(37, 99, 235, 0.08);
@@ -413,6 +419,12 @@ a.card:focus-visible {
   color: #0d9488;
   background: rgba(13, 148, 136, 0.09);
   border-color: rgba(13, 148, 136, 0.2);
+}
+
+[data-theme='dark'] .card[data-group='foundation'] .icon {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.26);
 }
 
 [data-theme='dark'] .card[data-group='office'] .icon {

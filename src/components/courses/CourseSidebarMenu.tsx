@@ -6,6 +6,7 @@ import {
   Briefcase,
   Cable,
   Compass,
+  Cpu,
   Megaphone,
   Video,
   Workflow,
@@ -32,15 +33,17 @@ function categoryKey(course: HackstartCourse): CategoryKey {
   const catalog = bookCatalog.find((book) => book.code === course.code || book.docsPath === course.docs_path);
   if (catalog) return catalog.categoryKey;
   const label = course.category || course.group || course.nav_group || '';
+  if (/底座|权限|Skill|MCP|Skydive|Antigravity|桌面助手/.test(label)) return 'foundation';
   if (/办公|Office|PPT|表格|文档|PDF|汇报/.test(label)) return 'office';
-  if (/视觉|图表|可视化|视频|音频|剪辑|数字人/.test(label)) return 'media';
-  if (/工作流|Agent|数字员工|桌面助手|Bot|小工具|落地页/.test(label)) return 'agent';
-  if (/营销|运营|广告|投放|小红书|私域|增长/.test(label)) return 'ecommerce';
+  if (/视觉|图表|可视化|视频|音频|剪辑|数字人|算力|GPU|模型/.test(label)) return 'media';
+  if (/工作流|Agent|数字员工|Bot|小工具|落地页/.test(label)) return 'agent';
+  if (/电商|指纹浏览器|营销|运营|广告|投放|小红书|私域|增长/.test(label)) return 'ecommerce';
   if (/协同|知识库|飞书|管理|SOP|招聘|销售/.test(label)) return 'workflow';
   return 'other';
 }
 
 function categoryIcon(category: CategoryKey) {
+  if (category === 'foundation') return Cpu;
   if (category === 'office') return Briefcase;
   if (category === 'media') return Video;
   if (category === 'agent') return Bot;

@@ -10,6 +10,7 @@ import {
   Cable,
   CheckCircle2,
   Compass,
+  Cpu,
   Layers,
   Megaphone,
   ShieldAlert,
@@ -23,7 +24,7 @@ import clsx from 'clsx';
 import {TOTAL_BOOK_COUNT, TOTAL_CHAPTER_COUNT, TOTAL_PREVIEW_COUNT} from '@site/src/lib/bookCatalog';
 import styles from './BotMapPage.module.css';
 
-type ScenarioKey = 'all' | 'office' | 'media' | 'agent' | 'ecommerce' | 'workflow';
+type ScenarioKey = 'all' | 'foundation' | 'office' | 'media' | 'agent' | 'ecommerce' | 'workflow';
 
 type BotComparison = {
   name: string;
@@ -49,67 +50,96 @@ type ScenarioPlaybook = {
 
 const BOT_COMPARISONS: readonly BotComparison[] = [
   {
-    name: '扣子空间 / Coze（零代码工作流）',
-    badge: '零门槛国内首选',
-    tagline: '可视化拖拽搭工作流与多 Bot 协同，一键发布到飞书、微信生态与网页表单',
-    runtime: '云端网页零代码可视化编排',
-    bestFor: '不懂技术的运营、市场、行政与中小团队，快速搭建热点早报、内容一鱼多吃与智能客服分流',
-    domesticNote: '国内直连无需折腾网络，中文插件与飞书、企业微信生态贴合度极高',
-    bookLabel: '零代码 AI 工作流实战',
-    bookHref: '/docs/ai-workflow/intro/',
+    name: 'OpenAI Codex（含最新 Skydive 实操电脑与浏览器）',
+    badge: '桌面动手 + 浏览器首选',
+    tagline: '基于 Sky 技术升级为 Skydive 实时屏幕与浏览器操控，同时具备内置浏览器、后台 Computer Use 与本地文件批处理能力',
+    runtime: '本地 macOS / Windows 桌面端 + Codex Cloud',
+    bestFor: '想让 AI 直接操作桌面软件与浏览器填表查数、批量处理本地文件夹/PDF/表格、封装外部音图视频 API 工具的职场人',
+    domesticNote: '通过 HackStart API + CC Switch 即可稳定直连，配合基础装机工具链与 GitHub 高赞 Skill/MCP 战斗力倍增',
+    bookLabel: '2026 顶配 AI Agent 与随身 Bot 实战',
+    bookHref: '/docs/ai-nextgen-agents-bots/intro/',
   },
   {
-    name: 'OpenClaw（7×24 自托管数字员工）',
-    badge: '7×24 主动干活',
-    tagline: '运行在自己电脑或轻量云主机上的专属 AI Bot，自带定时心跳与长记忆',
-    runtime: '本地电脑或轻量云主机',
-    bestFor: '想把 Bot 接入飞书/企微/钉钉，每天自动巡检行业动态、盯数据、催待办发早报的人',
-    domesticNote: '配合 HackStart API 即可稳定调用主流模型，按量计费且可设每日预算上限',
+    name: 'Gemini（Google Antigravity 多代理工作台）',
+    badge: '多代理并行 + 交互验收',
+    tagline: 'Agent-First 指挥中心，支持 Agent Manager 多代理并行分工、规划/执行双模型协作、内置浏览器验收与 Artifact 行内批注改稿',
+    runtime: 'Antigravity 桌面应用 / IDE / CLI',
+    bestFor: '需要把复杂汇报、方案、数据网页或音图视频工具拆成多路并行推进，并像老板批改方案一样随时审阅成品的人',
+    domesticNote: '支持个人账号及 BYOK 自定义 API Key 接入；建议先配好本机 10 大基础软件以释放完整终端与浏览验收能力',
+    bookLabel: '2026 顶配 AI Agent 与随身 Bot 实战',
+    bookHref: '/docs/ai-nextgen-agents-bots/intro/',
+  },
+  {
+    name: 'Meta Muse（独立 Secure VM 随身主动 Bot）',
+    badge: '随身生活与小微业务 Bot',
+    tagline: '运行在专属云端安全虚拟机里的个人主动代理，支持 WhatsApp/Messenger 与桌面手机端随时文字语音派活，内建 Sentinel 审批哨兵',
+    runtime: '云端独立 Muse Secure VM（关闭电脑继续跑）',
+    bestFor: '需要后台自动比价、理邮件、排日程、连接 Shopify/Canva/Notion 处理小微业务且重视凭证隔离的用户',
+    domesticNote: '适合海外社媒与跨境小微业务场景；涉及发邮件、支付与对外发布时务必保留 Sentinel 强制人工审批闸门',
+    bookLabel: '2026 顶配 AI Agent 与随身 Bot 实战',
+    bookHref: '/docs/ai-nextgen-agents-bots/intro/',
+  },
+  {
+    name: 'xAI Grok Bot（常驻云端电脑数字同事）',
+    badge: '7×24 云端同事 + 定时 Routines',
+    tagline: '为每位数字同事配备持久化云端 Linux 电脑、浏览器与文件空间，支持事件触发 Routines、多应用登录、参会与 Bot 间任务交接',
+    runtime: 'xAI 持久化云端托管环境 + 桌面/手机端',
+    bestFor: '需要跨时区 7×24 监控数据、自动跑定时例行巡检、自动进线上会议纪要与多 Bot 协同交接的团队与出海卖家',
+    domesticNote: '云端长期保留登录态时切忌存超高敏财务主账号；优先搭配测试账号或只读权限并设置审批确认点',
+    bookLabel: '2026 顶配 AI Agent 与随身 Bot 实战',
+    bookHref: '/docs/ai-nextgen-agents-bots/intro/',
+  },
+  {
+    name: 'Orca & T3 Code（桌面多 Agent 编排 + 手机远控台）',
+    badge: '手机远程指挥家里电脑',
+    tagline: '开源多 Agent 控制工作台：一个面板同时管 Codex、Claude Code 与 Gemini，并用手机端随时派活、看进度与点审批',
+    runtime: '本机桌面/服务端 + iOS / Android / Web 远控端',
+    bestFor: '通勤外出时也想让家里或办公室电脑继续跑批处理、巡店、生图视频脚本，并在手机实时收到完成提醒的人',
+    domesticNote: 'Orca 强在桌面 Worktree 隔离与可视化 Diff；T3 Code 强在轻量多端同步与会话中途热切换模型',
+    bookLabel: '2026 顶配 AI Agent 与随身 Bot 实战',
+    bookHref: '/docs/ai-nextgen-agents-bots/intro/',
+  },
+  {
+    name: '扣子空间 / Coze & OpenClaw（国内生态与微信/飞书 Bot）',
+    badge: '国内直连 + 群聊落地',
+    tagline: '扣子负责零代码可视化拖拽流水线，OpenClaw 负责自托管 7×24 心跳巡检，无缝接进飞书、企业微信与钉钉工作群',
+    runtime: '云端零代码画布 / 本机或国内轻量云主机',
+    bestFor: '主要在国内微信、企微、飞书、钉钉生态办公，希望零门槛搭早报、智能客服分流与待办催办的个人和中小团队',
+    domesticNote: '国内网络直连最稳，配合 HackStart API 与每日预算上限可低成本长期稳定运行',
     bookLabel: 'AI Bot 与 7×24 随身数字员工实战',
     bookHref: '/docs/ai-bot-agents/intro/',
-  },
-  {
-    name: 'Manus / Deep Research（云端调研交付）',
-    badge: '给目标交成品',
-    tagline: '自主检索公开资料、整理表格并直接交付带出处的调研报告或交互网页',
-    runtime: '云端独立沙盒（免安装软件）',
-    bestFor: '临时要做行业研究、竞品功能价格对比、多文档汇总与快速出业务方案原型的人',
-    domesticNote: '适合公开资料调研；涉及公司机密合同与财务明细建议优先走本地工具',
-    bookLabel: 'AI Bot 与 7×24 随身数字员工实战',
-    bookHref: '/docs/ai-bot-agents/intro/',
-  },
-  {
-    name: 'Claude Cowork（本地合规文档助理）',
-    badge: '本地文档高隐私',
-    tagline: '严格限制在指定文件夹内工作，擅长批量整理敏感 Word、Excel、PDF 与合同',
-    runtime: '桌面端本地文件夹授权沙盒',
-    bestFor: '财务、采购、法务、HR 等需要高隐私安全保护的本地办公文档批处理场景',
-    domesticNote: '适合作为高敏感本地资料处理器，与云端工作流形成安全隔离分工',
-    bookLabel: 'AI 处理 PDF 全攻略',
-    bookHref: '/docs/ai-pdf/intro/',
-  },
-  {
-    name: '桌面 AI 助手（Codex App + 办公 Skill）',
-    badge: '文件批处理 + 造小工具',
-    tagline: '批量重命名归档 500 份文件、PDF/表格批处理、自动操作浏览器与零代码做交互看板',
-    runtime: '本地 Mac / Windows 桌面软件',
-    bestFor: '想告别重复复制粘贴，直接让 AI 帮自己处理本地文件夹、生成可编辑 PPT/HTML 看板的人',
-    domesticNote: '按一页配置指南接入 HackStart API 即可国内稳定直连，配合 CC Switch 30 秒搞定',
-    bookLabel: '零基础 AI 桌面助手实战',
-    bookHref: '/docs/codexstart/intro/',
   },
 ];
 
 const SCENARIO_PLAYBOOKS: readonly ScenarioPlaybook[] = [
+  {
+    key: 'foundation',
+    categoryLabel: 'AI Agent 底座、生态与 Skill/MCP',
+    title: '让 AI 真正动手的第一课：系统权限、10 大基础软件、顶配软件矩阵与 GitHub 高赞 Skill/MCP',
+    pain: '装了 Codex 或 Antigravity 却总是报错“找不到命令 / 没权限读写 / 打不开网页 / 输出浓浓机器味”，不知道该先装什么基础软件、哪些高赞 Skill 和 MCP 值得装。',
+    stack: [
+      {role: '权限与 10 大基础底座', tools: 'Mac/Win 系统权限 + Homebrew/Winget、Node.js、Python/uv、Git、FFmpeg、LibreOffice、Pandoc、Poppler、Playwright'},
+      {role: '顶配软件矩阵', tools: 'Codex（Skydive 实操电脑与浏览器）+ Gemini Antigravity + Meta Muse / Grok Bot + Orca / T3 Code 手机远控'},
+      {role: 'GitHub 高赞 Skill & MCP', tools: 'ppt-master / OfficeCLI + humanizer（去 AI 味）+ antvis 图表 MCP + playwright-mcp / Firecrawl + context7'},
+    ],
+    pitfall: '开放系统权限前务必先建立专用工作沙盒目录、开启命令审批与只读优先原则；安装任何 GitHub 开源 Skill/MCP 前先做 5 步安全体检，绝不直接粘贴来历不明脚本。',
+    books: [
+      {title: 'AI Agent 权限配置与必装基础软件', href: '/docs/agent-foundation-setup/intro/'},
+      {title: '2026 顶配 AI Agent 与随身 Bot 实战', href: '/docs/ai-nextgen-agents-bots/intro/'},
+      {title: 'GitHub 高赞 Skill 与 MCP 精选实战', href: '/docs/github-skills-mcp-office/intro/'},
+      {title: '零基础 AI 桌面助手批处理', href: '/docs/codexstart/intro/'},
+    ],
+    workshop: {title: '15 分钟配齐 AI Agent 系统权限与 10 大必装基础软件', href: '/docs/workshops/agent-env-bootstrap-audit/intro/'},
+  },
   {
     key: 'office',
     categoryLabel: 'Office 与 PDF 文档',
     title: '高频日常办公：PPT、Excel 洗表对账、Word 汇报与 PDF 批量处理',
     pain: '天天加班调 PPT 排版、手工合 50 张表对账、一张张抄 PDF 发票金额、读百页合同标书抓不住重点。',
     stack: [
-      {role: '做可编辑 PPT', tools: 'WPS AI / Gamma / Kimi PPT + 结论先行大纲与版式规范'},
-      {role: 'Excel 清洗对账', tools: 'Excel / WPS + 大模型写公式与批量合表 + 总量守恒复核'},
-      {role: 'PDF 批量提数精读', tools: 'MinerU / WPS OCR 还原表格 + AI 批量提取发票入表 + 带页码合同风险初筛'},
+      {role: '做可编辑 PPT', tools: 'WPS AI / Gamma / ppt-master Skill + 结论先行大纲与版式规范'},
+      {role: 'Excel 清洗对账', tools: 'Excel / WPS + OfficeCLI / 大模型写公式与批量合表 + 总量守恒复核'},
+      {role: 'PDF 批量提数精读', tools: 'MinerU / Poppler / WPS OCR 还原表格 + AI 批量提取发票入表 + 带页码合同风险初筛'},
     ],
     pitfall: '不要把含客户手机号、底价、身份证的原始表格或合同直接上传公网工具；先按脱敏清单替换敏感列再交给 AI。',
     books: [
@@ -122,66 +152,68 @@ const SCENARIO_PLAYBOOKS: readonly ScenarioPlaybook[] = [
   },
   {
     key: 'media',
-    categoryLabel: '视觉、图表与音视频',
-    title: '高颜值呈现与传播：数据可视化大屏、商业海报与零出镜音视频剪辑',
-    pain: '汇报全是密密麻麻数字表格、找设计排队做海报封面、想做讲解视频/口播短片却不敢出镜、剪片耗半天。',
+    categoryLabel: '视觉、音视频与模型算力',
+    title: '视觉音视频全栈：商业图表剪辑 + 外部音图视频 API 工具开发 + GPU 采购租赁与开源部署',
+    pain: '网页端生图生视频排队慢还按月交高额会员费；批量出几十条商品图/多语种配音只能手点；想自己部署 ComfyUI/Flux/Wan/CosyVoice 却不知道买显卡还是租云 GPU。',
     stack: [
-      {role: '数据可视化与流程图', tools: 'AI 图表选型 + Mermaid/Napkin 流程图与信息图 + 一句话生成交互 HTML 看板'},
-      {role: '商业视觉与修图', tools: '即梦 / GPT Image / 美图设计室 / Canva + 品牌视觉风格卡统一画风'},
-      {role: '职场音视频与剪辑', tools: 'PPT 转 AI 配音讲解视频 + 剪映 AI 粗剪去气口 + 合规数字人 40:60 B-roll 混剪'},
+      {role: '商业视觉与职场剪辑', tools: 'AntV 图表/信息图 + 即梦/GPT Image + PPT 转配音视频 + 剪映 AI 与合规数字人'},
+      {role: '外部 API 批量工作台', tools: 'Codex/Antigravity 对接 Fish Audio/MiniMax/OpenAI Audio、GPT Image/Flux、可灵/即梦/Veo API + FFmpeg 自动合片'},
+      {role: 'GPU 算力与开源部署', tools: 'API vs AutoDL/RunPod/Vast.ai 租卡 vs 买 4090/Mac 成本账本 + ComfyUI/Flux/Wan FP8/CosyVoice 一键部署'},
     ],
-    pitfall: '数字人严禁未经授权克隆他人肖像与声音；商用海报与字体务必核对免费商用授权，避免平台侵权投诉。',
+    pitfall: '声音克隆与数字人必须取得本人明确授权；调用外部生成 API 必须设置单日消费熔断上限；租云 GPU 务必区分 Stop 与 Terminate 并配置空闲自动关机看门狗。',
     books: [
+      {title: '零代码用 AI 开发音/图/视频 API 工作台', href: '/docs/ai-media-api-dev/intro/'},
+      {title: '零基础 GPU 采购/租赁与开源模型部署', href: '/docs/ai-gpu-model-deploy/intro/'},
       {title: 'AI 数据可视化与商业图表实战', href: '/docs/ai-data-viz/intro/'},
       {title: 'AI 商业视觉设计与零出镜音视频', href: '/docs/ai-visual-audio/intro/'},
       {title: 'AI 短视频批量剪辑与数字人口播', href: '/docs/ai-video-digital-human/intro/'},
     ],
-    workshop: {title: '15 分钟把一份 PPT 变成带自然 AI 配音与字幕的讲解视频', href: '/docs/workshops/ai-ppt-to-video/intro/'},
+    workshop: {title: '30 分钟用 AI 调外部 API 做一个批量生图与图生视频小工作台', href: '/docs/workshops/ai-media-api-batch-studio/intro/'},
   },
   {
     key: 'agent',
-    categoryLabel: '工作流、Bot 与自动化',
-    title: '从手工搬运到自动运转：零代码工作流 + 7×24 AI Bot + 零代码小工具',
+    categoryLabel: '工作流、Bot 与零代码造工具',
+    title: '从手工搬运到自动运转：零代码工作流 + 7×24 AI Bot + 零代码业务小工具',
     pain: '每天在聊天框里重复贴同一段提示词，关掉网页 AI 就停工；想做个交互报价器或活动报名页还得找外包。',
     stack: [
-      {role: '零代码工作流', tools: '扣子 Coze / Dify / n8n 拖拽搭起早报、内容一鱼多吃与智能客服分流'},
-      {role: '7×24 随身 Bot', tools: 'OpenClaw 或扣子定时任务 + 飞书/企微/钉钉群自动播报与催办'},
-      {role: '桌面批处理与造工具', tools: '桌面 AI 助手批量归档 500 文件 + 30 分钟零代码做报价器/报名页并免费上线'},
+      {role: '零代码工作流', tools: '扣子 Coze / Dify / n8n（配合 n8n-mcp）搭起早报、内容一鱼多吃与智能客服分流'},
+      {role: '7×24 随身 Bot', tools: 'OpenClaw / Muse / Grok Bot + 飞书/企微/钉钉/WhatsApp 定时巡检与主动催办'},
+      {role: '零代码造小工具', tools: '30 分钟零代码生成交互报价器、活动报名页与离线数据分析页并免费上线'},
     ],
     pitfall: '给 Bot 开通权限时必须坚持“先只读后写入、先测试群后正式群、先设每日预算上限”，绝不裸奔自动群发。',
     books: [
       {title: '零代码 AI 工作流实战', href: '/docs/ai-workflow/intro/'},
       {title: 'AI Bot 与 7×24 随身数字员工', href: '/docs/ai-bot-agents/intro/'},
-      {title: '零基础 AI 桌面助手批处理', href: '/docs/codexstart/intro/'},
       {title: '零代码用 AI 造业务小工具与落地页', href: '/docs/ai-nocode-tools/intro/'},
     ],
-    workshop: {title: '30 分钟搭一个 7×24 微信/飞书每日情报 Bot', href: '/docs/workshops/bot-daily-radar/intro/'},
+    workshop: {title: '配置 Muse / Grok Bot 与 Orca / T3 Code 手机远程派活工作流', href: '/docs/workshops/muse-grok-orca-remote-bot/intro/'},
   },
   {
     key: 'ecommerce',
-    categoryLabel: '营销、运营与增长',
-    title: '获客与转化提效：去 AI 味爆款图文、广告素材裂变与投放 ROI 复盘',
-    pain: '小红书公众号写出来浓浓机器味没流量、测广告素材成本高速度慢、算不清含退货率与成本的真实 ROI。',
+    categoryLabel: '电商、营销与增长运营',
+    title: '电商与增长提效：指纹浏览器 + AI MCP 多店合规运营、去 AI 味爆款内容与广告复盘',
+    pain: '多店铺多账号切换易误关联、每日跨平台巡店查差评耗光精力、小红书公众号机器味重没流量、广告素材测不快算不清真实毛利 ROI。',
     stack: [
-      {role: '内容营销与私域转化', tools: '个人人设语气卡 + 爆款选题雷达 + 高价值引流资料包 + 企微跟进 SOP'},
-      {role: '视觉与投放素材裂变', tools: '商品/用户差评挖卖点 + 主图与详情页批量出图 + 广告素材 1 裂变 20'},
-      {role: '投放复盘与深度调研', tools: 'Deep Research 竞品分析 + AI 核算保本投产线自动揪出空耗计划'},
+      {role: '指纹浏览器 + AI MCP', tools: 'AdsPower / 比特浏览器 / 紫鸟 + 独立纯净 IP + 官方 MCP / Local API / Playwright 合规巡店与草稿预填'},
+      {role: '电商高赞 Skill 选品', tools: 'eCommerce-Skills / review-analyzer-skill 22 维评论拆解 + 主图详情页批量视觉素材 + 保本 ROI 测算'},
+      {role: '内容营销与私域转化', tools: 'humanizer 去 AI 味 + guizang-social-card / gzh-design-skill + 高价值引流钩子与企微跟进 SOP'},
     ],
-    pitfall: '营销文案与产品宣传必须建立“事实库”，禁止 AI 编造功效参数与夸大极限词，严格避开广告法与平台违禁红线。',
+    pitfall: '指纹浏览器仅用于合法多店防误关联隔离与团队协同，严禁刷单违规或绕过验证码；登录验证、改价、付款与正式发布必须交接人工确认。',
     books: [
+      {title: '电商与社媒多账号 AI 实战：指纹浏览器 + MCP', href: '/docs/ai-ecommerce-fingerprint-browser/intro/'},
       {title: 'AI 内容营销、小红书/公众号与私域', href: '/docs/ai-content-marketing/intro/'},
       {title: 'AI 广告视觉、素材裂变与投放复盘', href: '/docs/ai-ecommerce-ads/intro/'},
     ],
-    workshop: {title: '30 分钟用 Deep Research 产出带数据出处的行业竞品调研报告', href: '/docs/workshops/ai-deep-research-report/intro/'},
+    workshop: {title: '用指纹浏览器 + AI MCP 搭一套多店铺隔离与每日合规巡检流程', href: '/docs/workshops/fingerprint-browser-mcp-audit/intro/'},
   },
   {
     key: 'workflow',
-    categoryLabel: '协同、知识库与管理',
+    categoryLabel: '协同、知识库与团队管理',
     title: '团队提效与经验沉淀：飞书多维表格自动化、可溯源知识库与管理 SOP',
     pain: '收藏夹几百篇文章全吃灰、团队经验全在老员工脑子里、每天催进度收日报累垮、客户跟进和回款总滞后。',
     stack: [
       {role: '飞书协同自动化', tools: '飞书多维表格 AI 字段（零代码首选）+ 逾期自动提醒卡片 + 线上看板'},
-      {role: '可溯源知识库', tools: 'NotebookLM / ima / 飞书知识库 + 带出处防幻觉问答与新人培训百科'},
+      {role: '可溯源知识库', tools: 'NotebookLM（配合 anything-to-notebooklm）/ Obsidian + obsidian-skills / ima / 飞书知识库'},
       {role: '管理 SOP 与复盘', tools: '通话/会议录音自动复盘 + 岗位评分卡与简历初筛 + 现金流与经营周报'},
     ],
     pitfall: '团队知识库与简历/财务数据必须按权限分级隔离，对外演示或打卡前一律脱敏处理真实姓名、手机号与报价。',
@@ -196,41 +228,42 @@ const SCENARIO_PLAYBOOKS: readonly ScenarioPlaybook[] = [
 
 const QUICK_PATHS = [
   {
-    tag: '日常 Office 办公救急',
-    time: '今晚 2 小时立刻见效',
-    route: 'AI 做可编辑 PPT → AI 表格洗表对账 → AI 处理 PDF 全攻略',
+    tag: '第 1 步 · 装机与顶配底座',
+    time: '今晚 1 小时配齐环境',
+    route: '权限与 10 大基础软件 → Codex Skydive / Antigravity / Muse / Grok Bot → GitHub 高赞 Skill & MCP',
+    cta: '先读《AI Agent 权限与基础软件》试读',
+    href: '/docs/agent-foundation-setup/intro/',
+  },
+  {
+    tag: '电商与多账号运营提效',
+    time: '首周末直接跑通巡店与选品',
+    route: '指纹浏览器 + AI MCP 隔离巡店 → 广告视觉与投放复盘 → 小红书/公众号私域转化',
+    cta: '先读《指纹浏览器 + AI 自动化》试读',
+    href: '/docs/ai-ecommerce-fingerprint-browser/intro/',
+  },
+  {
+    tag: '音图视频 API 开发与 GPU 算力',
+    time: '摆脱网页排队与高额订阅费',
+    route: '音/图/视频外部 API 批量工作台 → GPU 采购租赁与 ComfyUI/Flux/Wan/CosyVoice 部署',
+    cta: '先读《外部 API 音图视频工具开发》试读',
+    href: '/docs/ai-media-api-dev/intro/',
+  },
+  {
+    tag: 'Office 日常办公与团队协同',
+    time: '明早立刻省下 2 小时加班',
+    route: 'AI 做可编辑 PPT → AI 表格对账 / PDF 提数 → 飞书自动化与可溯源知识库',
     cta: '先读《AI 处理 PDF 全攻略》试读',
     href: '/docs/ai-pdf/intro/',
-  },
-  {
-    tag: '汇报视觉与音视频出片',
-    time: '首周末 3 小时上手',
-    route: 'AI 数据可视化与商业图表 → 商业视觉与零出镜音视频 → 短视频与数字人',
-    cta: '先读《AI 数据可视化与图表》试读',
-    href: '/docs/ai-data-viz/intro/',
-  },
-  {
-    tag: '搭建工作流与 7×24 Bot',
-    time: '当天跑通第一条自动化',
-    route: '零技术 API 配置指南 → 零代码工作流实战 → 7×24 随身 AI Bot',
-    cta: '先读《零代码 AI 工作流实战》试读',
-    href: '/docs/ai-workflow/intro/',
-  },
-  {
-    tag: '营销增长与团队协同提效',
-    time: '直接用于本周业务',
-    route: 'AI 内容营销与私域 → 飞书零代码协同自动化 → 团队 SOP 与经营效率',
-    cta: '先读《AI 内容营销与私域》试读',
-    href: '/docs/ai-content-marketing/intro/',
   },
 ] as const;
 
 const FILTER_TABS: Array<{key: ScenarioKey; label: string; icon: React.ComponentType<React.SVGProps<SVGSVGElement>>}> = [
   {key: 'all', label: '全部场景', icon: Compass},
+  {key: 'foundation', label: '底座与 Skill/MCP', icon: Cpu},
   {key: 'office', label: 'Office 与 PDF', icon: Briefcase},
-  {key: 'media', label: '视觉与音视频', icon: Video},
+  {key: 'media', label: '音视频与 GPU 算力', icon: Video},
   {key: 'agent', label: '工作流与 Bot', icon: Bot},
-  {key: 'ecommerce', label: '营销与增长', icon: Megaphone},
+  {key: 'ecommerce', label: '电商与增长', icon: Megaphone},
   {key: 'workflow', label: '协同与管理', icon: Workflow},
 ];
 
@@ -245,7 +278,7 @@ export default function BotMapPage(): ReactNode {
   return (
     <Layout
       title="2026 职场 AI 工具与 Bot 选型地图（公开免费）"
-      description="面向零技术职场人的免费一页 AI 办公、PDF、数据可视化、音视频剪辑、工作流与 Bot 工具选型指南，30 秒配齐黄金组合与学习路线。">
+      description="面向零技术职场人与业务运营的免费选型地图：横评 Codex Skydive、Gemini Antigravity、Meta Muse、xAI Grok Bot、Orca/T3 Code、扣子与 OpenClaw，覆盖 GitHub 高赞 Skill/MCP、指纹浏览器、外部音图视频 API 与 GPU 算力。">
       <div className={styles.page}>
         <section className={styles.hero}>
           <div className={styles.heroInner}>
@@ -257,21 +290,21 @@ export default function BotMapPage(): ReactNode {
                 </span>
                 <span className={styles.stackPill}>
                   <Compass aria-hidden="true" />
-                  2026 职场 AI 工具与 Bot 全景
+                  2026 顶配 AI Agent 与 Bot 全景
                 </span>
               </div>
               <h1>2026 职场 AI 工具与 Bot 选型地图</h1>
               <p className={styles.heroLead}>
-                市面上的 AI 工具每天都在刷屏：<strong>PPT/Excel/PDF 助手、图表可视化、商业修图与音视频剪辑、扣子工作流、OpenClaw / Manus / 桌面助手</strong>到底怎么选才不花冤枉钱？这一页直接按 5 大高频职场效率场景帮你配好黄金组合，并对应到全站 {TOTAL_BOOK_COUNT} 本实战小册（开放 {TOTAL_PREVIEW_COUNT} 节免费试读）。
+                市面上的 AI 工具每天都在更新：<strong>Codex（最新 Skydive 实操电脑与浏览器）、Gemini（Antigravity）、Meta Muse、xAI Grok Bot、Orca / T3 Code、扣子与 OpenClaw</strong>，还有 GitHub 高赞 Skill/MCP、电商指纹浏览器、外部音图视频 API 与云端 GPU 到底怎么搭配才不花冤枉钱？这一页按 6 大核心场景帮你 30 秒配齐黄金组合，直连全站 {TOTAL_BOOK_COUNT} 本实战小册（开放 {TOTAL_PREVIEW_COUNT} 节免费试读）。
               </p>
               <div className={styles.heroActions}>
                 <a className={styles.primaryBtn} href="#scenario-guide">
-                  按效率场景配工具
+                  按 6 大场景配工具
                   <ArrowRight aria-hidden="true" />
                 </a>
                 <Link className={styles.secondaryBtn} to="/docs/integration/intro/">
                   <Cable aria-hidden="true" />
-                  零技术 API 一页配置
+                  权限/装机与 API 配置
                 </Link>
                 <Link className={styles.secondaryBtn} to="/book/">
                   <BookOpen aria-hidden="true" />
@@ -281,19 +314,19 @@ export default function BotMapPage(): ReactNode {
             </div>
 
             <aside className={styles.heroCard} aria-label="选型三原则">
-              <h2>零基础选 AI 工具的 3 条防踩坑原则</h2>
+              <h2>零基础配齐 AI 工具栈的 3 条铁律</h2>
               <ul>
                 <li>
                   <CheckCircle2 aria-hidden="true" />
-                  <span><strong>先定高频痛点，再选工具：</strong>别为了尝鲜买 10 个会员，先拿每周最耗时的 1 件重复活（如做 PPT、洗表、提发票）跑通闭环。</span>
+                  <span><strong>先打好权限与基础软件底座：</strong>想让 Codex / Antigravity 真正替你处理 PDF、剪视频、开网页，先开好安全沙盒权限并装齐 10 大基础工具链。</span>
                 </li>
                 <li>
                   <CheckCircle2 aria-hidden="true" />
-                  <span><strong>聊天框 → 工作流 → 主动 Bot 三级跳：</strong>临时任务用对话，固定流程用扣子/飞书工作流，定时巡检用 7×24 Bot。</span>
+                  <span><strong>桌面动手 + 云端常驻 + 手机远控合理分工：</strong>本地批处理与操控电脑用 Codex Skydive / Antigravity，7×24 云端待命用 Muse / Grok Bot / OpenClaw，手机派活用 Orca / T3 Code。</span>
                 </li>
                 <li>
                   <CheckCircle2 aria-hidden="true" />
-                  <span><strong>数据脱敏与人工核验放第一位：</strong>敏感信息先替换再喂给 AI，金额数据与对外发布前必须人工抽检复核。</span>
+                  <span><strong>预算限额与人工审批放第一位：</strong>指纹浏览器运营、API 批量生成与云 GPU 租赁务必设消费上限、自动关机与人工放行闸门。</span>
                 </li>
               </ul>
             </aside>
@@ -304,11 +337,11 @@ export default function BotMapPage(): ReactNode {
           <section className={styles.section} aria-labelledby="bot-matrix-title">
             <div className={styles.sectionHead}>
               <div>
-                <p className={styles.sectionEyebrow}>01 · 2026 主流 AI BOT 与自动化底座横评</p>
-                <h2 id="bot-matrix-title">五大主流 AI 工具 / 数字员工怎么选？</h2>
+                <p className={styles.sectionEyebrow}>01 · 2026 顶配 AI AGENT 与随身 BOT 横评</p>
+                <h2 id="bot-matrix-title">六大推荐 AI 软件与 Bot 怎么选、怎么搭？</h2>
               </div>
               <p className={styles.sectionDesc}>
-                不要问“哪个 AI 最强”，关键看你需不需要处理本地电脑文件、能不能接进飞书/微信，以及零代码上手稳不稳定。
+                不要问“哪一个 AI 能通吃全部”，关键看你需要操控本机桌面浏览器、多代理并行交付、云端 7×24 自动待命，还是手机随时指挥家里电脑。
               </p>
             </div>
 
@@ -330,7 +363,7 @@ export default function BotMapPage(): ReactNode {
                       <dd>{bot.bestFor}</dd>
                     </div>
                     <div>
-                      <dt>国内落地提示</dt>
+                      <dt>落地与避坑提示</dt>
                       <dd>{bot.domesticNote}</dd>
                     </div>
                   </dl>
@@ -347,11 +380,11 @@ export default function BotMapPage(): ReactNode {
           <section className={styles.section} id="scenario-guide" aria-labelledby="scenario-guide-title">
             <div className={styles.sectionHead}>
               <div>
-                <p className={styles.sectionEyebrow}>02 · 按职场效率场景配工具链</p>
-                <h2 id="scenario-guide-title">对号入座：你的高频工作该怎么搭 AI 组合拳？</h2>
+                <p className={styles.sectionEyebrow}>02 · 按 6 大核心场景配工具链</p>
+                <h2 id="scenario-guide-title">对号入座：你的工作与业务该怎么搭 AI 组合拳？</h2>
               </div>
               <p className={styles.sectionDesc}>
-                点击下方能力模块筛选，直接拿走现成的工具搭配清单、避坑红线、对应小册与实战 Workshop。
+                点击下方能力模块筛选，直接拿走现成的软件与 Skill/MCP 搭配清单、避坑红线、对应小册与实战 Workshop。
               </p>
             </div>
 
@@ -391,7 +424,7 @@ export default function BotMapPage(): ReactNode {
                   <div className={styles.pitfallBox}>
                     <ShieldAlert aria-hidden="true" />
                     <div>
-                      <strong>安全与防踩坑提醒：</strong>
+                      <strong>安全、合规与防踩坑提醒：</strong>
                       <span>{item.pitfall}</span>
                     </div>
                   </div>
@@ -451,7 +484,7 @@ export default function BotMapPage(): ReactNode {
             <div>
               <h2>选好路线了？现在就免费跑通第一步</h2>
               <p>
-                先花 3 分钟看一页零技术配置指南把工具配好，或直接进小册目录试读 {TOTAL_PREVIEW_COUNT} 节免费实操章节；遇到安装问题可扫码进交流群。
+                先花 5 分钟看一页装机与配置指南把权限、基础软件和 API 配好，或直接进小册目录试读 {TOTAL_PREVIEW_COUNT} 节免费实操章节；遇到安装问题可扫码进交流群。
               </p>
             </div>
             <div className={styles.bottomCtaActions}>
@@ -461,7 +494,7 @@ export default function BotMapPage(): ReactNode {
               </Link>
               <Link className={styles.secondaryBtn} to="/docs/integration/intro/">
                 <Workflow aria-hidden="true" />
-                免费零技术配置指南
+                免费装机与 API 配置指南
               </Link>
             </div>
           </section>

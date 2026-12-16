@@ -107,6 +107,10 @@ type CourseManifestRow = {
 };
 
 const defaultCourseAccessModes: Record<string, CourseManifestRow['access_mode']> = {
+  'agent-foundation-setup': 'member',
+  'ai-nextgen-agents-bots': 'member',
+  'github-skills-mcp-office': 'member',
+  codexstart: 'member',
   'ai-ppt': 'member',
   'ai-excel-data': 'member',
   'codex-office': 'member',
@@ -114,10 +118,12 @@ const defaultCourseAccessModes: Record<string, CourseManifestRow['access_mode']>
   'ai-data-viz': 'member',
   'ai-visual-audio': 'member',
   'ai-video-digital-human': 'member',
+  'ai-media-api-dev': 'member',
+  'ai-gpu-model-deploy': 'member',
   'ai-workflow': 'member',
   'ai-bot-agents': 'member',
-  codexstart: 'member',
   'ai-nocode-tools': 'member',
+  'ai-ecommerce-fingerprint-browser': 'member',
   'ai-content-marketing': 'member',
   'ai-ecommerce-ads': 'member',
   'ai-feishu-cli': 'member',
@@ -178,14 +184,14 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
       const previewPaths: string[] = [];
       const previewCountByCourse: Record<string, number> = {};
       const nextSearchIndex: SearchIndexEntry[] = [
-        {t: 'AI 职场办公、音视频、工作流与 Bot 实战小册目录', d: '按 5 大能力方向浏览 16 本零技术 AI 实战小册（Office 与 PDF、可视化与音视频、工作流与 Bot、营销增长、协同管理），每本均开放免费试读', s: '核心入口', p: '/book/', a: 'public'},
-        {t: '2026 职场 AI 工具与 Bot 选型地图（公开免费）', d: '对比主流办公、PDF、图表、音视频与 AI Bot 工具，按 5 大职场高频场景 30 秒配好黄金工具组合与避坑指南', s: '免费指南', p: '/docs/bot-map/intro/', a: 'public'},
-        {t: '零技术 AI 工具箱与 HackStart API 一页配置指南', d: '一页搞定账号充值、API Key、Cherry Studio、桌面 AI 助手与国内多模型配置，附手机远控与进阶命令行选读', s: '免费指南', p: '/docs/integration/intro/', a: 'public'},
-        {t: 'Workshop 实践工坊', d: '面向 Office 与 PDF、视觉与数据可视化、音视频剪辑、工作流与 Bot、营销与团队管理的 26 个 45-60 分钟实战任务', s: '核心入口', p: '/workshop/', a: 'public'},
-        {t: '资源导航 · AI 实战案例', d: '精选职场办公、数据可视化、音视频与自动化实战案例', s: '资源导航', p: '/resources/?category=modeling', a: 'public'},
-        {t: '资源导航 · 精选办公与效率技能', d: '可复用的开源办公技能、工具与中文使用指南', s: '资源导航', p: '/resources/?category=skills', a: 'public'},
-        {t: '社区讨论 · 实战交流', d: '分享问题、工作流模板与效率复盘经验', s: '社区', p: '/community/', a: 'public'},
-        {t: 'HackStart 永久会员与兑换码激活', d: '一次加入永久阅读全部 16 本职场 AI 实战小册与 26 个 Workshop，支持微信支付或兑换码 3 秒激活', s: '会员服务', p: '/membership/', a: 'public'},
+        {t: 'AI 职场办公、Agent 底座、Skill/MCP、指纹浏览器与模型算力实战小册目录', d: '按 6 大能力方向浏览 22 本零技术 AI 实战小册（Agent 底座与 Skill/MCP、Office 与 PDF、视觉音视频与 GPU 算力、工作流与 Bot、电商指纹浏览器与增长、协同管理），每本均开放免费试读', s: '核心入口', p: '/book/', a: 'public'},
+        {t: '2026 职场 AI 工具与 Bot 选型地图（公开免费）', d: '对比 Codex Skydive、Gemini Antigravity、Meta Muse、xAI Grok Bot、Orca/T3 Code、扣子与 OpenClaw，按 6 大场景 30 秒配好黄金工具组合', s: '免费指南', p: '/docs/bot-map/intro/', a: 'public'},
+        {t: '零技术 AI 工具箱与 HackStart API 一页配置指南', d: '一页搞定权限与必装基础软件、账号充值、API Key、Cherry Studio、Codex/Antigravity、Orca 与 T3 Code 手机远控配置', s: '免费指南', p: '/docs/integration/intro/', a: 'public'},
+        {t: 'Workshop 实践工坊', d: '覆盖 Agent 底座与 Skill/MCP、Office 与 PDF、可视化与音视频、模型 API 与 GPU 算力、工作流与 Bot、电商指纹浏览器与团队管理的 36 个 45-75 分钟实战任务', s: '核心入口', p: '/workshop/', a: 'public'},
+        {t: '资源导航 · AI 实战案例', d: '精选职场办公、Agent 底座、指纹浏览器与模型自动化实战案例', s: '资源导航', p: '/resources/?category=modeling', a: 'public'},
+        {t: '资源导航 · 精选 GitHub 高赞 Skill 与 MCP', d: '可复用的开源办公、浏览自动化、电商分析与音视频技能及中文指南', s: '资源导航', p: '/resources/?category=skills', a: 'public'},
+        {t: '社区讨论 · 实战交流', d: '分享问题、工作流模板、Skill/MCP 搭配与效率复盘经验', s: '社区', p: '/community/', a: 'public'},
+        {t: 'HackStart 永久会员与兑换码激活', d: '一次加入永久阅读全部 22 本 AI 实战小册与 36 个 Workshop，支持微信支付或兑换码 3 秒激活', s: '会员服务', p: '/membership/', a: 'public'},
         {t: 'HackStart 学员交流群 & 售后支持', d: '微信扫码进群，获取学习交流、工具排错与 API 售后支持', s: '服务支持', p: '/qrcode', a: 'public'},
       ];
       const seenPaths = new Set<string>(nextSearchIndex.map((item) => item.p));

@@ -6,6 +6,30 @@ export const docLibrarySections: Record<DocLibrarySection, {
   description: string;
   introPath: string;
 }> = {
+  'agent-foundation-setup': {
+    label: 'AI Agent 权限配置与必装基础软件实战指南',
+    title: 'AI Agent 权限配置与必装基础软件实战指南',
+    description: '零基础玩转 Codex、Antigravity 等 AI Agent 的必修底座课：讲透 Mac/Windows 系统权限授权、安全沙盒护栏，以及 10 大必装基础软件的一键装机与自检方法。',
+    introPath: '/docs/agent-foundation-setup/intro/',
+  },
+  'ai-nextgen-agents-bots': {
+    label: '2026 顶配 AI Agent 与随身 Bot 实战（Codex Skydive / Antigravity / Muse / Grok Bot / Orca / T3 Code）',
+    title: '2026 顶配 AI Agent 与随身 Bot 实战（Codex Skydive / Antigravity / Muse / Grok Bot / Orca / T3 Code）',
+    description: '一站式吃透 2026 最强 AI 动手软件与常驻 Bot 生态：涵盖 Codex（最新 Skydive 实时操作电脑与浏览器）、Gemini（Antigravity）、Meta Muse Bot、xAI Grok Bot 以及 Orca 与 T3 Code 远控工作台。',
+    introPath: '/docs/ai-nextgen-agents-bots/intro/',
+  },
+  'github-skills-mcp-office': {
+    label: 'GitHub 高赞 Skill 与 MCP 精选实战：办公、知识库与网页自动化',
+    title: 'GitHub 高赞 Skill 与 MCP 精选实战：办公、知识库与网页自动化',
+    description: '结合 GitHub 高赞开源 Skill 与 MCP 仓库，按办公 PPT/Office、写作去 AI 味、知识蒸馏、浏览器自动化与营销电商五大分类手把手教零基础职场人筛选、国内稳装与组合落地。',
+    introPath: '/docs/github-skills-mcp-office/intro/',
+  },
+  codexstart: {
+    label: '零基础 AI 桌面助手：本地文件、网页与浏览器批处理',
+    title: '零基础 AI 桌面助手：本地文件、网页与浏览器批处理',
+    description: '面向不懂技术的职场人士，把 AI 变成电脑桌面管家：批量重命名归档 500 份文件、PDF/Word 批处理、自动操作浏览器查资料截图及安装现成办公技能包。',
+    introPath: '/docs/codexstart/intro/',
+  },
   'ai-ppt': {
     label: 'AI 做可编辑 PPT 实战小册',
     title: 'AI 做可编辑 PPT 实战小册',
@@ -48,6 +72,18 @@ export const docLibrarySections: Record<DocLibrarySection, {
     description: '面向不想频繁出镜的职场创作者、门店与运营团队，打通爆款脚本拆解、合规数字人克隆、剪映 AI 粗剪与 B-roll 混剪及长视频一键切片日更工作流。',
     introPath: '/docs/ai-video-digital-human/intro/',
   },
+  'ai-media-api-dev': {
+    label: '零代码用 AI 开发音/图/视频工具：外部 API 接入与批量生产工作台',
+    title: '零代码用 AI 开发音/图/视频工具：外部 API 接入与批量生产工作台',
+    description: '面向零编程基础的创作者、电商与小团队，用 Codex/Antigravity 对接音频、图像、视频外部 API，亲手做出批量配音字幕机、主图套图工坊与异步图生视频本地网页工作台。',
+    introPath: '/docs/ai-media-api-dev/intro/',
+  },
+  'ai-gpu-model-deploy': {
+    label: '零基础 GPU 采购/租赁与开源音图视频模型部署实战',
+    title: '零基础 GPU 采购/租赁与开源音图视频模型部署实战',
+    description: '算清调 API、租云 GPU 与买本地显卡/Mac 的真实成本账本，手把手教你租赁 AutoDL/RunPod/Vast.ai 并用 AI 一键部署 ComfyUI、Flux、Wan 与 CosyVoice 开源模型。',
+    introPath: '/docs/ai-gpu-model-deploy/intro/',
+  },
   'ai-workflow': {
     label: '零代码 AI 工作流实战（扣子 / Dify / n8n）',
     title: '零代码 AI 工作流实战（扣子 / Dify / n8n）',
@@ -60,17 +96,17 @@ export const docLibrarySections: Record<DocLibrarySection, {
     description: '面向零技术基础的职场人与效率玩家，讲透 OpenClaw、Manus、扣子空间与 Claude Cowork 等主流 AI Bot 选型，接入微信、企微、飞书与钉钉打造 7×24 主动干活的数字员工。',
     introPath: '/docs/ai-bot-agents/intro/',
   },
-  codexstart: {
-    label: '零基础 AI 桌面助手：本地文件、网页与浏览器批处理',
-    title: '零基础 AI 桌面助手：本地文件、网页与浏览器批处理',
-    description: '面向不懂技术的职场人士，把 AI 变成电脑桌面管家：批量重命名归档 500 份文件、PDF/Word 批处理、自动操作浏览器查资料截图及安装现成办公技能包。',
-    introPath: '/docs/codexstart/intro/',
-  },
   'ai-nocode-tools': {
     label: '零代码用 AI 造业务小工具与营销落地页',
     title: '零代码用 AI 造业务小工具与营销落地页',
     description: '专为零编程基础的运营、销售、市场与业务团队打造，30 分钟用大白话做出交互式报价计算器、活动报名页、在线预约页、测评引流 H5 与离线数据分析器并免费上线。',
     introPath: '/docs/ai-nocode-tools/intro/',
+  },
+  'ai-ecommerce-fingerprint-browser': {
+    label: '电商与社媒多账号 AI 实战：指纹浏览器 + Agent/MCP 自动化运营',
+    title: '电商与社媒多账号 AI 实战：指纹浏览器 + Agent/MCP 自动化运营',
+    description: '面向电商卖家、跨境店铺与多账号运营团队，讲透 AdsPower、比特浏览器、紫鸟等指纹浏览器隔离与代理配置，并用官方 MCP、Local API 与 RPA 让 AI 合规接管每日巡店、选品监控与草稿预填。',
+    introPath: '/docs/ai-ecommerce-fingerprint-browser/intro/',
   },
   'ai-content-marketing': {
     label: 'AI 内容营销、小红书/公众号爆款与私域转化',
