@@ -1,8 +1,7 @@
 ---
 displayed_sidebar: ai-feishu-cliSidebar
-sidebar_position: 2
+sidebar_position: 3
 description: 手把手带技术小白在 Mac 和 Windows 上安装飞书官方 CLI（@larksuite/cli）与 AI 技能包，不会敲命令也能直接让 AI 替你装好。
-preview: true
 ---
 
 # 10 分钟零基础装机：安装飞书 CLI 与 AI 技能包

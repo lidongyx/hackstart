@@ -2,6 +2,7 @@
 displayed_sidebar: ai-feishu-cliSidebar
 sidebar_position: 2
 description: 直接复制这套面向小白的黄金提示词，让 AI 读取你的飞书数据表并一键生成带 KPI 卡片、交互图表、筛选搜索和手机自适应的高颜值 HTML 看板。
+preview: true
 ---
 
 # 一条大白话指令：把飞书数据表变成高颜值交互 HTML 看板

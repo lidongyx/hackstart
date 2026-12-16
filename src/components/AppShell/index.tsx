@@ -85,18 +85,17 @@ function courseCategoryKey(course: HackstartCourse): CategoryKey {
   const catalog = bookCatalog.find((book) => book.code === course.code || book.docsPath === course.docs_path);
   if (catalog) return catalog.categoryKey;
   const label = course.category || course.group || course.nav_group || '';
-  if (/办公|职场|PPT|表格|文档|汇报/.test(label)) return 'office';
-  if (/工作流|知识库|飞书|自动化/.test(label)) return 'workflow';
-  if (/Agent|数字员工|智能体|Bot|小工具|落地页/.test(label)) return 'agent';
-  if (/电商|跨境|投流|多店|指纹/.test(label)) return 'ecommerce';
-  if (/视频|剪辑|数字人|内容营销|小红书|私域/.test(label)) return 'media';
-  if (/教育|教学|家长|管理|销售|招聘/.test(label)) return 'industry';
+  if (/办公|Office|PPT|表格|文档|PDF|汇报/.test(label)) return 'office';
+  if (/视觉|图表|可视化|视频|音频|剪辑|数字人/.test(label)) return 'media';
+  if (/工作流|Agent|数字员工|桌面助手|Bot|小工具|落地页/.test(label)) return 'agent';
+  if (/营销|运营|广告|投放|小红书|私域|增长/.test(label)) return 'ecommerce';
+  if (/协同|知识库|飞书|管理|SOP|招聘|销售/.test(label)) return 'workflow';
   return 'other';
 }
 
 const FREE_GUIDE_LINKS = [
-  {label: '2026 AI Bot 选型地图', href: '/docs/bot-map/intro/', icon: Compass, match: isBotMapPath},
-  {label: 'API 接入教程（免费）', href: '/docs/integration/intro/', icon: Cable, match: isIntegrationPath},
+  {label: '2026 职场 AI 选型地图', href: '/docs/bot-map/intro/', icon: Compass, match: isBotMapPath},
+  {label: '零技术 API 配置指南', href: '/docs/integration/intro/', icon: Cable, match: isIntegrationPath},
 ];
 
 function BookCatalogNav({
@@ -676,31 +675,29 @@ type AnchorNavItem = {
 };
 
 const INTEGRATION_SECTIONS: readonly AnchorNavItem[] = [
-  {id: 'recommended-stack', label: '黄金搭配方案', icon: Sparkles},
+  {id: 'recommended-stack', label: '零基础推荐组合', icon: Sparkles},
   {id: 'account-key', label: '1. 注册与 API Key', icon: KeyRound},
-  {id: 'codex-desktop', label: '2. Codex 桌面端', icon: Monitor},
-  {id: 'codex-cli', label: '3. Codex CLI', icon: Terminal},
-  {id: 'mobile-control', label: '4. T3 Code & Orca', icon: Smartphone},
-  {id: 'deepseek-harness', label: '5. DeepSeek Harness', icon: Layers},
-  {id: 'chat-clients', label: '6. 聊天客户端', icon: MessageSquare},
-  {id: 'troubleshooting', label: '7. 排错与用量', icon: AlertTriangle},
+  {id: 'chat-clients', label: '2. 桌面对话软件（必装）', icon: MessageSquare},
+  {id: 'codex-desktop', label: '3. 桌面 AI 文件管家', icon: Monitor},
+  {id: 'troubleshooting', label: '4. 排错与省钱习惯', icon: AlertTriangle},
+  {id: 'advanced-remote', label: '进阶：命令行与手机远控', icon: Smartphone},
 ];
 
 const BOT_MAP_SECTIONS: readonly AnchorNavItem[] = [
-  {id: 'bot-matrix-title', label: '01 五大 AI Bot 横评', icon: Compass},
-  {id: 'scenario-guide', label: '02 按岗位配工具链', icon: Layers},
+  {id: 'bot-matrix-title', label: '01 五大 AI 工具/Bot 横评', icon: Compass},
+  {id: 'scenario-guide', label: '02 按效率场景配工具链', icon: Layers},
   {id: 'quick-path-title', label: '03 周末速通路线', icon: Route},
 ];
 
 const GUIDE_SWITCH_NAV: readonly ContextNavItem[] = [
   {
-    label: 'API 接入教程',
+    label: '零技术 API 配置指南',
     href: '/docs/integration/intro/',
     icon: Cable,
     isActive: (pathname) => isIntegrationPath(pathname),
   },
   {
-    label: '2026 AI Bot 选型地图',
+    label: '2026 职场 AI 选型地图',
     href: '/docs/bot-map/intro/',
     icon: Compass,
     isActive: (pathname) => isBotMapPath(pathname),
@@ -922,7 +919,7 @@ const DRAWER_META: Record<DrawerKind, {btn: string; title: string; desc: string}
   resources: {
     btn: '资源分类',
     title: '资源导航',
-    desc: '切换 Codex 实战案例与精选技能',
+    desc: '切换 AI 职场实战案例与精选效率技能',
   },
 };
 

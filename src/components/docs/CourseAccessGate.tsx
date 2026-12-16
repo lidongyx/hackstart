@@ -138,7 +138,7 @@ export default function CourseAccessGate({course, courseStatus = 'ready', subjec
       <span>
         {state === 'loading' && '请稍候。'}
         {state === 'anonymous' && '登录 HackStart 账号即可确认会员权限；开通永久会员后，所有系列课程与实战 Workshop 永久可读。'}
-        {state === 'locked' && `加入 HackStart 永久会员后，即可畅读全套 ${TOTAL_BOOK_COUNT} 本 AI 办公、最新 Bot 工作流、电商、视频数字人、教育与管理实战小册（${TOTAL_CHAPTER_COUNT} 节）、${TOTAL_WORKSHOP_COUNT} 个实战 Workshop 及后续更新内容。`}
+        {state === 'locked' && `加入 HackStart 永久会员后，即可畅读全套 ${TOTAL_BOOK_COUNT} 本零技术职场 AI 效率实战小册（${TOTAL_CHAPTER_COUNT} 节，涵盖 Office/PDF、数据可视化、音视频剪辑、工作流与 Bot、营销与团队管理）、${TOTAL_WORKSHOP_COUNT} 个实战 Workshop 及后续更新内容。`}
         {state === 'error' && courseStatus === 'ready' && !course && '该课程已下架或尚未在课程管理中启用。'}
         {state === 'error' && !(courseStatus === 'ready' && !course) && '课程权限服务暂时不可用，请稍后重试。'}
       </span>

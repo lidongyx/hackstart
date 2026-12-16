@@ -1,7 +1,8 @@
 ---
 displayed_sidebar: ai-feishu-cliSidebar
-sidebar_position: 5
+sidebar_position: 1
 description: "怕黑框命令行的新手先读这一篇：用大白话对比飞书自带零代码多维表格 AI、飞书自动化流程与 lark-cli 的能力边界，教你 10 分钟先零代码跑通第一条自动化。"
+preview: true
 ---
 
 # 零代码多维表格 AI 与飞书 CLI 怎么选：不碰黑框也能先跑通自动化

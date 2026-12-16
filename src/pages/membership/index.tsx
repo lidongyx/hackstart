@@ -389,14 +389,14 @@ export default function MembershipPage(): ReactNode {
   );
 
   return (
-    <Layout title="HackStart 永久会员" description={`加入 HackStart 永久会员，畅读 ${TOTAL_BOOK_COUNT} 本 AI 办公、工作流、最新 Bot、电商、短视频数字人、内容营销、教育与管理实战小册及全部 Workshop。`}>
+    <Layout title="HackStart 永久会员" description={`加入 HackStart 永久会员，畅读 ${TOTAL_BOOK_COUNT} 本零技术 AI 办公、PDF、数据可视化、音视频剪辑、工作流与 Bot、营销与团队管理实战小册及全部 ${TOTAL_WORKSHOP_COUNT} 个 Workshop。`}>
       <div className={styles.shell}>
         <main className={styles.page}>
           <section className={styles.hero}>
             <div className={styles.heroCopy}>
               <p className={styles.kicker}>HACKSTART 永久会员</p>
-              <Heading as="h1">一次加入，把 AI 办公、最新 Bot 与商业提效真正用起来</Heading>
-              <p className={styles.lead}>全套 {TOTAL_BOOK_COUNT} 本零技术实战小册（{TOTAL_CHAPTER_COUNT} 节扎实教程，每本开放前 2~3 节免费试读）、{TOTAL_WORKSHOP_COUNT} 个真实办公与商业场景 Workshop，支持微信支付在线开通或兑换码 3 秒激活。</p>
+              <Heading as="h1">一次加入，把 AI 办公、音视频、工作流与 Bot 真正用到日常工作里</Heading>
+              <p className={styles.lead}>全套 {TOTAL_BOOK_COUNT} 本零技术实战小册（{TOTAL_CHAPTER_COUNT} 节扎实教程，每本开放前 2~3 节免费试读）、{TOTAL_WORKSHOP_COUNT} 个真实职场效率 Workshop，支持微信支付在线开通或兑换码 3 秒激活。</p>
               <div className={styles.heroPoints}>
                 <span><BookOpenText />{TOTAL_BOOK_COUNT} 套实战小册 · {TOTAL_PREVIEW_COUNT} 节试读</span>
                 <span><Wrench />{TOTAL_WORKSHOP_COUNT} 个实战 Workshop</span>
@@ -505,10 +505,10 @@ export default function MembershipPage(): ReactNode {
               <p>系统小册、实战工坊与社群交流全部打包，按需自助学习，没有二次阅读收费。</p>
             </div>
             <div className={styles.valueList}>
-              <div><BookOpenText /><span><strong>{TOTAL_BOOK_COUNT} 套 AI 办公、最新 Bot 工作流与商业实战小册（{TOTAL_CHAPTER_COUNT} 节）</strong><small>覆盖 PPT/表格/文档汇报、飞书与零代码工作流、知识库、Codex 全套实战、OpenClaw/Manus/扣子 7×24 随身数字员工、零代码造业务小工具、电商投流与多店指纹浏览器自动化、短视频数字人、小红书私域营销、AI 教育与团队管理。</small></span></div>
-              <div><Wrench /><span><strong>{TOTAL_WORKSHOP_COUNT} 个真实场景 Workshop 与打卡社区</strong><small>跟着步骤完成工作简报、飞书看板、跨境上新、每日情报 Bot、电商主图投流包、数字人短视频与互动公开课并提交复盘。</small></span></div>
-              <div><Crown /><span><strong>一次开通，永久反复阅读与同系列更新</strong><small>无需按年续费，当前 {TOTAL_BOOK_COUNT} 本小册与后续同系列升级更新均直接解锁。</small></span></div>
-              <div><MessageCircle /><span><strong>学员交流群与社区排错支持</strong><small>可进入技术交流群交流办公、Bot 与业务落地心得，配合社区发帖排查常见问题（不含无限次 1v1 远程代操作）。</small></span></div>
+              <div><BookOpenText /><span><strong>{TOTAL_BOOK_COUNT} 套零技术职场 AI 效率实战小册（{TOTAL_CHAPTER_COUNT} 节）</strong><small>覆盖 PPT/Excel/Word/PDF 办公全家桶、数据可视化与商业图表、商业视觉与零出镜音视频剪辑、零代码工作流与 7×24 AI Bot、本地文件批处理与零代码小工具、内容营销与广告复盘、飞书协同、知识库与团队管理 SOP。</small></span></div>
+              <div><Wrench /><span><strong>{TOTAL_WORKSHOP_COUNT} 个 45–60 分钟实战 Workshop 与打卡社区</strong><small>跟着步骤做出可编辑 PPT、多表自动对账、50 份 PDF 发票入表、业务流程图与信息图、PPT 转 AI 配音讲解视频、7×24 情报/秘书 Bot、Deep Research 竞品报告并提交复盘。</small></span></div>
+              <div><Crown /><span><strong>一次开通，永久反复阅读与同系列更新</strong><small>无需按年续费，当前 {TOTAL_BOOK_COUNT} 本小册与后续持续新增的职场效率专题均直接解锁。</small></span></div>
+              <div><MessageCircle /><span><strong>学员交流群与社区排错支持</strong><small>可进入学员交流群交流办公、工作流与工具落地心得，配合社区发帖排查常见问题（不含无限次 1v1 远程代操作）。</small></span></div>
             </div>
           </section>
 
@@ -739,7 +739,7 @@ export default function MembershipPage(): ReactNode {
               </details>
               <details>
                 <summary>哪些内容是免费的，哪些需要永久会员？</summary>
-                <p>《2026 AI 工具与 Bot 选型地图》、《HackStart API 一页接入教程》、每本付费小册前 2~3 节（共 {TOTAL_PREVIEW_COUNT} 节）免费试读、精选 Workshop 成果预览以及资源导航、社区讨论完全免费开放；{TOTAL_BOOK_COUNT} 套全场景 AI 实战小册（{TOTAL_CHAPTER_COUNT} 节）完整正文与 {TOTAL_WORKSHOP_COUNT} 个实战 Workshop 面向永久会员开放。</p>
+                <p>《2026 职场 AI 工具与 Bot 选型地图》、《零技术 AI 工具箱与 API 一页配置指南》、每本付费小册前 2~3 节（共 {TOTAL_PREVIEW_COUNT} 节）免费试读、精选 Workshop 成果预览以及资源导航、社区讨论完全免费开放；{TOTAL_BOOK_COUNT} 套全场景职场 AI 实战小册（{TOTAL_CHAPTER_COUNT} 节）完整正文与 {TOTAL_WORKSHOP_COUNT} 个实战 Workshop 面向永久会员开放。</p>
               </details>
               <details>
                 <summary>在小红书或微信获取了兑换码怎么使用？</summary>

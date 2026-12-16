@@ -29,10 +29,10 @@ import {
 import styles from '@site/src/components/workshops/styles.module.css';
 
 function WorkshopFallbackIcon({code}: {code: string}) {
-  if (code.includes('image') || code.includes('visual') || code.includes('xiaohongshu')) return <ImageIcon aria-hidden="true" />;
-  if (code.includes('data') || code.includes('feishu') || code.includes('excel')) return <FileSpreadsheet aria-hidden="true" />;
-  if (code.includes('video') || code.includes('remotion')) return <Film aria-hidden="true" />;
-  if (code.includes('cross-border') || code.includes('listing') || code.includes('ecommerce')) return <Globe2 aria-hidden="true" />;
+  if (code.includes('image') || code.includes('visual') || code.includes('xiaohongshu') || code.includes('infographic')) return <ImageIcon aria-hidden="true" />;
+  if (code.includes('data') || code.includes('feishu') || code.includes('excel') || code.includes('pdf')) return <FileSpreadsheet aria-hidden="true" />;
+  if (code.includes('video')) return <Film aria-hidden="true" />;
+  if (code.includes('cross-border') || code.includes('listing') || code.includes('ecommerce') || code.includes('research')) return <Globe2 aria-hidden="true" />;
   return <Layers3 aria-hidden="true" />;
 }
 
@@ -133,7 +133,7 @@ export default function WorkshopIndexPage(): React.ReactNode {
   }, [activeCategory, indexedItems]);
 
   return (
-    <Layout title="Workshop 实践工坊" description="HackStart 面向 AI 办公、数据表格、飞书与知识工作流、数字员工 Bot、零代码产品、电商运营、短视频数字人、内容营销、教育与团队管理的 24 个实战任务">
+    <Layout title="Workshop 实践工坊" description="HackStart 面向 Office 与 PDF、视觉与数据可视化、音视频剪辑、工作流与 Bot、营销与团队管理的 26 个零技术实战任务">
       <WorkshopShell>
         <main className={styles.page}>
           <header className={styles.directoryHeader}>
@@ -141,7 +141,7 @@ export default function WorkshopIndexPage(): React.ReactNode {
               <p className={styles.eyebrow}>HACKSTART WORKSHOP</p>
               <h1>实践工坊</h1>
               <p className={styles.directoryLead}>
-                每个 Workshop 都是一项完整的真实工作流任务：从脱敏输入出发，按步骤完成交付，再提交复盘打卡与社区交流。
+                每个 Workshop 都是一项 45–60 分钟可跑通的真实职场效率任务：从脱敏输入出发，按步骤做出可直接使用的交付物，再提交复盘打卡与社区交流。
               </p>
             </div>
             {status === 'ready' && items.length > 0 && (

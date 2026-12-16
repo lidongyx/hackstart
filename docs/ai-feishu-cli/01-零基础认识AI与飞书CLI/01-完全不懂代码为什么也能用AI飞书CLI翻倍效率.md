@@ -1,6 +1,6 @@
 ---
 displayed_sidebar: ai-feishu-cliSidebar
-sidebar_position: 1
+sidebar_position: 2
 description: 用大白话讲清什么是飞书 CLI、为什么它和 AI 是天作之合，以及零基础小白不需要学编程也能自动化办公的核心心法。
 preview: true
 ---

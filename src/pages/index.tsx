@@ -11,10 +11,9 @@ import {
   Cable,
   Compass,
   Crown,
-  GraduationCap,
   History,
   LoaderCircle,
-  ShoppingBag,
+  Megaphone,
   Smartphone,
   Sparkles,
   Video,
@@ -48,32 +47,32 @@ const ROLE_QUICK_PATHS: Array<{
   starterLabel: string;
 }> = [
   {
-    role: '职场办公人',
-    desc: 'PPT、Excel 洗表对账、飞书看板与周报提效',
+    role: 'Office 与 PDF 办公提效',
+    desc: '可编辑 PPT、Excel 洗表对账、PDF 批量提数与会议纪要',
     category: 'office',
     starterPath: '/docs/ai-ppt/intro/',
     starterLabel: '从 AI 做 PPT 开始',
   },
   {
-    role: '效率玩家 / 一人公司',
-    desc: 'OpenClaw / Manus / Codex 7×24 随身数字员工',
+    role: '可视化、商业视觉与音视频',
+    desc: '经营看板图表、流程图信息图、海报修图与零出镜视频剪辑',
+    category: 'media',
+    starterPath: '/docs/ai-data-viz/intro/',
+    starterLabel: '从数据可视化开始',
+  },
+  {
+    role: '工作流、Bot 与桌面自动化',
+    desc: '扣子/Dify 流水线、7×24 随身 Bot、本地文件批处理与零代码小工具',
     category: 'agent',
-    starterPath: '/docs/ai-bot-agents/intro/',
-    starterLabel: '从最新 AI Bot 开始',
+    starterPath: '/docs/ai-workflow/intro/',
+    starterLabel: '从零代码工作流开始',
   },
   {
-    role: '电商与内容创业者',
-    desc: '商品主图投流、多店指纹防关联、数字人短视频',
+    role: '营销运营与团队协同管理',
+    desc: '小红书/公众号私域增长、广告投放复盘、飞书自动化、知识库与 SOP',
     category: 'ecommerce',
-    starterPath: '/docs/ai-ecommerce-ads/intro/',
-    starterLabel: '从 AI 电商投流开始',
-  },
-  {
-    role: '老师、家长与管理者',
-    desc: 'AI 备课出题批改、销售招聘复盘与团队 SOP',
-    category: 'industry',
-    starterPath: '/docs/ai-education/intro/',
-    starterLabel: '从教育与管理开始',
+    starterPath: '/docs/ai-content-marketing/intro/',
+    starterLabel: '从 AI 内容营销开始',
   },
 ];
 
@@ -82,11 +81,10 @@ type CategoryKey = 'all' | BookCategoryKey;
 
 const VALID_CATEGORY_KEYS = new Set<BookCategoryKey>([
   'office',
-  'workflow',
+  'media',
   'agent',
   'ecommerce',
-  'media',
-  'industry',
+  'workflow',
 ]);
 
 function parseCategoryParam(search: string): CategoryKey {
@@ -109,22 +107,20 @@ function courseCategoryKey(course: HackstartCourse): Exclude<CategoryKey, 'all'>
   const catalog = lookupCatalog(course);
   if (catalog) return catalog.categoryKey;
   const label = courseCategory(course);
-  if (/办公|职场|PPT|表格|文档|汇报/.test(label)) return 'office';
-  if (/工作流|知识库|飞书|自动化/.test(label)) return 'workflow';
-  if (/Agent|数字员工|智能体|Bot|小工具|落地页/.test(label)) return 'agent';
-  if (/电商|跨境|投流|多店|指纹/.test(label)) return 'ecommerce';
-  if (/视频|剪辑|数字人|内容营销|小红书|私域/.test(label)) return 'media';
-  if (/教育|教学|家长|管理|销售|招聘/.test(label)) return 'industry';
+  if (/办公|Office|PPT|表格|文档|PDF|汇报/.test(label)) return 'office';
+  if (/视觉|图表|可视化|视频|音频|剪辑|数字人/.test(label)) return 'media';
+  if (/工作流|Agent|数字员工|桌面助手|Bot|小工具|落地页/.test(label)) return 'agent';
+  if (/营销|运营|广告|投放|小红书|私域|增长/.test(label)) return 'ecommerce';
+  if (/协同|知识库|飞书|管理|SOP|招聘|销售/.test(label)) return 'workflow';
   return 'other';
 }
 
 function categoryIcon(category: CategoryKey) {
   if (category === 'office') return Briefcase;
-  if (category === 'workflow') return Workflow;
-  if (category === 'agent') return Bot;
-  if (category === 'ecommerce') return ShoppingBag;
   if (category === 'media') return Video;
-  if (category === 'industry') return GraduationCap;
+  if (category === 'agent') return Bot;
+  if (category === 'ecommerce') return Megaphone;
+  if (category === 'workflow') return Workflow;
   return BookOpen;
 }
 
@@ -207,22 +203,22 @@ export default function Home(): React.ReactNode {
 
   return (
     <Layout
-      title="HackStart AI 实战小册"
-      description={`面向零技术初学者的 ${TOTAL_BOOK_COUNT} 本 AI 办公、工作流、Agent & 最新 Bot、电商投流与多店矩阵、短视频数字人、内容营销、教育与团队管理实战小册，永久会员畅读全部章节。`}>
+      title="HackStart 职场 AI 效率实战小册"
+      description={`专为不懂技术的职场人打造的 ${TOTAL_BOOK_COUNT} 本 AI 效率实战小册，覆盖 PPT/Excel/Word/PDF、数据可视化、商业视觉与音视频剪辑、零代码工作流与 Bot、营销运营与协同管理，永久会员畅读全部章节。`}>
       <main className={styles.page}>
         <div className={styles.content}>
           <header className={styles.header}>
               <div className={styles.headerMain}>
-                <p className={styles.eyebrow}>HACKSTART COURSE LIBRARY</p>
-                <h1>AI 办公 · Bot 工作流 · 商业实战小册</h1>
+                <p className={styles.eyebrow}>HACKSTART WORKPLACE AI LIBRARY</p>
+                <h1>不懂技术也能用好 AI：职场效率实战小册</h1>
                 <p className={styles.lead}>
-                  面向零技术基础的职场人、电商运营、创作者、老师与团队老板，用 {TOTAL_BOOK_COUNT} 本系统实战小册打通日常办公、工作流、最新 AI Bot（OpenClaw / Manus / 扣子 / Codex）、电商投流与多店矩阵、短视频数字人、内容私域、教育教学与企业管理。
+                  专为零代码基础的职场人与运营管理者打造，用 {TOTAL_BOOK_COUNT} 本系统实战小册打通 PPT / Excel / Word / PDF、数据可视化、商业视觉与音视频剪辑、零代码工作流与 7×24 AI Bot、营销增长与团队协同管理。
                 </p>
               </div>
               <div className={styles.headerStats} aria-label="课程库概览">
                 <div>
                   <strong>{seriesCourses.length || TOTAL_BOOK_COUNT}</strong>
-                  <span>系列小册</span>
+                  <span>实战小册</span>
                 </div>
                 <div>
                   <strong>{totalSeriesChapters}</strong>
@@ -246,9 +242,9 @@ export default function Home(): React.ReactNode {
               </Link>
             )}
 
-            <section className={styles.roleStrip} aria-label="按身份快速定位学习路径">
+            <section className={styles.roleStrip} aria-label="按效率痛点快速定位学习路径">
               <div className={styles.roleStripHead}>
-                <span><Sparkles aria-hidden="true" /><strong>不知道先看哪本？按你的身份 3 秒定位</strong></span>
+                <span><Sparkles aria-hidden="true" /><strong>不知道先看哪本？按你最想解决的效率痛点 3 秒定位</strong></span>
                 <Link
                   className={styles.memberStripCta}
                   to="/membership/"
@@ -316,10 +312,10 @@ export default function Home(): React.ReactNode {
               </ol>
             )}
 
-            <section className={styles.freeSection} aria-label="免费公开速查与接入教程">
+            <section className={styles.freeSection} aria-label="免费公开速查与工具配置指南">
               <div className={styles.listHeading}>
                 <h2>免费公开指南（无需登录与会员）</h2>
-                <span>30 秒选对 2026 主流 AI Bot 与工具链，一页搞定国内 API 与桌面端接入</span>
+                <span>30 秒选对 2026 职场 AI 工具与 Bot 组合，一页搞定国内桌面端与多模型配置</span>
               </div>
               <div className={styles.freeTwoGrid}>
                 <Link className={styles.freeCard} to="/docs/bot-map/intro/">
@@ -327,9 +323,9 @@ export default function Home(): React.ReactNode {
                     <span className={styles.freeIcon} aria-hidden="true"><Compass /></span>
                     <span className={styles.freeBadge}>公开免费 · 30 秒选型</span>
                   </div>
-                  <h3>2026 AI 工具与 Bot 选型地图</h3>
+                  <h3>2026 职场 AI 工具与 Bot 选型地图</h3>
                   <p>
-                    全面对比 OpenClaw、Manus、扣子空间、Claude Cowork 与 Codex，按职场办公、电商多店、短视频数字人、教育与团队管理 6 大场景直接给出黄金工具组合与避坑清单。
+                    按 Office 与 PDF、图表可视化、音视频剪辑、零代码工作流与 Bot、营销协同 5 大高频职场场景，直接给出黄金工具组合与避坑清单。
                   </p>
                   <span className={styles.freeLink}>
                     <Compass aria-hidden="true" />
@@ -341,15 +337,15 @@ export default function Home(): React.ReactNode {
                 <Link className={styles.freeCard} to="/docs/integration/intro/">
                   <div className={styles.freeCardTop}>
                     <span className={styles.freeIcon} aria-hidden="true"><Cable /></span>
-                    <span className={styles.freeBadge}>公开免费 · 一页速通</span>
+                    <span className={styles.freeBadge}>公开免费 · 零代码配置</span>
                   </div>
-                  <h3>HackStart API 与国内最强 AI 开发工作流接入指南</h3>
+                  <h3>零技术 AI 工具箱与 HackStart API 一页配置指南</h3>
                   <p>
-                    完整覆盖账号充值、API Key、Codex 桌面端 &amp; CC Switch、Codex CLI、DeepSeek Harness 与 Cherry Studio；重点介绍 T3 Code 与 Orca，手把手教你用手机远程控制电脑干活。
+                    不用懂代码也能 5 分钟配好高性价比 AI 办公底座：涵盖账号充值、API Key、Cherry Studio 多模型聊天软件、桌面 AI 助手一键配置及常见问题排错。
                   </p>
                   <span className={styles.freeLink}>
                     <Smartphone aria-hidden="true" />
-                    打开一页接入教程
+                    打开一页配置教程
                     <ArrowUpRight aria-hidden="true" />
                   </span>
                 </Link>

@@ -236,7 +236,7 @@ export default function Home(): React.ReactNode {
   }
 
   return (
-    <Layout title="HackStart 资源导航" description="建模、工程、技能与 AI 创作资源导航">
+    <Layout title="HackStart 职场 AI 资源导航" description="精选职场办公、数据可视化、音视频与自动化实战案例及开源效率技能导航">
       <main className={styles.shell}>
         <section className={styles.content}>
           <header className={styles.header}>
@@ -245,12 +245,12 @@ export default function Home(): React.ReactNode {
               <h1>{current.label}</h1>
               <p>
                 {active === 'skills'
-                  ? '精选高星开源 Skill 与 Agent 工具，附中文简介、分类筛选与完整 README。'
-                  : '按场景、来源与关键词筛选真实 Codex 实践案例，点击进入查看完整细节。'}
+                  ? '精选高实用开源办公 Skill 与 AI 效率工具，附中文简介、分类筛选与使用说明。'
+                  : '按职场场景与关键词筛选真实 AI 办公、可视化、音视频与自动化实践案例，点击进入查看完整细节。'}
               </p>
             </div>
-            <Link className={styles.headerAction} to="/docs/codexstart/intro/">
-              <span>查看 AI Agent 课程</span><ArrowUpRight aria-hidden="true" />
+            <Link className={styles.headerAction} to="/book/">
+              <span>查看全套实战小册</span><ArrowUpRight aria-hidden="true" />
             </Link>
           </header>
 
@@ -267,7 +267,7 @@ export default function Home(): React.ReactNode {
             ))}
           </nav>
 
-          {active === 'modeling' && <nav className={styles.subcategoryNav} aria-label="Codex案例子分类">
+          {active === 'modeling' && <nav className={styles.subcategoryNav} aria-label="AI 实战案例子分类">
             <button type="button" className={!activeSubcategory ? styles.subcategoryActive : ''} onClick={() => selectSubcategory('')}>全部</button>
             {modelingSubcategories.map((subcategory) => <button type="button" className={activeSubcategory === subcategory ? styles.subcategoryActive : ''} key={subcategory} onClick={() => selectSubcategory(subcategory)}>{subcategory}</button>)}
           </nav>}

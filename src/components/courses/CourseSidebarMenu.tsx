@@ -6,8 +6,7 @@ import {
   Briefcase,
   Cable,
   Compass,
-  GraduationCap,
-  ShoppingBag,
+  Megaphone,
   Video,
   Workflow,
 } from 'lucide-react';
@@ -25,30 +24,28 @@ type Props = {
 };
 
 const FREE_TUTORIAL_LINKS = [
-  {label: '2026 AI Bot 选型地图（免费）', href: '/docs/bot-map/intro/', icon: Compass},
-  {label: 'API 接入教程（免费一页）', href: '/docs/integration/intro/', icon: Cable},
+  {label: '2026 职场 AI 选型地图（免费）', href: '/docs/bot-map/intro/', icon: Compass},
+  {label: '零技术 API 配置指南（免费）', href: '/docs/integration/intro/', icon: Cable},
 ];
 
 function categoryKey(course: HackstartCourse): CategoryKey {
   const catalog = bookCatalog.find((book) => book.code === course.code || book.docsPath === course.docs_path);
   if (catalog) return catalog.categoryKey;
   const label = course.category || course.group || course.nav_group || '';
-  if (/办公|职场|PPT|表格|文档|汇报/.test(label)) return 'office';
-  if (/工作流|知识库|飞书|自动化/.test(label)) return 'workflow';
-  if (/Agent|数字员工|智能体|Bot|小工具|落地页/.test(label)) return 'agent';
-  if (/电商|跨境|投流|多店|指纹/.test(label)) return 'ecommerce';
-  if (/视频|剪辑|数字人|内容营销|小红书|私域/.test(label)) return 'media';
-  if (/教育|教学|家长|管理|销售|招聘/.test(label)) return 'industry';
+  if (/办公|Office|PPT|表格|文档|PDF|汇报/.test(label)) return 'office';
+  if (/视觉|图表|可视化|视频|音频|剪辑|数字人/.test(label)) return 'media';
+  if (/工作流|Agent|数字员工|桌面助手|Bot|小工具|落地页/.test(label)) return 'agent';
+  if (/营销|运营|广告|投放|小红书|私域|增长/.test(label)) return 'ecommerce';
+  if (/协同|知识库|飞书|管理|SOP|招聘|销售/.test(label)) return 'workflow';
   return 'other';
 }
 
 function categoryIcon(category: CategoryKey) {
   if (category === 'office') return Briefcase;
-  if (category === 'workflow') return Workflow;
-  if (category === 'agent') return Bot;
-  if (category === 'ecommerce') return ShoppingBag;
   if (category === 'media') return Video;
-  if (category === 'industry') return GraduationCap;
+  if (category === 'agent') return Bot;
+  if (category === 'ecommerce') return Megaphone;
+  if (category === 'workflow') return Workflow;
   return BookOpen;
 }
 
