@@ -3,12 +3,12 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {useHistory, useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
-import {ArrowUpRight, AtSign, ChevronDown, ChevronUp, GitBranch, Search, X} from 'lucide-react';
+import {ArrowUpRight, AtSign, ChevronDown, GitBranch, Search, X} from 'lucide-react';
 
 import {
   categories,
-  categoryLabel,
-  modelingSubcategories,
+  getCachedSkillCategories,
+  publishSkillCategories,
   resourceDetailPath,
   resourceImage,
   normalizeResource,
@@ -17,6 +17,7 @@ import {
   type Resource,
   type ResourceCategory,
   type Skill,
+  type SkillCategory,
 } from '@site/src/lib/resources';
 import styles from './index.module.css';
 
@@ -30,12 +31,6 @@ type ResourceResponse = {
 type SkillResponse = ResourceResponse & {
   items?: Skill[];
   categories?: SkillCategory[];
-};
-
-type SkillCategory = {
-  category_key: string;
-  category_name: string;
-  count: number;
 };
 
 const pageSize = 12;
@@ -109,8 +104,7 @@ export default function Home(): React.ReactNode {
   }, [query]);
   const [page, setPage] = useState(1);
   const [items, setItems] = useState<Resource[]>(resourcesApiUrl ? [] : seedResources);
-  const [skillCategories, setSkillCategories] = useState<SkillCategory[]>([]);
-  const [skillsExpanded, setSkillsExpanded] = useState(false);
+  const [skillCategories, setSkillCategories] = useState<SkillCategory[]>(() => getCachedSkillCategories());
   const [total, setTotal] = useState(resourcesApiUrl ? 0 : seedResources.length);
   const [pages, setPages] = useState(1);
   const [loading, setLoading] = useState(Boolean(resourcesApiUrl));
@@ -156,6 +150,7 @@ export default function Home(): React.ReactNode {
         const body = 'data' in payload && payload.data ? payload.data : payload;
         if (active === 'skills' && 'categories' in body && Array.isArray(body.categories)) {
           setSkillCategories(body.categories);
+          publishSkillCategories(body.categories, skillsApiUrl);
         }
         const result = active === 'skills'
           ? getResourceResponse({...(body as SkillResponse), items: ((body as SkillResponse).items || []).map((item) => normalizeSkill(item as unknown as Skill))})
@@ -194,36 +189,13 @@ export default function Home(): React.ReactNode {
   const defaultSort = active === 'skills' ? 'popular' : 'latest';
   const hasActiveFilters = Boolean(query.trim() || activeSubcategory || sort !== defaultSort);
 
-  const visibleSkillCategories = useMemo(() => {
-    if (skillsExpanded || skillCategories.length <= 8) return skillCategories;
-    const top = skillCategories.slice(0, 8);
-    if (activeSubcategory && !top.some((item) => item.category_key === activeSubcategory)) {
-      const selected = skillCategories.find((item) => item.category_key === activeSubcategory);
-      if (selected) return [...top, selected];
+  const activeSubcategoryLabel = useMemo(() => {
+    if (!activeSubcategory) return '';
+    if (active === 'skills') {
+      return skillCategories.find((item) => item.category_key === activeSubcategory)?.category_name || activeSubcategory;
     }
-    return top;
-  }, [activeSubcategory, skillCategories, skillsExpanded]);
-  const hiddenSkillCategoryCount = Math.max(0, skillCategories.length - visibleSkillCategories.length);
-
-  function selectCategory(category: ResourceCategory) {
-    setActive(category);
-    setActiveSubcategory('');
-    setSort(category === 'skills' ? 'popular' : 'latest');
-    setPage(1);
-    if (resourcesApiUrl || skillsApiUrl) setItems([]);
-    const params = new URLSearchParams();
-    params.set('category', category);
-    history.push(`/resources/?${params.toString()}`);
-  }
-
-  function selectSubcategory(subcategory: string) {
-    setActiveSubcategory(subcategory);
-    setPage(1);
-    const params = new URLSearchParams();
-    params.set('category', active);
-    if (subcategory) params.set('subcategory', subcategory);
-    history.push(`/resources/?${params.toString()}`);
-  }
+    return activeSubcategory;
+  }, [active, activeSubcategory, skillCategories]);
 
   function clearFilters() {
     setQuery('');
@@ -242,7 +214,7 @@ export default function Home(): React.ReactNode {
           <header className={styles.header}>
             <div>
               <p className={styles.kicker}>HACKSTART RESOURCE LIBRARY</p>
-              <h1>{current.label}</h1>
+              <h1>{activeSubcategoryLabel ? `${current.label} · ${activeSubcategoryLabel}` : current.label}</h1>
               <p>
                 {active === 'skills'
                   ? '精选高实用开源办公 Skill 与 AI 效率工具，附中文简介、分类筛选与使用说明。'
@@ -253,41 +225,6 @@ export default function Home(): React.ReactNode {
               <span>查看全套实战小册</span><ArrowUpRight aria-hidden="true" />
             </Link>
           </header>
-
-          <nav className={styles.mobileCategoryTabs} aria-label="资源分类切换">
-            {categories.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={active === item.id ? styles.mobileCategoryActive : undefined}
-                aria-pressed={active === item.id}
-                onClick={() => selectCategory(item.id)}>
-                {item.label}
-              </button>
-            ))}
-          </nav>
-
-          {active === 'modeling' && <nav className={styles.subcategoryNav} aria-label="AI 实战案例子分类">
-            <button type="button" className={!activeSubcategory ? styles.subcategoryActive : ''} onClick={() => selectSubcategory('')}>全部</button>
-            {modelingSubcategories.map((subcategory) => <button type="button" className={activeSubcategory === subcategory ? styles.subcategoryActive : ''} key={subcategory} onClick={() => selectSubcategory(subcategory)}>{subcategory}</button>)}
-          </nav>}
-          {active === 'skills' && skillCategories.length > 0 && <nav className={styles.subcategoryNav} aria-label="技能分类">
-            <button type="button" className={!activeSubcategory ? styles.subcategoryActive : ''} onClick={() => selectSubcategory('')}>全部</button>
-            {visibleSkillCategories.map((subcategory) => <button type="button" className={activeSubcategory === subcategory.category_key ? styles.subcategoryActive : ''} key={subcategory.category_key} onClick={() => selectSubcategory(subcategory.category_key)}>{subcategory.category_name}<span className={styles.categoryCount}>({subcategory.count})</span></button>)}
-            {skillCategories.length > 8 && (
-              <button
-                type="button"
-                className={styles.expandToggle}
-                aria-expanded={skillsExpanded}
-                onClick={() => setSkillsExpanded((value) => !value)}>
-                {skillsExpanded ? (
-                  <>收起分类<ChevronUp aria-hidden="true" /></>
-                ) : (
-                  <>展开全部 (+{hiddenSkillCategoryCount})<ChevronDown aria-hidden="true" /></>
-                )}
-              </button>
-            )}
-          </nav>}
 
           <div className={styles.toolbar}>
             <label className={styles.search}>

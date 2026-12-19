@@ -302,9 +302,9 @@ export default function BotMapPage(): ReactNode {
                   按 6 大场景配工具
                   <ArrowRight aria-hidden="true" />
                 </a>
-                <Link className={styles.secondaryBtn} to="/docs/integration/intro/">
+                <Link className={styles.secondaryBtn} to="/integration/">
                   <Cable aria-hidden="true" />
-                  权限/装机与 API 配置
+                  API 接入教程
                 </Link>
                 <Link className={styles.secondaryBtn} to="/book/">
                   <BookOpen aria-hidden="true" />
@@ -492,9 +492,9 @@ export default function BotMapPage(): ReactNode {
                 <Layers aria-hidden="true" />
                 浏览全部 {TOTAL_BOOK_COUNT} 本实战小册
               </Link>
-              <Link className={styles.secondaryBtn} to="/docs/integration/intro/">
+              <Link className={styles.secondaryBtn} to="/integration/">
                 <Workflow aria-hidden="true" />
-                免费装机与 API 配置指南
+                ChatGPT 桌面端与 API 接入教程
               </Link>
             </div>
           </section>

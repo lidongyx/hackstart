@@ -58,9 +58,9 @@ export default function NavbarMobilePrimaryMenu(): ReactNode {
       <ul className="menu__list hs-mobile-docs-menu">
         {courseItems.map((item) => <MobileMenuLink key={item.href} item={item} />)}
       </ul>
-      <div className="hs-mobile-docs-title">免费指南</div>
+      <div className="hs-mobile-docs-title">接入教程</div>
       <ul className="menu__list hs-mobile-docs-menu">
-        <MobileMenuLink item={{label: 'API 接入教程', href: '/docs/integration/intro/'}} />
+        <MobileMenuLink item={{label: 'API 接入教程', href: '/integration/'}} />
       </ul>
       <div className="hs-mobile-docs-footer">
         <button type="button" className="hs-mobile-docs-theme-toggle" onClick={() => setColorMode(nextColorMode)}>

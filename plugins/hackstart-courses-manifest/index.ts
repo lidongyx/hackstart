@@ -184,9 +184,17 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
       const previewPaths: string[] = [];
       const previewCountByCourse: Record<string, number> = {};
       const nextSearchIndex: SearchIndexEntry[] = [
-        {t: 'AI 职场办公、Agent 底座、Skill/MCP、指纹浏览器与模型算力实战小册目录', d: '按 6 大能力方向浏览 22 本零技术 AI 实战小册（Agent 底座与 Skill/MCP、Office 与 PDF、视觉音视频与 GPU 算力、工作流与 Bot、电商指纹浏览器与增长、协同管理），每本均开放免费试读', s: '核心入口', p: '/book/', a: 'public'},
-        {t: '2026 职场 AI 工具与 Bot 选型地图（公开免费）', d: '对比 Codex Skydive、Gemini Antigravity、Meta Muse、xAI Grok Bot、Orca/T3 Code、扣子与 OpenClaw，按 6 大场景 30 秒配好黄金工具组合', s: '免费指南', p: '/docs/bot-map/intro/', a: 'public'},
-        {t: '零技术 AI 工具箱与 HackStart API 一页配置指南', d: '一页搞定权限与必装基础软件、账号充值、API Key、Cherry Studio、Codex/Antigravity、Orca 与 T3 Code 手机远控配置', s: '免费指南', p: '/docs/integration/intro/', a: 'public'},
+        {t: 'AI 职场办公、Agent 底座、Skill/MCP、指纹浏览器与模型算力实战小册目录', d: '按 6 大能力方向浏览 22 本零技术 AI 实战小册（Agent 底座与 Skill/MCP、Office 与 PDF、视觉音视频与 GPU 算力、工作流与 Bot、电商指纹浏览器与增长、协同管理）', s: '核心入口', p: '/book/', a: 'public'},
+        {t: '2026 职场 AI 工具与 Bot 选型地图', d: '对比 Codex Skydive、Gemini Antigravity、Meta Muse、xAI Grok Bot、Orca/T3 Code、扣子与 OpenClaw，按 6 大场景 30 秒配好黄金工具组合', s: '选型地图', p: '/docs/bot-map/intro/', a: 'public'},
+        {t: 'HackStart API 接入总览（ChatGPT 桌面端 + CC Switch + Pro 20x）', d: '四步完成注册 API 站点、下载 ChatGPT 桌面端、配置 CC Switch 与基础使用设置，底层官方 Pro 20x 账号池', s: 'API 接入教程', p: '/integration/', a: 'public'},
+        {t: '为什么推荐中转 API（官方 Pro 20x 账号池）', d: '对比官方 Plus / Pro 订阅与 HackStart Pro 20x 中转 API，国内直连按实际 Token 计费', s: 'API 接入教程', p: '/integration/why-relay-api/', a: 'public'},
+        {t: '为什么推荐 ChatGPT 桌面端与 CC Switch', d: 'ChatGPT 与 Codex 合并版桌面端对比网页版优势，以及 CC Switch 无损一键配置优势', s: 'API 接入教程', p: '/integration/why-desktop-ccswitch/', a: 'public'},
+        {t: '第 1 步：注册 API 站点与创建 Key', d: '国内邮箱注册 HackStart 控制台、小额体验充值与创建带分组 API Key', s: 'API 接入教程', p: '/integration/step-1-register/', a: 'public'},
+        {t: '第 2 步：下载与安装 ChatGPT 桌面端', d: 'macOS Apple Silicon / Intel 与 Windows 国内免代理每日同步镜像下载与安装', s: 'API 接入教程', p: '/integration/step-2-download-chatgpt/', a: 'public'},
+        {t: '第 3 步：CC Switch 的下载与配置', d: 'CC Switch 下载安装、控制台一键导入 CCS 与手动 3 项配置（不加 /v1）', s: 'API 接入教程', p: '/integration/step-3-ccswitch/', a: 'public'},
+        {t: '第 4 步：ChatGPT 的配置与基础事项', d: '首次启动测试、安全目录权限、模型推理档位、用量查看与 401/403/404 排错', s: 'API 接入教程', p: '/integration/step-4-chatgpt-setup/', a: 'public'},
+        {t: 'T3 Code / Orca：国内远程控制桌面端 Agent', d: '出门通勤在国内用手机或网页远程指挥家里电脑运行桌面端 Agent 任务与审批', s: 'API 接入教程', p: '/integration/remote-control/', a: 'public'},
+        {t: '为什么不推荐通过 VS Code 插件方式使用 GPT', d: '拆解 VS Code 第三方插件协议折损、Token 虚耗翻倍、配置冲突与权限风险', s: 'API 接入教程', p: '/integration/why-not-vscode-plugin/', a: 'public'},
         {t: 'Workshop 实践工坊', d: '覆盖 Agent 底座与 Skill/MCP、Office 与 PDF、可视化与音视频、模型 API 与 GPU 算力、工作流与 Bot、电商指纹浏览器与团队管理的 36 个 45-75 分钟实战任务', s: '核心入口', p: '/workshop/', a: 'public'},
         {t: '资源导航 · AI 实战案例', d: '精选职场办公、Agent 底座、指纹浏览器与模型自动化实战案例', s: '资源导航', p: '/resources/?category=modeling', a: 'public'},
         {t: '资源导航 · 精选 GitHub 高赞 Skill 与 MCP', d: '可复用的开源办公、浏览自动化、电商分析与音视频技能及中文指南', s: '资源导航', p: '/resources/?category=skills', a: 'public'},

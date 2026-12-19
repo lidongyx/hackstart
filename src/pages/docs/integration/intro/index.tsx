@@ -1,6 +1,6 @@
 import React, {type ReactNode} from 'react';
-import IntegrationGuidePage from '@site/src/components/integration/IntegrationGuidePage';
+import IntegrationOverviewPage from '@site/src/pages/integration/index';
 
 export default function DocsIntegrationIntroPage(): ReactNode {
-  return <IntegrationGuidePage />;
+  return <IntegrationOverviewPage />;
 }

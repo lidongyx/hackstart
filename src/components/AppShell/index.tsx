@@ -2,18 +2,20 @@ import React, {useEffect, useMemo, useState, type ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import {useLocation} from '@docusaurus/router';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {
-  AlertTriangle,
   Bookmark,
   BookOpen,
   Boxes,
   Cable,
+  CheckCircle2,
   ChevronDown,
   ChevronRight,
   ClipboardCheck,
   CodeXml,
   Compass,
   Crown,
+  Download,
   KeyRound,
   Layers,
   LayoutGrid,
@@ -24,13 +26,14 @@ import {
   Puzzle,
   Route,
   Search,
+  ShieldAlert,
+  SlidersHorizontal,
   Smartphone,
   Sparkles,
-  Terminal,
   UserRound,
   UsersRound,
-  Wrench,
   X,
+  Zap,
 } from 'lucide-react';
 
 import {
@@ -44,7 +47,14 @@ import {
   useHackstartCoursesState,
   type HackstartCourse,
 } from '@site/src/lib/courses';
-import {categories as resourceCategories, modelingSubcategories} from '@site/src/lib/resources';
+import {
+  categories as resourceCategories,
+  getCachedSkillCategories,
+  loadSkillCategories,
+  modelingSubcategories,
+  subscribeSkillCategories,
+  type SkillCategory,
+} from '@site/src/lib/resources';
 import {
   formatWorkshopNumber,
   usePublicWorkshops,
@@ -61,6 +71,11 @@ import {
   WorkspaceSearchButton,
   WorkspaceThemeToggle,
 } from '@site/src/components/WorkspaceNavigation';
+import {
+  INTEGRATION_MENU_GROUPS,
+  normalizeIntegrationPath,
+  type IntegrationIconKey,
+} from '@site/src/components/integration/integrationMenu';
 import styles from './styles.module.css';
 
 export const OPEN_CHAPTER_DRAWER_EVENT = 'hackstart:open-chapter-drawer';
@@ -96,7 +111,7 @@ function courseCategoryKey(course: HackstartCourse): CategoryKey {
 
 const FREE_GUIDE_LINKS = [
   {label: '2026 职场 AI 选型地图', href: '/docs/bot-map/intro/', icon: Compass, match: isBotMapPath},
-  {label: '零技术 API 配置指南', href: '/docs/integration/intro/', icon: Cable, match: isIntegrationPath},
+  {label: 'API 接入教程', href: '/integration/', icon: Cable, match: isIntegrationPath},
 ];
 
 function BookCatalogNav({
@@ -111,7 +126,7 @@ function BookCatalogNav({
     () => courses.filter((course) => !isPublicTutorialCourse(course)),
     [courses],
   );
-  const isBookCatalog = pathname === '/' || pathname === '/book' || pathname === '/book/';
+  const isBookCatalog = pathname === '/book' || pathname === '/book/';
   const [filter, setFilter] = useState('');
   const [openGroups, setOpenGroups] = useState<Set<string>>(
     () => new Set([...bookCategoryGroups.map((g) => g.key), 'other', 'free']),
@@ -675,57 +690,123 @@ type AnchorNavItem = {
   readonly icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
 };
 
-const INTEGRATION_SECTIONS: readonly AnchorNavItem[] = [
-  {id: 'recommended-stack', label: '2026 推荐软件组合', icon: Sparkles},
-  {id: 'agent-prerequisites', label: '0. 权限与 10 大必装软件', icon: Terminal},
-  {id: 'account-key', label: '1. 注册与 API Key', icon: KeyRound},
-  {id: 'chat-clients', label: '2. 桌面对话软件（必装）', icon: MessageSquare},
-  {id: 'codex-desktop', label: '3. Codex 与 Skydive 底座', icon: Monitor},
-  {id: 'troubleshooting', label: '4. 排错与省钱习惯', icon: AlertTriangle},
-  {id: 'advanced-remote', label: '进阶：CLI 与 Orca / T3 远控', icon: Smartphone},
-];
-
 const BOT_MAP_SECTIONS: readonly AnchorNavItem[] = [
   {id: 'bot-matrix-title', label: '01 顶配 Agent 与 Bot 横评', icon: Compass},
   {id: 'scenario-guide', label: '02 按 6 大场景配工具链', icon: Layers},
   {id: 'quick-path-title', label: '03 周末速通路线', icon: Route},
 ];
 
-const GUIDE_SWITCH_NAV: readonly ContextNavItem[] = [
-  {
-    label: '零技术 API 配置指南',
-    href: '/docs/integration/intro/',
-    icon: Cable,
-    isActive: (pathname) => isIntegrationPath(pathname),
-  },
-  {
-    label: '2026 职场 AI 选型地图',
-    href: '/docs/bot-map/intro/',
-    icon: Compass,
-    isActive: (pathname) => isBotMapPath(pathname),
-  },
-];
+function integrationItemIcon(icon: IntegrationIconKey) {
+  switch (icon) {
+    case 'zap':
+      return Zap;
+    case 'monitor':
+      return Monitor;
+    case 'key':
+      return KeyRound;
+    case 'download':
+      return Download;
+    case 'sliders':
+      return SlidersHorizontal;
+    case 'check':
+      return CheckCircle2;
+    case 'smartphone':
+      return Smartphone;
+    case 'shield':
+      return ShieldAlert;
+    default:
+      return Sparkles;
+  }
+}
 
-const GUIDE_MORE_NAV: readonly ContextNavItem[] = [
-  {
-    label: '全部实战小册',
-    href: '/book/',
-    icon: BookOpen,
-    isActive: () => false,
-  },
-  {
-    label: 'Workshop 实践工坊',
-    href: '/workshop/',
-    icon: Wrench,
-    isActive: () => false,
-  },
-  {
-    label: '技术交流群',
-    href: '/qrcode',
-    icon: MessageCircle,
-    isActive: () => false,
-  },
-];
+function IntegrationNav({
+  pathname,
+  onNavigate,
+}: {
+  pathname: string;
+  onNavigate?: () => void;
+}): ReactNode {
+  const normalizedPath = normalizeIntegrationPath(pathname);
+  const [openGroups, setOpenGroups] = useState<Set<string>>(
+    () => new Set(INTEGRATION_MENU_GROUPS.map((group) => group.key)),
+  );
+
+  const activeGroupKey = useMemo(() => {
+    for (const group of INTEGRATION_MENU_GROUPS) {
+      if (group.items.some((item) => item.href === normalizedPath)) {
+        return group.key;
+      }
+    }
+    return '';
+  }, [normalizedPath]);
+
+  useEffect(() => {
+    if (!activeGroupKey) return;
+    setOpenGroups((prev) => {
+      if (prev.has(activeGroupKey)) return prev;
+      const next = new Set(prev);
+      next.add(activeGroupKey);
+      return next;
+    });
+  }, [activeGroupKey]);
+
+  const toggleGroup = (key: string) => {
+    setOpenGroups((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
+
+  return (
+    <section className={styles.systemNav} aria-label="API 接入教程目录">
+      <div className={styles.systemNavHead}>
+        <h2>API 接入教程</h2>
+        <span>{INTEGRATION_MENU_GROUPS.reduce((sum, g) => sum + g.items.length, 0)}</span>
+      </div>
+
+      <div className={styles.groupList}>
+        {INTEGRATION_MENU_GROUPS.map((group) => {
+          const isOpen = openGroups.has(group.key);
+          const hasActiveChild = group.items.some((item) => item.href === normalizedPath);
+          return (
+            <div key={group.key} className={styles.group}>
+              <button
+                type="button"
+                className={clsx(styles.groupToggle, hasActiveChild && styles.groupToggleActive)}
+                aria-expanded={isOpen}
+                onClick={() => toggleGroup(group.key)}>
+                {isOpen ? <ChevronDown aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
+                <span>{group.title}</span>
+                <small>{group.items.length}</small>
+              </button>
+              {isOpen && (
+                <div className={styles.bookletItems}>
+                  {group.items.map((item) => {
+                    const Icon = integrationItemIcon(item.icon);
+                    const active = item.href === normalizedPath;
+                    return (
+                      <Link
+                        key={item.href}
+                        to={item.href}
+                        className={active ? styles.active : undefined}
+                        aria-current={active ? 'page' : undefined}
+                        onClick={onNavigate}>
+                        <Icon aria-hidden="true" />
+                        <span>{item.shortLabel}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 function AnchorSectionNav({
   title,
@@ -784,29 +865,25 @@ function AnchorSectionNav({
   }
 
   return (
-    <>
-      <section className={clsx(styles.navGroup, styles.sectionDivider)} aria-label={title}>
-        <h2>{title}</h2>
-        <div>
-          {sections.map(({id, label, icon: Icon}) => {
-            const active = activeId === id;
-            return (
-              <a
-                key={id}
-                href={`#${id}`}
-                className={active ? styles.active : undefined}
-                aria-current={active ? 'location' : undefined}
-                onClick={(event) => handleJump(event, id)}>
-                <Icon aria-hidden="true" />
-                <span>{label}</span>
-              </a>
-            );
-          })}
-        </div>
-      </section>
-      <ContextNav title="公开免费指南" items={GUIDE_SWITCH_NAV} divider onNavigate={onNavigate} />
-      <ContextNav title="更多入口" items={GUIDE_MORE_NAV} onNavigate={onNavigate} />
-    </>
+    <section className={styles.navGroup} aria-label={title}>
+      <h2>{title}</h2>
+      <div>
+        {sections.map(({id, label, icon: Icon}) => {
+          const active = activeId === id;
+          return (
+            <a
+              key={id}
+              href={`#${id}`}
+              className={active ? styles.active : undefined}
+              aria-current={active ? 'location' : undefined}
+              onClick={(event) => handleJump(event, id)}>
+              <Icon aria-hidden="true" />
+              <span>{label}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
@@ -817,58 +894,150 @@ function ResourcesNav({
   search: string;
   onNavigate?: () => void;
 }): ReactNode {
+  const {siteConfig} = useDocusaurusContext();
+  const skillsApiUrl = typeof siteConfig.customFields?.skillsApiUrl === 'string' ? siteConfig.customFields.skillsApiUrl : '';
   const params = new URLSearchParams(search || '');
   const activeCategory = params.get('category') === 'skills' ? 'skills' : 'modeling';
   const activeSubcategory = params.get('subcategory') || '';
 
-  return (
-    <>
-      <section className={clsx(styles.navGroup, styles.sectionDivider)} aria-label="资源导航">
-        <h2>资源导航</h2>
-        <div>
-          {resourceCategories.map((item) => {
-            const Icon = item.id === 'modeling' ? CodeXml : Puzzle;
-            const active = activeCategory === item.id;
-            return (
-              <Link
-                key={item.id}
-                to={`/resources/?category=${item.id}`}
-                className={active ? styles.active : undefined}
-                aria-current={active ? 'page' : undefined}
-                onClick={onNavigate}>
-                <Icon aria-hidden="true" />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+  const [openGroups, setOpenGroups] = useState<Set<string>>(() => new Set([activeCategory]));
+  const [skillCategories, setSkillCategories] = useState<SkillCategory[]>(() => getCachedSkillCategories());
+  const [skillsLoading, setSkillsLoading] = useState(false);
 
-      {activeCategory === 'modeling' && (
-        <section className={styles.navGroup} aria-label="Codex 案例场景">
-          <h2>案例场景</h2>
-          <div>
-            <Link
-              to="/resources/?category=modeling"
-              className={!activeSubcategory ? styles.active : undefined}
-              onClick={onNavigate}>
-              <LayoutGrid aria-hidden="true" />
-              <span>全部场景</span>
-            </Link>
-            {modelingSubcategories.map((sub) => (
+  useEffect(() => {
+    setOpenGroups((prev) => {
+      if (prev.has(activeCategory)) return prev;
+      const next = new Set(prev);
+      next.add(activeCategory);
+      return next;
+    });
+  }, [activeCategory]);
+
+  useEffect(() => {
+    const unsubscribe = subscribeSkillCategories((next) => {
+      setSkillCategories(next);
+    });
+    return unsubscribe;
+  }, []);
+
+  const shouldLoadSkills = openGroups.has('skills') || activeCategory === 'skills';
+
+  useEffect(() => {
+    if (!shouldLoadSkills || !skillsApiUrl || skillCategories.length > 0) return undefined;
+    let mounted = true;
+    setSkillsLoading(true);
+    void loadSkillCategories(skillsApiUrl)
+      .then((list) => {
+        if (mounted && list.length > 0) setSkillCategories(list);
+      })
+      .finally(() => {
+        if (mounted) setSkillsLoading(false);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [shouldLoadSkills, skillCategories.length, skillsApiUrl]);
+
+  const toggleGroup = (key: string) => {
+    setOpenGroups((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
+
+  return (
+    <section className={styles.systemNav} aria-label="资源导航">
+      <div className={styles.systemNavHead}>
+        <h2>资源导航</h2>
+        <span>{resourceCategories.length}</span>
+      </div>
+
+      <div className={styles.groupList}>
+        <div className={styles.group}>
+          <button
+            type="button"
+            className={clsx(styles.groupToggle, activeCategory === 'modeling' && styles.groupToggleActive)}
+            aria-expanded={openGroups.has('modeling')}
+            onClick={() => toggleGroup('modeling')}>
+            {openGroups.has('modeling') ? <ChevronDown aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
+            <CodeXml aria-hidden="true" />
+            <span>AI 实战案例</span>
+            <small>{modelingSubcategories.length}</small>
+          </button>
+          {openGroups.has('modeling') && (
+            <div className={styles.bookletItems}>
               <Link
-                key={sub}
-                to={`/resources/?category=modeling&subcategory=${encodeURIComponent(sub)}`}
-                className={activeSubcategory === sub ? styles.active : undefined}
+                to="/resources/?category=modeling"
+                className={activeCategory === 'modeling' && !activeSubcategory ? styles.active : undefined}
+                aria-current={activeCategory === 'modeling' && !activeSubcategory ? 'page' : undefined}
                 onClick={onNavigate}>
-                <Boxes aria-hidden="true" />
-                <span>{sub}</span>
+                <LayoutGrid aria-hidden="true" />
+                <span>全部案例</span>
               </Link>
-            ))}
-          </div>
-        </section>
-      )}
-    </>
+              {modelingSubcategories.map((sub) => {
+                const active = activeCategory === 'modeling' && activeSubcategory === sub;
+                return (
+                  <Link
+                    key={sub}
+                    to={`/resources/?category=modeling&subcategory=${encodeURIComponent(sub)}`}
+                    className={active ? styles.active : undefined}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={onNavigate}>
+                    <Boxes aria-hidden="true" />
+                    <span>{sub}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <div className={styles.group}>
+          <button
+            type="button"
+            className={clsx(styles.groupToggle, activeCategory === 'skills' && styles.groupToggleActive)}
+            aria-expanded={openGroups.has('skills')}
+            onClick={() => toggleGroup('skills')}>
+            {openGroups.has('skills') ? <ChevronDown aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
+            <Puzzle aria-hidden="true" />
+            <span>精选办公与效率技能</span>
+            {skillCategories.length > 0 && <small>{skillCategories.length}</small>}
+          </button>
+          {openGroups.has('skills') && (
+            <div className={styles.bookletItems}>
+              <Link
+                to="/resources/?category=skills"
+                className={activeCategory === 'skills' && !activeSubcategory ? styles.active : undefined}
+                aria-current={activeCategory === 'skills' && !activeSubcategory ? 'page' : undefined}
+                onClick={onNavigate}>
+                <LayoutGrid aria-hidden="true" />
+                <span>全部技能</span>
+              </Link>
+              {skillsLoading && skillCategories.length === 0 && (
+                <p className={styles.emptyText}>正在加载技能分类…</p>
+              )}
+              {skillCategories.map((cat) => {
+                const active = activeCategory === 'skills' && activeSubcategory === cat.category_key;
+                return (
+                  <Link
+                    key={cat.category_key}
+                    to={`/resources/?category=skills&subcategory=${encodeURIComponent(cat.category_key)}`}
+                    className={active ? styles.active : undefined}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={onNavigate}>
+                    <Sparkles aria-hidden="true" />
+                    <span>{cat.category_name}</span>
+                    <small>{cat.count}</small>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -909,9 +1078,9 @@ const DRAWER_META: Record<DrawerKind, {btn: string; title: string; desc: string}
     desc: '切换永久会员、会员中心与个人资料',
   },
   integration: {
-    btn: '指南目录',
-    title: 'API 接入指南',
-    desc: '快速跳转客户端配置步骤与排错',
+    btn: '教程目录',
+    title: 'API 接入教程',
+    desc: '按步骤完成 ChatGPT 桌面端与 CC Switch 接入',
   },
   'bot-map': {
     btn: '选型目录',
@@ -974,7 +1143,7 @@ function SidebarContent({
     );
   }
   if (kind === 'integration') {
-    return <AnchorSectionNav title="本页接入步骤" sections={INTEGRATION_SECTIONS} onNavigate={onNavigate} />;
+    return <IntegrationNav pathname={pathname} onNavigate={onNavigate} />;
   }
   if (kind === 'bot-map') {
     return <AnchorSectionNav title="选型地图导航" sections={BOT_MAP_SECTIONS} onNavigate={onNavigate} />;
@@ -1095,14 +1264,15 @@ export default function AppShell({
 }): ReactNode {
   const location = useLocation();
   const pathname = location.pathname;
-  const {items: workshops, status: workshopsStatus, retry: reloadWorkshops} = usePublicWorkshops();
 
+  const isHomePage = pathname === '/';
   const isWorkshopCatalog = pathname === '/workshop' || pathname === '/workshop/';
   const isWorkshopArea =
     isWorkshopCatalog ||
     pathname.startsWith('/workshop/tasks') ||
     pathname.startsWith('/workshop/results') ||
     pathname.startsWith('/docs/workshops/');
+  const {items: workshops, status: workshopsStatus, retry: reloadWorkshops} = usePublicWorkshops(isWorkshopArea);
   const isResourcesArea = pathname.startsWith('/resources');
   const isMembershipArea =
     pathname.startsWith('/membership') ||
@@ -1112,7 +1282,7 @@ export default function AppShell({
   const isIntegrationArea = isIntegrationPath(pathname);
   const isBotMapArea = isBotMapPath(pathname);
   const isAuthArea = /^\/(login|qrcode|terms|privacy|refund)(\/|$)/.test(pathname);
-  const hideSidebar = isAuthArea;
+  const hideSidebar = isHomePage || isAuthArea;
 
   const sidebarKind: DrawerKind | null = hideSidebar
     ? null

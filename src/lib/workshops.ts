@@ -839,7 +839,7 @@ function fetchWorkshopsCached(apiBase: string, force = false): Promise<Workshop[
   return workshopsInFlight;
 }
 
-export function usePublicWorkshops(): WorkshopState {
+export function usePublicWorkshops(enabled = true): WorkshopState {
   const {apiBase} = useWorkshopApi();
   const hasWarmCache = Boolean(cachedWorkshopsList && cachedWorkshopsUrl === apiBase && Date.now() - cachedWorkshopsAt < WORKSHOPS_CACHE_TTL_MS);
   const [state, setState] = useState<WorkshopLoadState>({
@@ -848,6 +848,7 @@ export function usePublicWorkshops(): WorkshopState {
   });
   const [reloadKey, setReloadKey] = useState(0);
   useEffect(() => {
+    if (!enabled) return undefined;
     let mounted = true;
     const force = reloadKey > 0;
     fetchWorkshopsCached(apiBase, force)
@@ -865,7 +866,7 @@ export function usePublicWorkshops(): WorkshopState {
     return () => {
       mounted = false;
     };
-  }, [apiBase, reloadKey]);
+  }, [apiBase, enabled, reloadKey]);
   return {...state, retry: () => setReloadKey((value) => value + 1)};
 }
 

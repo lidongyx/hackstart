@@ -1,5 +1,62 @@
 export type ResourceCategory = 'modeling' | 'skills' | 'image' | 'video' | 'official' | 'integration';
 
+export type SkillCategory = {
+  category_key: string;
+  category_name: string;
+  count: number;
+};
+
+let cachedSkillCategories: SkillCategory[] = [];
+let cachedSkillCategoriesUrl = '';
+let skillCategoriesInFlight: Promise<SkillCategory[]> | null = null;
+const skillCategoryListeners = new Set<(categories: SkillCategory[]) => void>();
+
+export function getCachedSkillCategories(): SkillCategory[] {
+  return cachedSkillCategories;
+}
+
+export function publishSkillCategories(next: SkillCategory[], apiUrl?: string): void {
+  if (!Array.isArray(next) || next.length === 0) return;
+  cachedSkillCategories = next;
+  if (apiUrl) cachedSkillCategoriesUrl = apiUrl;
+  skillCategoryListeners.forEach((listener) => listener(cachedSkillCategories));
+}
+
+export function subscribeSkillCategories(listener: (categories: SkillCategory[]) => void): () => void {
+  skillCategoryListeners.add(listener);
+  return () => {
+    skillCategoryListeners.delete(listener);
+  };
+}
+
+export async function loadSkillCategories(apiUrl: string): Promise<SkillCategory[]> {
+  if (!apiUrl) return cachedSkillCategories;
+  if (cachedSkillCategories.length > 0 && cachedSkillCategoriesUrl === apiUrl) {
+    return cachedSkillCategories;
+  }
+  if (!skillCategoriesInFlight || cachedSkillCategoriesUrl !== apiUrl) {
+    cachedSkillCategoriesUrl = apiUrl;
+    const url = new URL(apiUrl, typeof window !== 'undefined' ? window.location.origin : 'https://i.hackstart.org');
+    url.searchParams.set('page', '1');
+    url.searchParams.set('page_size', '1');
+    skillCategoriesInFlight = fetch(url.toString(), {headers: {Accept: 'application/json'}})
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload: {categories?: SkillCategory[]; data?: {categories?: SkillCategory[]}} | null) => {
+        const body = payload && 'data' in payload && payload.data ? payload.data : payload;
+        const list = Array.isArray(body?.categories) ? body.categories : [];
+        if (list.length > 0) {
+          publishSkillCategories(list, apiUrl);
+        }
+        return cachedSkillCategories;
+      })
+      .catch(() => cachedSkillCategories)
+      .finally(() => {
+        skillCategoriesInFlight = null;
+      });
+  }
+  return skillCategoriesInFlight;
+}
+
 export type Resource = {
   id: string | number;
   slug?: string;

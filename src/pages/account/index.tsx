@@ -79,7 +79,7 @@ function Overview() {
     {memberCourses.length === 0 && <p className={styles.notice}>暂无已上架的会员课程。</p>}
     <div style={{display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '14px'}}>
       <Link className={styles.secondary} to="/book/">全部系列小册 <ArrowUpRight size={15} /></Link>
-      <Link className={styles.secondary} to="/docs/integration/intro/">API 接入教程 <ArrowUpRight size={15} /></Link>
+      <Link className={styles.secondary} to="/integration/">API 接入教程 <ArrowUpRight size={15} /></Link>
       <Link className={styles.secondary} to="/qrcode">技术交流群 <ArrowUpRight size={15} /></Link>
     </div>
     <section className={styles.history}><h2 className={styles.sectionTitle}>学习历史</h2>{historyLoading ? <p className={styles.notice}>正在读取学习记录…</p> : history.length === 0 ? <p className={styles.notice}>还没有学习记录，打开课程章节后会自动记录。</p> : <div className={styles.historyList}>{history.slice(0, 12).map((item) => <Link className={styles.historyItem} key={`${item.path}-${item.visited_at}`} to={item.path}><span><strong>{item.title || '课程章节'}</strong><small>{new Date(item.visited_at).toLocaleString('zh-CN', {hour12: false})}</small></span><ArrowUpRight size={16} /></Link>)}</div>}</section>

@@ -25,8 +25,8 @@ type Props = {
 };
 
 const FREE_TUTORIAL_LINKS = [
-  {label: '2026 职场 AI 选型地图（免费）', href: '/docs/bot-map/intro/', icon: Compass},
-  {label: '零技术 API 配置指南（免费）', href: '/docs/integration/intro/', icon: Cable},
+  {label: '2026 职场 AI 选型地图', href: '/docs/bot-map/intro/', icon: Compass},
+  {label: 'API 接入教程', href: '/integration/', icon: Cable},
 ];
 
 function categoryKey(course: HackstartCourse): CategoryKey {

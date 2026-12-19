@@ -53,7 +53,6 @@ export const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
     href: '/book/',
     icon: BookOpen,
     isActive: (path) =>
-      path === '/' ||
       path === '/book' ||
       path === '/book/' ||
       (path.startsWith('/docs/') &&
@@ -69,7 +68,7 @@ export const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
   },
   {
     label: '接入教程',
-    href: '/docs/integration/intro/',
+    href: '/integration/',
     icon: Cable,
     isActive: isIntegrationPath,
   },
@@ -195,9 +194,16 @@ export function WorkspaceAccountMenu(): ReactNode {
   const [accountOpen, setAccountOpen] = useState(false);
   const accountRef = useRef<HTMLDivElement | null>(null);
 
+  const isPublicIntegration = isIntegrationPath(pathname);
+
   useEffect(() => {
     let mounted = true;
     const initial = getStoredSub2ApiUser();
+    if (isPublicIntegration) {
+      setUser(initial);
+      setAuthReady(true);
+      return undefined;
+    }
     if (initial) {
       setUser(initial);
       setAuthReady(true);
@@ -222,7 +228,7 @@ export function WorkspaceAccountMenu(): ReactNode {
       mounted = false;
       unsubscribe();
     };
-  }, []);
+  }, [isPublicIntegration]);
 
   useEffect(() => {
     setAccountOpen(false);

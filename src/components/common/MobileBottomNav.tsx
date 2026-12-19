@@ -69,6 +69,7 @@ function isTabActive(normalizedPath: string, id: TabId): boolean {
       normalizedPath === '/book' ||
       normalizedPath === '/bot-map' ||
       normalizedPath === '/integration' ||
+      normalizedPath.startsWith('/integration/') ||
       (normalizedPath.startsWith('/docs/') && !normalizedPath.startsWith('/docs/workshops'))
     );
   }
@@ -183,7 +184,7 @@ export default function MobileBottomNav(): ReactNode {
 
   function handleSectionJump(sectionId: string) {
     closeMenu();
-    if (typeof document !== 'undefined' && (normalizedPath === '/' || normalizedPath === '/book')) {
+    if (typeof document !== 'undefined' && normalizedPath === '/book') {
       window.setTimeout(() => {
         const target = document.getElementById(sectionId);
         if (target) {
@@ -401,9 +402,9 @@ export default function MobileBottomNav(): ReactNode {
                       <Compass aria-hidden="true" />
                       <span>2026 选型地图</span>
                     </Link>
-                    <Link className={styles.quickGuidePill} to="/docs/integration/intro/" onClick={closeMenu}>
+                    <Link className={styles.quickGuidePill} to="/integration/" onClick={closeMenu}>
                       <Cable aria-hidden="true" />
-                      <span>API 配置指南</span>
+                      <span>API 接入教程</span>
                     </Link>
                   </div>
                 </div>

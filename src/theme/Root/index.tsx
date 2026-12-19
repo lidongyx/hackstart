@@ -19,21 +19,22 @@ export default function Root({children}: Props): ReactNode {
   const hackadminBase = String(siteConfig.customFields?.hackadminApiBaseUrl || '');
   const isPublicIntegrationPage =
     pathname.startsWith('/docs/integration') || pathname === '/integration' || pathname.startsWith('/integration/');
-  configureSub2ApiAuth(
-    String(siteConfig.customFields?.authApiUrl || ''),
-    String(siteConfig.customFields?.sub2ApiBaseUrl || ''),
-    hackadminBase,
-  );
-  configureHackstartTelemetry(hackadminBase);
   if (!isPublicIntegrationPage) {
+    configureSub2ApiAuth(
+      String(siteConfig.customFields?.authApiUrl || ''),
+      String(siteConfig.customFields?.sub2ApiBaseUrl || ''),
+      hackadminBase,
+    );
     configureMemberApi(hackadminBase, String(siteConfig.customFields?.sub2ApiBaseUrl || ''));
+    consumeAuthTokenFromFragment();
   }
-  consumeAuthTokenFromFragment();
+  configureHackstartTelemetry(hackadminBase);
 
   useEffect(() => {
+    if (isPublicIntegrationPage) return;
     captureAttributionFromLocation();
     trackHackstartEvent('pageview', {path: `${pathname}${search}`});
-  }, [pathname, search]);
+  }, [isPublicIntegrationPage, pathname, search]);
 
   return <><LearningProgressTracker />{children}</>;
 }
