@@ -598,10 +598,28 @@ function ContextNav({
 
 const COMMUNITY_NAV: readonly ContextNavItem[] = [
   {
-    label: '社区讨论',
+    label: '全部动态',
     href: '/community/',
     icon: UsersRound,
-    isActive: (pathname) => pathname === '/community' || pathname === '/community/' || pathname.startsWith('/community/post'),
+    isActive: (pathname, search) => (pathname === '/community' || pathname === '/community/') && !new URLSearchParams(search).get('kind'),
+  },
+  {
+    label: 'Workshop 打卡',
+    href: '/community/?kind=checkin',
+    icon: ClipboardCheck,
+    isActive: (pathname, search) => (pathname === '/community' || pathname === '/community/') && new URLSearchParams(search).get('kind') === 'checkin',
+  },
+  {
+    label: '小册评论',
+    href: '/community/?kind=comment',
+    icon: BookOpen,
+    isActive: (pathname, search) => (pathname === '/community' || pathname === '/community/') && new URLSearchParams(search).get('kind') === 'comment',
+  },
+  {
+    label: '通知与文章',
+    href: '/community/?kind=official',
+    icon: Sparkles,
+    isActive: (pathname, search) => (pathname === '/community' || pathname === '/community/') && new URLSearchParams(search).get('kind') === 'official',
   },
   {
     label: '我的帖子',

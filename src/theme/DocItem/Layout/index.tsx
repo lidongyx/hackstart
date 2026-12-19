@@ -20,6 +20,7 @@ import type {Props} from '@theme/DocItem/Layout';
 import {TOTAL_BOOK_COUNT, TOTAL_CHAPTER_COUNT} from '@site/src/lib/bookCatalog';
 import {docLibrarySections, getDocLibrarySection, isDocLibraryIntro} from '@site/src/lib/docLibrary';
 import {OPEN_CHAPTER_DRAWER_EVENT} from '@site/src/components/AppShell';
+import ContentComments from '@site/src/components/comments/ContentComments';
 import CourseAccessGate from '@site/src/components/docs/CourseAccessGate';
 import {useHackstartCoursesState} from '@site/src/lib/courses';
 import {TOTAL_WORKSHOP_COUNT} from '@site/src/lib/workshops';
@@ -237,6 +238,14 @@ export default function DocItemLayout({children}: Props): ReactNode {
                   </div>
                 </div>
               )}
+              <ContentComments
+                targetType="booklet_chapter"
+                targetKey={metadata.permalink}
+                bookletCode={section}
+                bookletTitle={config.label}
+                targetTitle={metadata.title}
+                targetUrl={metadata.permalink}
+              />
               <DocItemFooter />
             </article>
             <DocItemPaginator />
