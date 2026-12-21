@@ -1046,3 +1046,61 @@
     flex-direction: column;
   }
 }
+
+.contactBox {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--hs-line);
+  border-radius: var(--hs-radius-sm);
+  background: var(--hs-surface);
+}
+
+.contactHint {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--hs-muted);
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.contactField {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--hs-text);
+}
+
+.contactField em {
+  font-style: normal;
+  color: #dc2626;
+}
+
+.contactField input {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--hs-line-strong);
+  border-radius: 7px;
+  background: var(--hs-surface-strong);
+  color: var(--hs-text);
+  font-size: 13px;
+  outline: none;
+}
+
+.contactField input:focus {
+  border-color: var(--hs-primary);
+  box-shadow: 0 0 0 3px var(--hs-primary-ring);
+}
+
+@media (max-width: 640px) {
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+}

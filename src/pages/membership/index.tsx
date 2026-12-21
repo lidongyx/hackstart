@@ -64,6 +64,7 @@ type OfferInfo = {
 type MembershipResponse = {
   product: OfferInfo;
   membership: Membership;
+  contact?: {wechat?: string; phone?: string};
   orders: Order[];
   pending_order?: Order | null;
   provider_enabled: boolean;
@@ -109,6 +110,8 @@ export default function MembershipPage(): ReactNode {
   const [payment, setPayment] = useState<PaymentResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [agreedTerms, setAgreedTerms] = useState(false);
+  const [contactWechat, setContactWechat] = useState('');
+  const [contactPhone, setContactPhone] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -126,6 +129,7 @@ export default function MembershipPage(): ReactNode {
   const pollTimer = useRef<number | undefined>(undefined);
   const paymentRef = useRef<HTMLElement | null>(null);
   const offerRef = useRef<HTMLElement | null>(null);
+  const wechatInputRef = useRef<HTMLInputElement | null>(null);
   const redeemRef = useRef<HTMLElement | null>(null);
 
   const loadOffer = useCallback(async () => {
@@ -161,6 +165,12 @@ export default function MembershipPage(): ReactNode {
       if (!response.ok) throw new Error('无法读取会员状态');
       const result = await response.json() as MembershipResponse;
       setData(result);
+      if (result.contact?.wechat) {
+        setContactWechat((prev) => prev || result.contact?.wechat || '');
+      }
+      if (result.contact?.phone) {
+        setContactPhone((prev) => prev || result.contact?.phone || '');
+      }
       if (result.product?.amount_cents > 0) {
         setOffer((prev) => ({
           ...prev,
@@ -288,6 +298,23 @@ export default function MembershipPage(): ReactNode {
   }
 
   async function createOrder(fromHero = false) {
+    const wechat = contactWechat.trim();
+    const phone = contactPhone.trim();
+    if (!wechat || wechat.length < 2) {
+      setError('请先填写你的微信号（用于开通后邀请进入学员群与答疑联系）。');
+      if (fromHero) {
+        offerRef.current?.scrollIntoView({behavior: 'smooth', block: 'center'});
+        window.setTimeout(() => wechatInputRef.current?.focus(), 350);
+      }
+      return;
+    }
+    if (!/^\+?[\d\s\-()]{7,20}$/.test(phone) || phone.replace(/\D/g, '').length < 7) {
+      setError('请填写有效的联系电话（11 位手机号或带国际区号的号码）。');
+      if (fromHero) {
+        offerRef.current?.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }
+      return;
+    }
     if (!agreedTerms) {
       setError('请先勾选并同意《用户服务协议》《隐私政策》及《退款与发票说明》。');
       if (fromHero) {
@@ -307,6 +334,8 @@ export default function MembershipPage(): ReactNode {
           source_page: buildAttributedSourcePage(currentPath),
           pathname: currentPath,
           from: returnChapter,
+          contact_wechat: wechat,
+          contact_phone: phone,
         }),
       });
       const body = await response.json().catch(() => ({})) as PaymentResponse & {
@@ -605,6 +634,44 @@ export default function MembershipPage(): ReactNode {
                   )}
                   {!data.membership.active && !pendingOrder && (
                     <>
+                      <div className={styles.contactBox}>
+                        <p className={styles.contactHint}>开通前请填写联系方式（必填，用于邀请进群与会员服务）</p>
+                        <div className={styles.contactGrid}>
+                          <label className={styles.contactField}>
+                            <span>微信号 <em>*</em></span>
+                            <input
+                              ref={wechatInputRef}
+                              type="text"
+                              value={contactWechat}
+                              onChange={(event) => {
+                                setContactWechat(event.target.value);
+                                if (error) setError('');
+                              }}
+                              placeholder="请输入你的微信号"
+                              maxLength={64}
+                              autoComplete="off"
+                              disabled={submitting}
+                              required
+                            />
+                          </label>
+                          <label className={styles.contactField}>
+                            <span>联系电话 <em>*</em></span>
+                            <input
+                              type="tel"
+                              value={contactPhone}
+                              onChange={(event) => {
+                                setContactPhone(event.target.value);
+                                if (error) setError('');
+                              }}
+                              placeholder="请输入 11 位手机号"
+                              maxLength={32}
+                              autoComplete="tel"
+                              disabled={submitting}
+                              required
+                            />
+                          </label>
+                        </div>
+                      </div>
                       <label className={styles.termsConsent}>
                         <input
                           type="checkbox"
