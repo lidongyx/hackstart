@@ -288,42 +288,6 @@
   transition: width 0.3s var(--hs-ease);
 }
 
-.groupJumpBar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 24px;
-}
-
-.groupJumpChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 31px;
-  padding: 0 11px;
-  border: 1px solid var(--hs-line);
-  border-radius: 999px;
-  background: var(--hs-surface-strong);
-  color: var(--hs-text-secondary);
-  font-size: 12.5px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: border-color 0.15s var(--hs-ease), color 0.15s var(--hs-ease), background-color 0.15s var(--hs-ease);
-}
-
-.groupJumpChip:hover {
-  border-color: var(--hs-primary-ring);
-  background: var(--hs-primary-soft);
-  color: var(--hs-primary);
-  text-decoration: none;
-}
-
-.groupJumpChip small {
-  color: var(--hs-muted);
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-}
-
 .groups {
   display: flex;
   flex-direction: column;

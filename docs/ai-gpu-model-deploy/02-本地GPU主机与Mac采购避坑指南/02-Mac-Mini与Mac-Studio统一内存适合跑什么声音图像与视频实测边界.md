@@ -1,11 +1,11 @@
 ---
-title: "Mac Mini 与 Mac Studio 统一内存适合跑什么？声音、图像与视频实测边界"
+title: "Mac 统一内存实测边界"
 description: "拆解 Mac Mini M4 Pro 与 Mac Studio M4 Max/Ultra 统一内存的真实 AI 算力边界：讲清声音、图像与视频实测表现，避免花 3 万买 Mac 硬扛视频渲染。"
 displayed_sidebar: ai-gpu-model-deploySidebar
 sidebar_position: 2
 ---
 
-# Mac Mini 与 Mac Studio 统一内存适合跑什么？声音、图像与视频实测边界
+# Mac 统一内存实测边界
 
 很多做设计、剪辑和自媒体的朋友本身就是苹果生态忠实用户。一看到苹果官网写着“Mac Studio M4 Max 支持 128GB 统一内存，M4 Ultra 高达 192GB 甚至更高”，眼睛瞬间就亮了：“一块 RTX 4090 才 24GB 显存，Mac Studio 统一内存整整 128GB，岂不是吊打英伟达显卡，跑 Flux 出图和 Wan 开源视频直接起飞？”
 
@@ -27,9 +27,9 @@ flowchart LR
     F --> G["黄金解：Mac 安静剪辑配音 + 云端按小时租 4090 跑视频"]
 ```
 
-## 2026 Mac Mini 与 Mac Studio 音图视频实测边界表
+## Mac Mini 与 Mac Studio 音图视频实测边界表
 
-为了让你心里有底，下面按 2026 年主流在售的苹果桌面机型（统一内存需留出约 20%~25% 给 macOS 系统本身）做一份真实场景实测横评：
+为了让你心里有底，下面按当前主流在售的苹果桌面机型（统一内存需留出约 20%~25% 给 macOS 系统本身）做一份真实场景实测横评：
 
 | 机型与推荐内存档位 | 音频任务（Whisper / CosyVoice / 剪辑） | 图像任务（Flux FP8 / MLX / Draw Things） | 视频任务（Wan 2.1 / 2.2 开源生成） | 整机静音与功耗表现 | 最值得购买的人群定位 |
 | --- | --- | --- | --- | --- | --- |

@@ -230,17 +230,6 @@ export default function DocLibraryIndex({section}: {section: DocLibrarySection})
         </div>
       )}
 
-      {!filter && groupedItems.length >= 3 && (
-        <nav className={styles.groupJumpBar} aria-label="快速跳转章节分组">
-          {groupedItems.map(([group, groupItems], idx) => (
-            <a key={group} href={`#group-${idx + 1}`} className={styles.groupJumpChip}>
-              <span>{group}</span>
-              <small>{groupItems.length}</small>
-            </a>
-          ))}
-        </nav>
-      )}
-
       <section className={styles.groups} aria-live="polite">
         {groupedItems.map(([group, groupItems], idx) => (
           <section className={styles.group} id={`group-${idx + 1}`} key={group}>

@@ -4,7 +4,7 @@ sidebar_position: 2
 description: 详解原生可编辑路线的 3 种最佳落地方式（WPS AI、PowerPoint Copilot、PPT Skill），以及如何把单位/学校自带的 .pptx 母版安全喂给 AI。
 ---
 
-# 原生可编辑路线：WPS AI、Copilot 与母版套用实战
+# 原生可编辑与母版套用实战
 
 在所有“把 AI PPT 做成可编辑版”的方案中，**原生构建路线**是返工最少、最让领导和教研组放心的方案——因为它从诞生的第一秒开始，就是用 PowerPoint 的原生语言（文本框、原生形状、原生表格、原生图表、原生幻灯片母版）搭出来的。
 
@@ -61,7 +61,7 @@ description: 详解原生可编辑路线的 3 种最佳落地方式（WPS AI、P
 
 ```text
 请先查看当前文件夹里的 `company-template.pptx`，分析它有哪些常用内页版式。
-然后严格保留它的 Logo、页脚、主题色和字体规范，基于 `outline.md` 里的内容，生成一份新的原生可编辑 PPT，保存为 `2026-Q2-report.pptx`。
+然后严格保留它的 Logo、页脚、主题色和字体规范，基于 `outline.md` 里的内容，生成一份新的原生可编辑 PPT，保存为 `Q2-report.pptx`。
 
 要求：
 1. 优先复用模板里最合适的内页版式，不要破坏原有品牌视觉。

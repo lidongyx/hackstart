@@ -1,5 +1,5 @@
 {
-  "label": "第 5 部分：封装私有 API、OOM 急救与远程调用算力闭环",
+  "label": "第 5 部分：私有 API 与远程算力",
   "position": 5,
   "collapsible": true,
   "collapsed": false

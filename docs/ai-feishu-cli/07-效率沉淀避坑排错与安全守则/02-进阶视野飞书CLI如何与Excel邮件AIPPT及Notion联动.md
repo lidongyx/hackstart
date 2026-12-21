@@ -4,7 +4,7 @@ sidebar_position: 2
 description: 打开“一份数据、多处复用”的个人办公操作系统全局视野，看看飞书 CLI 如何与 Excel、邮件、AI 做 PPT、Markdown 知识库及其他办公软件无缝串联。
 ---
 
-# 进阶视野：飞书 CLI 如何与 Excel、邮件、AI PPT 及 Notion 联动
+# 飞书 CLI 跨工具联动视野
 
 做到这里，你已经把飞书内部的多维表格、电子表格、云文档、日历、任务、妙记、消息通知和线上 HTML 网页全部玩转了。
 

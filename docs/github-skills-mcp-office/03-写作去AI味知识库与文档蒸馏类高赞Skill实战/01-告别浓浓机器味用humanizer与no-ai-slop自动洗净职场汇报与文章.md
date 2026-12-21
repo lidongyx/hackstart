@@ -1,11 +1,11 @@
 ---
-title: "告别浓浓机器味：用 humanizer 与 no-ai-slop 自动洗净职场汇报与文章"
+title: "自动去 AI 味洗净职场文章"
 description: "拆解职场公文、周报与公众号最容易暴露“AI 生成感”的 7 类套话特征，手把手落地 GitHub 高赞去 AI 味双雄 blader/humanizer 与 petergyang/no-ai-slop，并结合中文语境定稿。"
 displayed_sidebar: github-skills-mcp-officeSidebar
 sidebar_position: 1
 ---
 
-# 告别浓浓机器味：用 humanizer 与 no-ai-slop 自动洗净职场汇报与文章
+# 自动去 AI 味洗净职场文章
 
 周三下午，品牌经理大刘把 AI 帮忙起草的客户感谢信和季度述职发进了审批群。不到五分钟，总监在微信私聊里委婉地提醒他：“大刘，你这两篇稿子是不是直接拿 AI 跑完没看就交了？满屏都是‘不仅……更……’‘赋能生态’‘综上所述’‘值得注意的是’，读起来像机器人背官话，一点咱们团队自己的温度都没有。”
 

@@ -1,11 +1,11 @@
 ---
-title: "商业图表与一页信息图神器：antvis/mcp-server-chart 与 visual-explainer 落地"
+title: "商业图表与一页信息图神器"
 description: "告别 Excel 丑陋默认图表！手把手配置蚂蚁 AntV 25+ 商业图表 MCP、Infographic 信息图框架与 visual-explainer 高信息密度 HTML 复盘页，10 分钟产出咨询级可视化汇报。"
 displayed_sidebar: github-skills-mcp-officeSidebar
 sidebar_position: 3
 ---
 
-# 商业图表与一页信息图神器：antvis/mcp-server-chart 与 visual-explainer 落地
+# 商业图表与一页信息图神器
 
 做数据分析的小唐最近特别苦恼：每次写完月度经营分析，文字洞察明明写得很透彻，可一插进 Excel 默认生成的柱状图和饼图，整份报告的档次瞬间掉了一大截——荧光蓝配刺眼橙、横坐标标签全斜着挤成一团、想画张桑基图看用户流转或画张鱼骨图拆客诉原因，翻遍办公软件都找不到现成模板；而每次想把 8 页的复盘长文做成老板爱看的“一页纸高信息密度复盘看板”，找设计师排期又要等上三天。
 

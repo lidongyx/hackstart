@@ -185,7 +185,6 @@ export default function hackstartCoursesManifestPlugin(context: LoadContext): Pl
       const previewCountByCourse: Record<string, number> = {};
       const nextSearchIndex: SearchIndexEntry[] = [
         {t: 'AI 职场办公、Agent 底座、Skill/MCP、指纹浏览器与模型算力实战小册目录', d: '按 6 大能力方向浏览 22 本零技术 AI 实战小册（Agent 底座与 Skill/MCP、Office 与 PDF、视觉音视频与 GPU 算力、工作流与 Bot、电商指纹浏览器与增长、协同管理）', s: '核心入口', p: '/book/', a: 'public'},
-        {t: '2026 职场 AI 工具与 Bot 选型地图', d: '对比 Codex Skydive、Gemini Antigravity、Meta Muse、xAI Grok Bot、Orca/T3 Code、扣子与 OpenClaw，按 6 大场景 30 秒配好黄金工具组合', s: '选型地图', p: '/docs/bot-map/intro/', a: 'public'},
         {t: 'HackStart API 接入总览（ChatGPT 桌面端 + CC Switch + Pro 20x）', d: '四步完成注册 API 站点、下载 ChatGPT 桌面端、配置 CC Switch 与基础使用设置，底层官方 Pro 20x 账号池', s: 'API 接入教程', p: '/integration/', a: 'public'},
         {t: '为什么推荐中转 API（官方 Pro 20x 账号池）', d: '对比官方 Plus / Pro 订阅与 HackStart Pro 20x 中转 API，国内直连按实际 Token 计费', s: 'API 接入教程', p: '/integration/why-relay-api/', a: 'public'},
         {t: '为什么推荐 ChatGPT 桌面端与 CC Switch', d: 'ChatGPT 与 Codex 合并版桌面端对比网页版优势，以及 CC Switch 无损一键配置优势', s: 'API 接入教程', p: '/integration/why-desktop-ccswitch/', a: 'public'},

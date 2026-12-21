@@ -1,11 +1,11 @@
 ---
-title: "别被平台表观 ROI 骗了：用 AI 算清含退货率、佣金、快递与货损的保本投产线"
+title: "算清真实毛利与保本 ROI"
 description: "戳破电商投流中“看平台表观 ROI 赚大钱、月底对账倒贴钱”的致命幻觉，给出精确计入退货率、快递运费险、平台扣点、达人佣金、货损与税点的真实保本 ROI 计算模型与 AI 自动算账模板。"
 displayed_sidebar: ai-ecommerce-adsSidebar
 sidebar_position: 1
 ---
 
-# 别被平台表观 ROI 骗了：用 AI 算清含退货率、佣金、快递与货损的保本投产线
+# 算清真实毛利与保本 ROI
 
 电商圈每天都在上演同一出悲剧：
 

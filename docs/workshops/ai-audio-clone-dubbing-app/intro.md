@@ -1,10 +1,10 @@
 ---
 sidebar_position: 1
-title: 用外部音频 API 打造多语种播客配音与字幕批量生产工具
+title: "做多语种配音字幕工具"
 description: 零手写代码用 Codex 或 Antigravity 封装外部 TTS / ASR 音频 API 与 FFmpeg 响度标准化，将 3 段脱敏脚本批量转为中英自然配音、自动对齐 .srt 字幕与混音成品，并落实音色授权与多音字人工质检。
 ---
 
-# 用外部音频 API 打造多语种播客配音与字幕批量生产工具
+# 做多语种配音字幕工具
 
 这是一个面向播客创作者、跨境短视频运营、课程讲师与企业培训专员的实战 Workshop。把同一份内容做成中文和英文两版音频，还要逐句对字幕、调平忽大忽小的音量、改多音字错读，纯手工剪辑动辄耗掉半天。本次 60 分钟实战**零手写代码**：你会指挥 **Codex** 或 **Antigravity** 封装外部 TTS / ASR 音频 API 与 **FFmpeg** 响度标准化，把 3 段脱敏脚本一键批量生产为中英双语自然配音、精准对齐的 `.srt` 字幕与 `-16 LUFS` 播客标准混音轨。
 
@@ -62,8 +62,8 @@ flowchart LR
     "seg_id": "SEG_02",
     "role": "核心干货",
     "pause_after_sec": 0.8,
-    "zh": "2026 年不少中小团队引入轻量 SaaS 工具后，内容交付效率提升明显，人工返工率降到 3.5% 左右，关键在于先把输入模板定死。",
-    "en": "In 2026, small teams adopting lightweight SaaS tools saw delivery speed climb steadily while manual rework dropped near 3.5 percent, starting with fixed input templates."
+    "zh": "如今不少中小团队引入轻量 SaaS 工具后，内容交付效率提升明显，人工返工率降到 3.5% 左右，关键在于先把输入模板定死。",
+    "en": "Today, small teams adopting lightweight SaaS tools saw delivery speed climb steadily while manual rework dropped near 3.5 percent, starting with fixed input templates."
   },
   {
     "seg_id": "SEG_03",

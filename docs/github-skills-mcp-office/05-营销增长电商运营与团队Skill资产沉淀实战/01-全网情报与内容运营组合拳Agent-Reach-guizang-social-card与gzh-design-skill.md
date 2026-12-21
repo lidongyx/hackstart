@@ -1,11 +1,11 @@
 ---
-title: "全网情报与内容运营组合拳：Agent-Reach、guizang-social-card 与 gzh-design-skill"
+title: "全网情报与自媒体运营组合"
 description: "零代码搭起从全网热点调研到小红书卡片、公众号精美排版与草稿箱直出的内容工厂：实战串联 Agent-Reach、agency-agents-zh、guizang-social-card-skill、gzh-design-skill 与 md2wechat-skill。"
 displayed_sidebar: github-skills-mcp-officeSidebar
 sidebar_position: 1
 ---
 
-# 全网情报与内容运营组合拳：Agent-Reach、guizang-social-card 与 gzh-design-skill
+# 全网情报与自媒体运营组合
 
 一个人撑起公司全平台新媒体的运营小苏，每周最崩溃的不是“写不出字”，而是“一篇好选题要手工折腾六七道排版工序”：先花两小时在各大平台东翻西找热点素材，写完初稿后要专门改口吻适配小红书和公众号，再打开在线排版编辑器一点点调公众号的标题框、引用色块和段间距，接着打开设计软件做 6 张小红书封面与知识卡片，最后复制粘贴进公众号后台还得重新修图片错位——一天 8 小时全耗在了搬运和调样式上。
 

@@ -4,7 +4,7 @@ sidebar_position: 3
 description: "彻底告别“每天手动点运行”！零代码吃透 n8n 两大无人值守触发引擎——Schedule 定时触发器与 Webhook 事件监听，让工作流在早 8 点或收到新订单瞬间自动启动。"
 ---
 
-# 定时触发与 Webhook：让工作流每天早 8 点或收到新订单时自动启动
+# 定时触发与 Webhook
 
 搭完前面几条工作流，你可能已经尝到了 3 倍提效的甜头，但心里还有一丝遗憾：“每次还是得我自己记着点开网页、按一下【运行】按钮。万一哪天早上起晚了、出差在飞机上，或者半夜 11 点来了个大客户填单，工作流不就停摆了吗？”
 
@@ -71,7 +71,7 @@ description: "彻底告别“每天手动点运行”！零代码吃透 n8n 两�
 | --- | --- | --- |
 | **HTTP Method** | `POST` | 外部表单、金数据、商城推送多字段数据 99% 都用 `POST` 传 JSON Body |
 | **Path（路径名）** | `order-intake-v1`（有意义的英文短横线） | 别留默认的乱码 UUID，语义化路径方便后期维护识别 |
-| **Authentication（鉴权）** | `Header Auth`（推荐）或查询参数暗号 | 防止网址泄露后被路人乱发垃圾请求刷爆你的 AI Token！例如要求 Header 必须带 `X-Secret-Token: my2026safe88` |
+| **Authentication（鉴权）** | `Header Auth`（推荐）或查询参数暗号 | 防止网址泄露后被路人乱发垃圾请求刷爆你的 AI Token！例如要求 Header 必须带 `X-Secret-Token: mySafeToken88` |
 | **Respond（响应方式）** | `Immediately`（立刻回 200）或 `Using 'Respond to Webhook' Node` | 外部平台发完 Webhook 通常只等 **3~5 秒**，如果后面要跑 30 秒大模型，**务必选 `Immediately` 立刻先回成功**，让后面 AI 慢慢在后台跑，否则外部平台以为失败会重复推 3 次造成重复订单！ |
 | **Test URL vs Production URL** | 调试时填带 `/webhook-test/` 的网址；**上线必换 `/webhook/` 正式网址！** | 80% 的新手上线失灵，都是忘了把表单后台里的 `-test` 删掉 |
 
@@ -81,13 +81,13 @@ description: "彻底告别“每天手动点运行”！零代码吃透 n8n 两�
 
 ```json
 {
-  "order_id": "ORD-20260418-0921",
+  "order_id": "ORD-20XX0418-0921",
   "buyer_name": "陈静",
   "phone_masked": "139****5612",
   "product_name": "轻奢实木餐桌1.6米岩板款",
   "amount_cny": 3680,
   "buyer_remark": "麻烦周末送货上门包安装，家里电梯长1.8米不知道进不进得去，提前两小时电话联系我！",
-  "created_at": "2026-04-18 22:14:05"
+  "created_at": "20XX-04-18 22:14:05"
 }
 ```
 
@@ -113,8 +113,8 @@ description: "彻底告别“每天手动点运行”！零代码吃透 n8n 两�
 ```bash
 curl -X POST "你的n8n_Test_URL" \
   -H "Content-Type: application/json" \
-  -H "X-Secret-Token: my2026safe88" \
-  -d '{"order_id":"ORD-20260418-0921","buyer_name":"陈静","product_name":"轻奢实木餐桌1.6米岩板款","amount_cny":3680,"buyer_remark":"麻烦周末送货上门包安装，家里电梯长1.8米不知道进不进得去，提前两小时电话联系我！"}'
+  -H "X-Secret-Token: mySafeToken88" \
+  -d '{"order_id":"ORD-20XX0418-0921","buyer_name":"陈静","product_name":"轻奢实木餐桌1.6米岩板款","amount_cny":3680,"buyer_remark":"麻烦周末送货上门包安装，家里电梯长1.8米不知道进不进得去，提前两小时电话联系我！"}'
 ```
 
 ## 5 步手把手：亲手跑通一个“收到新订单 3 秒弹飞书提醒”的 Webhook 流水线
@@ -122,7 +122,7 @@ curl -X POST "你的n8n_Test_URL" \
 1. **新建工作流并先改东八区时区**
    在 n8n 点击右上角 `Create Workflow`，命名为 `order_webhook_alert`。点击右上角菜单 `...` → `Settings` → 将 `Timezone` 设为 `Asia/Shanghai` 后保存（养成一建表就改时区的肌肉记忆）。
 2. **拖入 `Webhook` 触发器并加一把安全锁**
-   添加 `Webhook` 节点，HTTP Method 选 `POST`，Path 填 `order-intake-v1`，Respond 选 **`Immediately`**（先回 200 防重推！）。Authentication 选 `Header Auth`，新建凭据：Name 填 `X-Secret-Token`，Value 填一段你自己的密码如 `my2026safe88`。
+   添加 `Webhook` 节点，HTTP Method 选 `POST`，Path 填 `order-intake-v1`，Respond 选 **`Immediately`**（先回 200 防重推！）。Authentication 选 `Header Auth`，新建凭据：Name 填 `X-Secret-Token`，Value 填一段你自己的密码如 `mySafeToken88`。
 3. **点击监听并按下第一声测试门铃**
    在 Webhook 节点面板切换到 `Test URL`，复制网址，点击橘色按钮 **`Listen for test event`**（此时节点开始转圈等待）。立刻在终端或 Apifox 发送上面的测试订单 POST 请求。不到 1 秒，n8n 右侧面板就会亮起绿色，把整条 JSON 订单数据呈现在 `body` 字段下！
 4. **串接 AI 解析节点与飞书群推送**

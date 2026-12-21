@@ -1,5 +1,5 @@
 ---
-title: "AI Agent 权限配置与必装基础软件实战指南 · 小册信息"
+title: "Agent 权限与装机指南 · 小册信息"
 description: "零基础玩转 Codex、Antigravity 等 AI Agent 的必修底座课：讲透系统权限授权、沙盒安全边界，以及 10 大必装基础软件的一键装机与自检方法，让 AI 真正具备动手能力。"
 sidebar_label: 小册信息
 displayed_sidebar: agent-foundation-setupSidebar
@@ -7,7 +7,7 @@ sidebar_position: 0
 hide_table_of_contents: true
 ---
 
-# AI Agent 权限配置与必装基础软件实战指南
+# Agent 权限与装机指南
 
 这本小册专为**已经装好了 Codex、Gemini Antigravity、Claude Code 等新一代桌面 AI Agent，却发现 AI 一到真正干重活就反复报“权限不足”“命令找不到”“无法导出文档和视频”**的零技术职场人而写。
 

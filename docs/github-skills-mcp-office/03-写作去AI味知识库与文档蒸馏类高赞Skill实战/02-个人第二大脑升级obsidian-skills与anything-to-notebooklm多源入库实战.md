@@ -1,11 +1,11 @@
 ---
-title: "个人第二大脑升级：obsidian-skills 与 anything-to-notebooklm 多源入库实战"
+title: "个人知识库多源入库实战"
 description: "彻底告别收藏夹吃灰！手把手组合 kepano/obsidian-skills、AgriciDaniel/claude-obsidian 与 qiaomu-anything-to-notebooklm，打通微信公众号、网页、PDF 与视频到个人知识库与 NotebookLM 的一键归档链路。"
 displayed_sidebar: github-skills-mcp-officeSidebar
 sidebar_position: 2
 ---
 
-# 个人第二大脑升级：obsidian-skills 与 anything-to-notebooklm 多源入库实战
+# 个人知识库多源入库实战
 
 产品经理老周的微信收藏夹里躺着 800 多篇行业深评，浏览器书签存了 300 多个竞品网页，桌面散落着 60 份“下载即学会”的 PDF 研报和播客链接。每次真要写季度策略汇报、急需找三个月前看过的一组行业数据时，他在五个 App 里翻箱倒柜半小时一无所获，最后只能对着空白文档叹气：“收藏等于没看，存了等于白存。”
 
@@ -58,7 +58,7 @@ flowchart LR
 1. 【沉淀到本地 Obsidian 收件箱】：
    调用 kepano/obsidian-skills 与 AgriciDaniel/claude-obsidian 的规范，在我的笔记库收件箱目录【例如：~/Documents/MyVault/00-AI-Inbox】下，为每份资料生成一篇规范 Markdown 笔记，包含标准 YAML Frontmatter（title / source_url / created / tags / summary）、核心观点提炼、关键数据摘录（标注出处）以及与我笔记库现有主题的双链关联建议。
 2. 【同步专题深读包到 NotebookLM】：
-   调用 joeseesun/qiaomu-anything-to-notebooklm 的流程，将上述资料清洗成干净无广告的源文档，指导或辅助我导入到 NotebookLM 的【例如：2026行业竞品研究】专题笔记本中，并给我 3 个最值得在 NotebookLM 里追问的跨文档对比问题。
+   调用 joeseesun/qiaomu-anything-to-notebooklm 的流程，将上述资料清洗成干净无广告的源文档，指导或辅助我导入到 NotebookLM 的【例如：行业竞品研究】专题笔记本中，并给我 3 个最值得在 NotebookLM 里追问的跨文档对比问题。
 ```
 
 ## 安全审计与人工核验标准

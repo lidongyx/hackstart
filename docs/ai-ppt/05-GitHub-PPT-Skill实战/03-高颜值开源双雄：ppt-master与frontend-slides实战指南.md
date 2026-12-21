@@ -4,7 +4,7 @@ sidebar_position: 3
 description: 深度拆解 GitHub 爆火的三款高颜值 PPT 开源技能——ppt-master（全原生+可编辑公式+配音转视频）、frontend-slides（先看样板选风格动态演示）与 baoyu-skills（中文可视化配图神器）。
 ---
 
-# 高颜值开源双雄：ppt-master 与 frontend-slides 实战指南
+# 高颜值开源 PPT 技能实战
 
 如果说上一章的官方 `pptx` Skill 是“四平八稳、改模板极强”的正规军，那么这一章要介绍的 GitHub 开源界三款人气爆款技能，则是分别把**“理科公式与全原生工程力”“网页级震撼颜值”“中文高质量信息图”**做到极致的超级外挂：
 
@@ -67,7 +67,7 @@ npx skills add zarazhangrui/frontend-slides
 ```
 安装完成后，只需要对你的 AI 助手说一句大白话：
 ```text
-请使用 frontend-slides 技能，帮我为这份《2026 人工智能通识公开课》大纲制作一套 12 页的动态演示文稿。先按技能流程问我必要信息，并给我 3 个不同视觉风格的封面预览在浏览器里挑！
+请使用 frontend-slides 技能，帮我为这份《人工智能通识公开课》大纲制作一套 12 页的动态演示文稿。先按技能流程问我必要信息，并给我 3 个不同视觉风格的封面预览在浏览器里挑！
 ```
 
 ## 三、`JimLiu/baoyu-skills`：给你的 PPT 配上“专业杂志级”中文视觉与架构图

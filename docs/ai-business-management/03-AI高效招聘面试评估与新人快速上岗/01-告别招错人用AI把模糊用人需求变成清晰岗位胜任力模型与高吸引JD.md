@@ -1,11 +1,11 @@
 ---
-title: "告别招错人：用 AI 把模糊用人需求变成清晰岗位胜任力模型与高吸引 JD"
+title: "AI 提炼岗位画像与 JD"
 description: "解决业务主管只会说“招个靠谱、抗压、能干活的人”的招聘源头灾难，用 AI 15 分钟把口头用人需求翻译成量化岗位胜任力模型、淘汰红线与自带筛选功能的高吸引 JD。"
 displayed_sidebar: ai-business-managementSidebar
 sidebar_position: 1
 ---
 
-# 告别招错人：用 AI 把模糊用人需求变成清晰岗位胜任力模型与高吸引 JD
+# AI 提炼岗位画像与 JD
 
 中小企业最昂贵的隐性亏损，往往藏在“招错一个人”里。
 

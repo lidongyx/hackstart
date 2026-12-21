@@ -1,12 +1,12 @@
 ---
-title: "小白如何安全挑 GitHub 高赞仓库：看 Star、近况、许可与防投毒五步体检法"
+title: "高赞开源仓库五步安全体检"
 description: "零代码也能看懂开源仓库好不好用、安不安全。手把手教你用五步体检法筛查 GitHub 上的高赞 Skill 与 MCP，避开刷星营销号、过时废弃包与恶意投毒脚本。"
 displayed_sidebar: github-skills-mcp-officeSidebar
 sidebar_position: 2
 preview: true
 ---
 
-# 小白如何安全挑 GitHub 高赞仓库：看 Star、近况、许可与防投毒五步体检法
+# 高赞开源仓库五步安全体检
 
 上周二，做电商运营的林姐在朋友圈看到有人疯狂推荐一个“全自动抓全网爆款并一键发飞书的神秘 Skill”，页面截图里写着几千 Star，还附带一行短短的安装命令。她没多想就复制进终端按了回车——结果爆款表没生成出来，电脑后台反倒弹出了莫名其妙的权限申请，吓得她赶紧拔了网线、把所有 API Key 全部作废重换了一遍。
 

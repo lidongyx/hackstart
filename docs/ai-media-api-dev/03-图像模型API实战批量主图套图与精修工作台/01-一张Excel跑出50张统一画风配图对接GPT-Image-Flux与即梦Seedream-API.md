@@ -1,11 +1,11 @@
 ---
-title: "一张 Excel 跑出 50 张统一画风配图：对接 GPT Image、Flux 与即梦 Seedream API"
+title: "Excel 批量生图流水线"
 description: "零代码打通 OpenAI gpt-image-2.5、Gemini Imagen、Flux 与即梦 Seedream API，用品牌风格模板 JSON 叠加 CSV 任务表，批量产出 50 张画风严丝合缝的商业配图。"
 displayed_sidebar: ai-media-api-devSidebar
 sidebar_position: 1
 ---
 
-# 一张 Excel 跑出 50 张统一画风配图：对接 GPT Image、Flux 与即梦 Seedream API
+# Excel 批量生图流水线
 
 运营团队最怕遇到“系列视觉合集”需求：新季度上线 50 个商品卖点卡片，或者小红书矩阵要连发 30 篇同系列干货封面。用网页生图工具手工做，第 1 张还是柔和奶油极简风，做到第 12 张换了个同事写提示词，突然变成了高饱和赛博霓虹风；整排主页刷下来像拼凑的杂货铺，品牌感荡然无存。
 
@@ -28,7 +28,7 @@ flowchart LR
     P4 --> O
 ```
 
-## 2026 主流商业生图 API 横评与选型矩阵
+## 主流商业生图 API 横评与选型矩阵
 
 没有哪一个生图模型在所有场景都是第一，最聪明的团队会按品类混搭，把单张平均成本压到极致：
 

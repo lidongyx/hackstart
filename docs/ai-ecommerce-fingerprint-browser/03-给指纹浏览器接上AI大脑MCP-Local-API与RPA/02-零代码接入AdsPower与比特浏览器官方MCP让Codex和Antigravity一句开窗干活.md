@@ -1,13 +1,13 @@
 ---
-title: "零代码接入 AdsPower 与比特浏览器官方 MCP：让 Codex 和 Antigravity 一句开窗干活"
+title: "零代码接入官方 MCP"
 description: "手把手带零基础运营 5 分钟开启 AdsPower 官方 MCP Server 与比特浏览器 7.1.5+ 原生 Local API MCP Server，配好 Codex/Claude/Antigravity 配置文件，完成第一句零风险开窗巡检握手测试。"
 displayed_sidebar: ai-ecommerce-fingerprint-browserSidebar
 sidebar_position: 2
 ---
 
-# 零代码接入 AdsPower 与比特浏览器官方 MCP：让 Codex 和 Antigravity 一句开窗干活
+# 零代码接入官方 MCP
 
-到了整本小册最令人兴奋的实操时刻！很多零代码电商运营以前一听说“接 API”“配 MCP”，脑子里立刻浮现黑底绿字的程序员屏幕，吓得直接打退堂鼓。其实在 2026 年，AdsPower 官方已经推出了开箱即用的 TypeScript/Playwright **AdsPower MCP Server**，而 **比特浏览器（BitBrowser）从 7.1.5 版本起更是原生内置了 Local API MCP Server**。你根本不用写一行代码，整个对接过程就像给微信添一个常用联系人：打开软件里的开关 -> 复制两段配置 -> 贴进 Codex / Claude / Cursor / Antigravity -> 说一句人话让它开窗！
+到了整本小册最令人兴奋的实操时刻！很多零代码电商运营以前一听说“接 API”“配 MCP”，脑子里立刻浮现黑底绿字的程序员屏幕，吓得直接打退堂鼓。其实如今 AdsPower 官方已经推出了开箱即用的 TypeScript/Playwright **AdsPower MCP Server**，而 **比特浏览器（BitBrowser）从 7.1.5 版本起更是原生内置了 Local API MCP Server**。你根本不用写一行代码，整个对接过程就像给微信添一个常用联系人：打开软件里的开关 -> 复制两段配置 -> 贴进 Codex / Claude / Cursor / Antigravity -> 说一句人话让它开窗！
 
 这一章我们把 **AdsPower** 和 **比特浏览器** 两条最主流的零代码接入路线全部摊开讲透，跟着走完，5 分钟内你就能亲眼看到 AI 听懂你的中文命令，精准唤醒指定的独立指纹窗口干活。
 

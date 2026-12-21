@@ -1,12 +1,12 @@
 ---
-title: "国内零卡顿安装大全：npx skills、对话安装、MCP 配置与离线 Zip 稳装"
+title: "国内零卡顿安装与离线稳装"
 description: "专为国内网络环境与零基础职场人整理的 Skill 与 MCP 全姿势安装指南，覆盖 npx skills、Agent 自动代装、标准 MCP JSON 配置与断网也能用的离线 Zip 稳装方案。"
 displayed_sidebar: github-skills-mcp-officeSidebar
 sidebar_position: 3
 preview: true
 ---
 
-# 国内零卡顿安装大全：npx skills、对话安装、MCP 配置与离线 Zip 稳装
+# 国内零卡顿安装与离线稳装
 
 挑好了心仪的高赞仓库，真正让 90% 零基础职场人瞬间破防的往往是下一步——**安装卡死**。打开教程，第一行是全英文命令，复制进去后终端黑框框一直转圈，五分钟后啪地甩出一堆红色 `ETIMEDOUT`、`Connection reset` 或者 `command not found`；好不容易装上了一个 Skill，换到要配 MCP 时又对着满屏大括号的 JSON 文件手心冒汗，少打一个逗号整个软件直接罢工。
 

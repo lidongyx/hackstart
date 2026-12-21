@@ -739,7 +739,7 @@ export default function MembershipPage(): ReactNode {
               </details>
               <details>
                 <summary>哪些内容是免费的，哪些需要永久会员？</summary>
-                <p>《2026 职场 AI 工具与 Bot 选型地图》、《零技术 AI 工具箱与 API 一页配置指南》、每本付费小册前 2~3 节（共 {TOTAL_PREVIEW_COUNT} 节）免费试读、精选 Workshop 成果预览以及资源导航、社区讨论完全免费开放；{TOTAL_BOOK_COUNT} 套全场景职场 AI 实战小册（{TOTAL_CHAPTER_COUNT} 节）完整正文与 {TOTAL_WORKSHOP_COUNT} 个实战 Workshop 面向永久会员开放。</p>
+                <p>《HackStart API 接入教程》、每本付费小册前 2~3 节（共 {TOTAL_PREVIEW_COUNT} 节）免费试读、精选 Workshop 成果预览以及资源导航、社区讨论完全免费开放；{TOTAL_BOOK_COUNT} 套全场景职场 AI 实战小册（{TOTAL_CHAPTER_COUNT} 节）完整正文与 {TOTAL_WORKSHOP_COUNT} 个实战 Workshop 面向永久会员开放。</p>
               </details>
               <details>
                 <summary>在小红书或微信获取了兑换码怎么使用？</summary>

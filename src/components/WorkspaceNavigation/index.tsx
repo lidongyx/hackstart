@@ -10,8 +10,9 @@ import {
   Boxes,
   Cable,
   ChevronDown,
-  Compass,
   Crown,
+  ExternalLink,
+  KeyRound,
   LogOut,
   MessageCircle,
   MessagesSquare,
@@ -36,8 +37,7 @@ import styles from './styles.module.css';
 export const isIntegrationPath = (path: string): boolean =>
   path.startsWith('/docs/integration') || path === '/integration' || path.startsWith('/integration/');
 
-export const isBotMapPath = (path: string): boolean =>
-  path.startsWith('/docs/bot-map') || path === '/bot-map' || path.startsWith('/bot-map/');
+export const API_CONSOLE_LOGIN_URL = 'https://hackstart.org/login';
 
 export type WorkspaceNavItem = {
   readonly label: string;
@@ -57,14 +57,7 @@ export const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
       path === '/book/' ||
       (path.startsWith('/docs/') &&
         !path.startsWith('/docs/workshops/') &&
-        !isIntegrationPath(path) &&
-        !isBotMapPath(path)),
-  },
-  {
-    label: '选型地图',
-    href: '/docs/bot-map/intro/',
-    icon: Compass,
-    isActive: isBotMapPath,
+        !isIntegrationPath(path)),
   },
   {
     label: '接入教程',
@@ -312,6 +305,17 @@ export function WorkspaceAccountMenu(): ReactNode {
             <MessageCircle aria-hidden="true" />
             <span>技术交流群</span>
           </Link>
+          <a
+            role="menuitem"
+            className={styles.menuLink}
+            href={API_CONSOLE_LOGIN_URL}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setAccountOpen(false)}>
+            <KeyRound aria-hidden="true" />
+            <span>登录 API 控制台</span>
+            <ExternalLink size={13} style={{marginLeft: 'auto', opacity: 0.65}} aria-hidden="true" />
+          </a>
           <div className={styles.menuDivider} />
           <button
             type="button"

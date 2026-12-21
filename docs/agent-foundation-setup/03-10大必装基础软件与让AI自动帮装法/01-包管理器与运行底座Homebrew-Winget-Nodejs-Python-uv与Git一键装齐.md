@@ -1,11 +1,11 @@
 ---
-title: "包管理器与运行底座：Homebrew / Winget、Node.js、Python / uv 与 Git 一键装齐"
+title: "包管理器与运行环境一键装"
 description: "用“应用商店 + 水电燃气 + 时光机”大白话讲透 AI Agent 必装的前 4 大核心底座软件，彻底告别去百度乱找安装包，用一句中文指令让 AI 自动检测、安装并验收。"
 displayed_sidebar: agent-foundation-setupSidebar
 sidebar_position: 1
 ---
 
-# 包管理器与运行底座：Homebrew / Winget、Node.js、Python / uv 与 Git 一键装齐
+# 包管理器与运行环境一键装
 
 你有没有过这样的惨痛经历：为了跑一个 AI 推荐的办公工具，你跑去搜索引擎找“Python 下载”“Node.js 安装”，结果点进前三页全是披着官网外衣的高速下载器；好不容易装完点下一步点到手软，回到 AI 对话框里一运行，依然提示 `'python' 不是内部或外部命令`；或者跑着跑着环境版本打架，整个软件直接瘫痪，连卸载都卸不干净。
 

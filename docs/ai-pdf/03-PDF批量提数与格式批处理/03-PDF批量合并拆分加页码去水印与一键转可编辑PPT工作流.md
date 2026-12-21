@@ -1,11 +1,11 @@
 ---
-title: "PDF 批量合并、拆分、加页码、去水印与一键转可编辑 PPT 工作流"
+title: "PDF 批处理与一键转 PPT"
 description: "打通非技术职场人最高频的 PDF 格式化批处理：50 份附件按目录合订加页码、按章节自动拆分、合规清背景水印与 PDF 转可编辑 PPT。"
 displayed_sidebar: ai-pdfSidebar
 sidebar_position: 3
 ---
 
-# PDF 批量合并、拆分、加页码、去水印与一键转可编辑 PPT 工作流
+# PDF 批处理与一键转 PPT
 
 在行政、商务和项目汇报岗位上，经常会遇到一整串看着不大、却极其磨人的“PDF 格式化杂活”：
 

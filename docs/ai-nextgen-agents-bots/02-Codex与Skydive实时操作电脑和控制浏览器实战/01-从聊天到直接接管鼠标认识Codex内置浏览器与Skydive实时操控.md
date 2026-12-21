@@ -1,13 +1,13 @@
 ---
-title: "从聊天到直接接管鼠标：认识 Codex 内置浏览器与 Skydive 实时操控"
+title: "Codex 接管鼠标与浏览器"
 description: "零技术大白话讲透 OpenAI Codex 如何进化成能操作桌面与浏览器的全能助手，拆解内置浏览器批注模式、后台 Computer Use、Codex Cloud 与 Skydive 连续视频流实时操控的核心区别与上手准备。"
 displayed_sidebar: ai-nextgen-agents-botsSidebar
 sidebar_position: 1
 ---
 
-# 从聊天到直接接管鼠标：认识 Codex 内置浏览器与 Skydive 实时操控
+# Codex 接管鼠标与浏览器
 
-如果你印象里的 OpenAI Codex 还停留在“给程序员写代码的命令行黑框”，那 2026 年的它一定会让你彻底改观。每天下午四点，供应链运营小周都要把供应商发来的 15 份报价单，一份份核对后录进公司的网页采购系统，再去桌面表格里更新台账。过去用网页 AI 聊天框，AI 最多帮他把 PDF 整理成文字，剩下的打开网页、切换下拉框、逐项粘贴还得他自己点上几百下鼠标。
+如果你印象里的 OpenAI Codex 还停留在“给程序员写代码的命令行黑框”，那如今的它一定会让你彻底改观。每天下午四点，供应链运营小周都要把供应商发来的 15 份报价单，一份份核对后录进公司的网页采购系统，再去桌面表格里更新台账。过去用网页 AI 聊天框，AI 最多帮他把 PDF 整理成文字，剩下的打开网页、切换下拉框、逐项粘贴还得他自己点上几百下鼠标。
 
 而 OpenAI 在整合源自 Software Applications Inc. 的 **Sky 桌面交互技术**之后，已经把 Codex 进化成了一套面向通用办公与执行的桌面级代理体系：它不仅拥有自带批注模式的 **内置浏览器（In-App Browser）**、不抢占你主屏的 **后台 Computer Use** 与云端 **Codex Cloud 虚拟沙盒**，更在 macOS ChatGPT / Codex 桌面工作流中带来了划时代的实时操控能力——**Skydive**（温馨提示：不少网友口头上会顺口叫它“Skydrive”或“Sky”，但官方正式功能名称为 **Skydive**，搜索文档和开关时认准这个拼写）。
 

@@ -16,7 +16,7 @@ export default function WhyNotVsCodePluginPage(): ReactNode {
       lead={
         <>
           很多教程一上来就让人安装 VS Code，再往里面装 Cline、Roo Code、Continue 等第三方插件接 API。但实际跑下来，无论你是职场办公人还是日常写代码的开发者，
-          <strong>在 2026 年通过 VS Code 插件接 GPT 都是体验最折腾、花钱最多、踩坑最密集的方案</strong>。
+          <strong>如今通过 VS Code 插件接 GPT 都是体验最折腾、花钱最多、踩坑最密集的方案</strong>。
         </>
       }>
       <section className={styles.card}>

@@ -10,11 +10,12 @@ import {
   Cable,
   ChevronRight,
   ClipboardCheck,
-  Compass,
   Cpu,
   Crown,
+  ExternalLink,
   FileText,
   Home,
+  KeyRound,
   LayoutGrid,
   LogIn,
   LogOut,
@@ -44,6 +45,7 @@ import {
   type Sub2ApiUser,
 } from '@site/src/lib/sub2api-auth';
 import CommunityAvatar, {communityDisplayName} from '@site/src/components/community/CommunityAvatar';
+import {API_CONSOLE_LOGIN_URL} from '@site/src/components/WorkspaceNavigation';
 import styles from './MobileBottomNav.module.css';
 
 type TabId = 'home' | 'books' | 'workshop' | 'community' | 'account';
@@ -54,6 +56,7 @@ type SheetCardItem = {
   readonly detail: string;
   readonly href: string;
   readonly icon: ReactNode;
+  readonly external?: boolean;
 };
 
 function normalizePath(pathname: string) {
@@ -67,7 +70,6 @@ function isTabActive(normalizedPath: string, id: TabId): boolean {
   if (id === 'books') {
     return (
       normalizedPath === '/book' ||
-      normalizedPath === '/bot-map' ||
       normalizedPath === '/integration' ||
       normalizedPath.startsWith('/integration/') ||
       (normalizedPath.startsWith('/docs/') && !normalizedPath.startsWith('/docs/workshops'))
@@ -251,6 +253,13 @@ export default function MobileBottomNav(): ReactNode {
   const accountCards: SheetCardItem[] = authReady && currentUser
     ? [
         {
+          label: '登录 API 控制台',
+          detail: '前往 hackstart.org 管理余额、Key 与用量',
+          href: API_CONSOLE_LOGIN_URL,
+          icon: <KeyRound aria-hidden="true" />,
+          external: true,
+        },
+        {
           label: '会员中心',
           detail: '查看已解锁小册与最近阅读进度',
           href: '/account/',
@@ -277,6 +286,13 @@ export default function MobileBottomNav(): ReactNode {
       ]
     : [
         {
+          label: '登录 API 控制台',
+          detail: '前往 hackstart.org 管理余额、Key 与用量',
+          href: API_CONSOLE_LOGIN_URL,
+          icon: <KeyRound aria-hidden="true" />,
+          external: true,
+        },
+        {
           label: '永久会员',
           detail: `了解 ${TOTAL_BOOK_COUNT} 本实战小册权益或兑换码激活`,
           href: '/membership/',
@@ -300,16 +316,33 @@ export default function MobileBottomNav(): ReactNode {
 
   const renderCardGrid = (items: SheetCardItem[]) => (
     <div className={styles.sheetList}>
-      {items.map((item) => (
-        <Link key={`${item.href}-${item.label}`} className={styles.sheetCard} to={item.href} onClick={closeMenu}>
-          <span className={styles.sheetCardIcon}>{item.icon}</span>
-          <span className={styles.sheetCardCopy}>
-            <strong>{item.label}</strong>
-            <small>{item.detail}</small>
-          </span>
-          <ChevronRight className={styles.sheetCardArrow} aria-hidden="true" />
-        </Link>
-      ))}
+      {items.map((item) =>
+        item.external ? (
+          <a
+            key={`${item.href}-${item.label}`}
+            className={styles.sheetCard}
+            href={item.href}
+            target="_blank"
+            rel="noreferrer"
+            onClick={closeMenu}>
+            <span className={styles.sheetCardIcon}>{item.icon}</span>
+            <span className={styles.sheetCardCopy}>
+              <strong>{item.label}</strong>
+              <small>{item.detail}</small>
+            </span>
+            <ExternalLink className={styles.sheetCardArrow} aria-hidden="true" />
+          </a>
+        ) : (
+          <Link key={`${item.href}-${item.label}`} className={styles.sheetCard} to={item.href} onClick={closeMenu}>
+            <span className={styles.sheetCardIcon}>{item.icon}</span>
+            <span className={styles.sheetCardCopy}>
+              <strong>{item.label}</strong>
+              <small>{item.detail}</small>
+            </span>
+            <ChevronRight className={styles.sheetCardArrow} aria-hidden="true" />
+          </Link>
+        ),
+      )}
     </div>
   );
 
@@ -398,10 +431,6 @@ export default function MobileBottomNav(): ReactNode {
                   </div>
 
                   <div className={styles.quickGuideRow}>
-                    <Link className={styles.quickGuidePill} to="/docs/bot-map/intro/" onClick={closeMenu}>
-                      <Compass aria-hidden="true" />
-                      <span>2026 选型地图</span>
-                    </Link>
                     <Link className={styles.quickGuidePill} to="/integration/" onClick={closeMenu}>
                       <Cable aria-hidden="true" />
                       <span>API 接入教程</span>

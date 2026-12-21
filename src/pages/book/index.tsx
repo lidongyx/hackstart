@@ -72,10 +72,10 @@ const QUICK_ROUTES: ReadonlyArray<{
 }> = [
   {
     goal: '搭好 AI 动手底座与高赞技能',
-    hint: 'Mac/Win 权限与 10 大基础软件、2026 顶配 Agent 与 GitHub 高赞 Skill/MCP',
+    hint: 'Mac/Win 权限与 10 大基础软件、新一代 Agent 与 GitHub 高赞 Skill/MCP',
     links: [
-      {label: '权限与基础装机', to: '/docs/agent-foundation-setup/intro/'},
-      {label: '2026 顶配 Agent', to: '/docs/ai-nextgen-agents-bots/intro/'},
+      {label: 'Agent 权限与装机指南', to: '/docs/agent-foundation-setup/intro/'},
+      {label: '新一代 AI Agent 实战', to: '/docs/ai-nextgen-agents-bots/intro/'},
     ],
   },
   {
@@ -496,10 +496,6 @@ export default function BookCatalogPage(): React.ReactNode {
                     <h3>按你的目标，30 秒选出第一本主修小册</h3>
                     <span>
                       配合{' '}
-                      <Link to="/docs/bot-map/intro/" onClick={() => setGuideOpen(false)}>
-                        2026 职场 AI 选型地图
-                      </Link>
-                      {' '}与{' '}
                       <Link to="/integration/" onClick={() => setGuideOpen(false)}>
                         API 接入教程
                       </Link>

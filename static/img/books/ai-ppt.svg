@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="AI 做可编辑 PPT封面">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="AI 可编辑 PPT 实战封面">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#190d10"/>
@@ -68,7 +68,7 @@
     </g>
   </g>
 
-  <text x="38" y="344" fill="#ffffff" font-family="system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.4">AI 做可编辑 PPT</text>
+  <text x="38" y="344" fill="#ffffff" font-family="system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.4">AI 可编辑 PPT 实战</text>
   <text x="38" y="379" fill="#fdba74" font-family="system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="600">工具横评 · 排版铁律 · PPTX 交付</text>
   <text x="38" y="411" fill="#cbd5e1" font-family="system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5">零设计基础也能做出老板满意的汇报演示文稿</text>
 

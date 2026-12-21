@@ -13,18 +13,16 @@ import {
   ChevronRight,
   ClipboardCheck,
   CodeXml,
-  Compass,
   Crown,
   Download,
+  ExternalLink,
   KeyRound,
-  Layers,
   LayoutGrid,
   MessageCircle,
   MessageSquare,
   Monitor,
   PanelLeftOpen,
   Puzzle,
-  Route,
   Search,
   ShieldAlert,
   SlidersHorizontal,
@@ -63,7 +61,7 @@ import {
   type Workshop,
 } from '@site/src/lib/workshops';
 import {
-  isBotMapPath,
+  API_CONSOLE_LOGIN_URL,
   isIntegrationPath,
   WorkspaceAccountMenu,
   WorkspaceBrand,
@@ -89,7 +87,7 @@ export function openChapterDrawer(): void {
 export function isBookletChapterPath(pathname: string): boolean {
   const parts = pathname.split('/').filter(Boolean);
   if (parts[0] !== 'docs' || parts.length < 3) return false;
-  if (parts[1] === 'workshops' || parts[1] === 'integration' || parts[1] === 'bot-map') return false;
+  if (parts[1] === 'workshops' || parts[1] === 'integration') return false;
   if (parts[2] === 'intro' || parts[2] === 'info') return false;
   return true;
 }
@@ -110,7 +108,6 @@ function courseCategoryKey(course: HackstartCourse): CategoryKey {
 }
 
 const FREE_GUIDE_LINKS = [
-  {label: '2026 职场 AI 选型地图', href: '/docs/bot-map/intro/', icon: Compass, match: isBotMapPath},
   {label: 'API 接入教程', href: '/integration/', icon: Cable, match: isIntegrationPath},
 ];
 
@@ -557,6 +554,7 @@ type ContextNavItem = {
   readonly href: string;
   readonly icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   readonly isActive: (pathname: string, search: string) => boolean;
+  readonly external?: boolean;
 };
 
 function ContextNav({
@@ -578,7 +576,21 @@ function ContextNav({
       <div>
         {items.map((item) => {
           const Icon = item.icon;
-          const active = item.isActive(pathname, search);
+          const active = !item.external && item.isActive(pathname, search);
+          if (item.external) {
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                onClick={onNavigate}>
+                <Icon aria-hidden="true" />
+                <span>{item.label}</span>
+                <ExternalLink size={12} style={{marginLeft: 'auto', opacity: 0.65}} aria-hidden="true" />
+              </a>
+            );
+          }
           return (
             <Link
               key={item.label}
@@ -683,6 +695,13 @@ const MEMBERSHIP_NAV: readonly ContextNavItem[] = [
 
 const MEMBERSHIP_EXTRA_NAV: readonly ContextNavItem[] = [
   {
+    label: '登录 API 控制台',
+    href: API_CONSOLE_LOGIN_URL,
+    icon: KeyRound,
+    isActive: () => false,
+    external: true,
+  },
+  {
     label: '我的社区',
     href: '/community/mine/?tab=posts',
     icon: MessageSquare,
@@ -700,18 +719,6 @@ const MEMBERSHIP_EXTRA_NAV: readonly ContextNavItem[] = [
     icon: MessageCircle,
     isActive: () => false,
   },
-];
-
-type AnchorNavItem = {
-  readonly id: string;
-  readonly label: string;
-  readonly icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-};
-
-const BOT_MAP_SECTIONS: readonly AnchorNavItem[] = [
-  {id: 'bot-matrix-title', label: '01 顶配 Agent 与 Bot 横评', icon: Compass},
-  {id: 'scenario-guide', label: '02 按 6 大场景配工具链', icon: Layers},
-  {id: 'quick-path-title', label: '03 周末速通路线', icon: Route},
 ];
 
 function integrationItemIcon(icon: IntegrationIconKey) {
@@ -819,85 +826,6 @@ function IntegrationNav({
                 </div>
               )}
             </div>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-function AnchorSectionNav({
-  title,
-  sections,
-  onNavigate,
-}: {
-  title: string;
-  sections: readonly AnchorNavItem[];
-  onNavigate?: () => void;
-}): ReactNode {
-  const {hash} = useLocation();
-  const [activeId, setActiveId] = useState<string>(() => (hash || '').replace(/^#/, '') || sections[0]?.id || '');
-
-  useEffect(() => {
-    const clean = (hash || '').replace(/^#/, '');
-    if (clean && sections.some((item) => item.id === clean)) {
-      setActiveId(clean);
-    }
-  }, [hash, sections]);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return undefined;
-    const targets = sections
-      .map((item) => document.getElementById(item.id))
-      .filter((el): el is HTMLElement => Boolean(el));
-    if (!targets.length) return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      {rootMargin: '-88px 0px -60% 0px', threshold: 0},
-    );
-    targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [sections]);
-
-  function handleJump(event: React.MouseEvent<HTMLAnchorElement>, id: string) {
-    event.preventDefault();
-    setActiveId(id);
-    if (onNavigate) onNavigate();
-    if (typeof window !== 'undefined') {
-      const target = document.getElementById(id);
-      if (target) {
-        target.scrollIntoView({behavior: 'smooth', block: 'start'});
-      }
-      if (window.history?.replaceState) {
-        window.history.replaceState(null, '', `#${id}`);
-      }
-    }
-  }
-
-  return (
-    <section className={styles.navGroup} aria-label={title}>
-      <h2>{title}</h2>
-      <div>
-        {sections.map(({id, label, icon: Icon}) => {
-          const active = activeId === id;
-          return (
-            <a
-              key={id}
-              href={`#${id}`}
-              className={active ? styles.active : undefined}
-              aria-current={active ? 'location' : undefined}
-              onClick={(event) => handleJump(event, id)}>
-              <Icon aria-hidden="true" />
-              <span>{label}</span>
-            </a>
           );
         })}
       </div>
@@ -1066,7 +994,6 @@ type DrawerKind =
   | 'community'
   | 'membership'
   | 'integration'
-  | 'bot-map'
   | 'resources';
 
 const DRAWER_META: Record<DrawerKind, {btn: string; title: string; desc: string}> = {
@@ -1099,11 +1026,6 @@ const DRAWER_META: Record<DrawerKind, {btn: string; title: string; desc: string}
     btn: '教程目录',
     title: 'API 接入教程',
     desc: '按步骤完成 ChatGPT 桌面端与 CC Switch 接入',
-  },
-  'bot-map': {
-    btn: '选型目录',
-    title: 'AI Bot 选型地图',
-    desc: '按维度查看横评、岗位组合与速通路线',
   },
   resources: {
     btn: '资源分类',
@@ -1162,9 +1084,6 @@ function SidebarContent({
   }
   if (kind === 'integration') {
     return <IntegrationNav pathname={pathname} onNavigate={onNavigate} />;
-  }
-  if (kind === 'bot-map') {
-    return <AnchorSectionNav title="选型地图导航" sections={BOT_MAP_SECTIONS} onNavigate={onNavigate} />;
   }
   if (kind === 'resources') {
     return <ResourcesNav search={search} onNavigate={onNavigate} />;
@@ -1298,7 +1217,6 @@ export default function AppShell({
     pathname.startsWith('/profile');
   const isCommunityArea = pathname.startsWith('/community');
   const isIntegrationArea = isIntegrationPath(pathname);
-  const isBotMapArea = isBotMapPath(pathname);
   const isAuthArea = /^\/(login|qrcode|terms|privacy|refund)(\/|$)/.test(pathname);
   const hideSidebar = isHomePage || isAuthArea;
 
@@ -1312,13 +1230,11 @@ export default function AppShell({
           ? 'community'
           : isIntegrationArea
             ? 'integration'
-            : isBotMapArea
-              ? 'bot-map'
-              : isWorkshopCatalog
-                ? 'workshop-catalog'
-                : isWorkshopArea
-                  ? 'workshop'
-                  : 'booklet';
+            : isWorkshopCatalog
+              ? 'workshop-catalog'
+              : isWorkshopArea
+                ? 'workshop'
+                : 'booklet';
 
   return (
     <div className={clsx(styles.shell, 'hs-app-shell', hideSidebar && styles.noSidebarShell)}>

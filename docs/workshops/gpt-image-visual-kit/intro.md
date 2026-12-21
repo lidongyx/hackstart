@@ -1,10 +1,10 @@
 ---
 sidebar_position: 1
-title: 用 Codex + GPT Image 2.5 做视觉素材包
+title: "AI 批量做商业视觉素材"
 description: 从一份视觉需求开始，完成一套可用于内容运营或商品展示的图片素材。
 ---
 
-# 用 Codex + GPT Image 2.5 做视觉素材包
+# AI 批量做商业视觉素材
 
 这是一个面向内容运营、电商和品牌新人的视觉 Workshop。你会先用 Codex 把模糊需求变成视觉 brief，再使用当前 Codex 环境中的 GPT Image 2.5 生成一套有明确用途和尺寸的素材，最后完成人工检查。
 

@@ -1,5 +1,5 @@
 ---
-title: AI 与飞书零基础办公自动化 · 小册信息
+title: "AI 与飞书办公自动化 · 小册信息"
 description: "面向零编程基础的职场人士，兼顾飞书零代码多维表格 AI 与官方 lark-cli 双路线，覆盖多维表格、线上 HTML 可视化、私人飞书提醒与 9 个真实办公自动化项目。"
 sidebar_label: 小册信息
 displayed_sidebar: ai-feishu-cliSidebar
@@ -7,7 +7,7 @@ sidebar_position: 0
 hide_table_of_contents: true
 ---
 
-# AI 与飞书零基础办公自动化
+# AI 与飞书办公自动化
 
 这本小册专为**完全不懂代码、看到黑框命令行就发怵、但每天在飞书和各种表格里反复复制粘贴**的职场人士而写。
 

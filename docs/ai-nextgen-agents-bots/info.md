@@ -1,24 +1,24 @@
 ---
-title: "2026 顶配 AI Agent 与随身 Bot 实战 · 小册信息"
-description: "一站式吃透 2026 最强 AI 动手工具与常驻 Bot 矩阵：深入实操 Codex（含最新 Skydive 实时操作电脑与浏览器）、Gemini（Google Antigravity）、Meta Muse Bot、xAI Grok Bot 以及 Orca 与 T3 Code 桌面/手机远控工作台。"
+title: "新一代 AI Agent 实战 · 小册信息"
+description: "一站式吃透新一代 AI 动手工具与常驻 Bot 矩阵：深入实操 Codex（含最新 Skydive 实时操作电脑与浏览器）、Gemini（Google Antigravity）、Meta Muse Bot、xAI Grok Bot 以及 Orca 与 T3 Code 桌面/手机远控工作台。"
 sidebar_label: 小册信息
 displayed_sidebar: ai-nextgen-agents-botsSidebar
 sidebar_position: 0
 hide_table_of_contents: true
 ---
 
-# 2026 顶配 AI Agent 与随身 Bot 实战（Codex Skydive / Antigravity / Muse / Grok Bot / Orca / T3 Code）
+# 新一代 AI Agent 实战
 
-这本小册专为**零技术基础、但希望在 2026 年用上全球第一梯队“会自己操作电脑、能在云端 24 小时替你盯梢、还能在手机上随时审批派活”的 AI 动手软件与随身 Bot**的职场人、个体老板与效率团队而写。
+这本小册专为**零技术基础、但希望第一时间用上全球第一梯队“会自己操作电脑、能在云端 24 小时替你盯梢、还能在手机上随时审批派活”的 AI 动手软件与随身 Bot**的职场人、个体老板与效率团队而写。
 
-很多人过去两年用 AI，只停留在“打开网页聊两句、复制文案、手工粘贴进表格”的阶段。可到了 2026 年，真正拉开收入与产出差距的，已经不再是谁会背更多提示词，而是谁率先把六款划时代的动手型工具编排成自己的数字班底：在本地电脑上，**OpenAI Codex 与 Skydive** 可以直接看懂实时屏幕流、接管鼠标与内置浏览器跨软件填表查数；面对复杂大项目，**Google Antigravity（Gemini）** 能像项目总监一样用双模型和并行子代理同时推进多条线，让你像老板批改方案一样对着产物直接划重点改稿；合上笔记本后，**Meta Muse Bot** 与 **xAI Grok Bot** 各自驻守在独立云电脑里，一边在 WhatsApp、Messenger 或日程里替你跑腿采买、分拣邮件，一边通过持久化 Linux 环境与定时 Routines 全天候值守开会；最后，当你同时开着四五个 AI 干活怕乱套时，开源的 **Orca** 与 **T3 Code** 就是你的桌面与手机超级指挥台，帮你隔离文件防串改、跨模型无缝热切换，走到哪都能在手机上点一下“批准”。
+很多人过去两年用 AI，只停留在“打开网页聊两句、复制文案、手工粘贴进表格”的阶段。可到了如今，真正拉开收入与产出差距的，已经不再是谁会背更多提示词，而是谁率先把六款划时代的动手型工具编排成自己的数字班底：在本地电脑上，**OpenAI Codex 与 Skydive** 可以直接看懂实时屏幕流、接管鼠标与内置浏览器跨软件填表查数；面对复杂大项目，**Google Antigravity（Gemini）** 能像项目总监一样用双模型和并行子代理同时推进多条线，让你像老板批改方案一样对着产物直接划重点改稿；合上笔记本后，**Meta Muse Bot** 与 **xAI Grok Bot** 各自驻守在独立云电脑里，一边在 WhatsApp、Messenger 或日程里替你跑腿采买、分拣邮件，一边通过持久化 Linux 环境与定时 Routines 全天候值守开会；最后，当你同时开着四五个 AI 干活怕乱套时，开源的 **Orca** 与 **T3 Code** 就是你的桌面与手机超级指挥台，帮你隔离文件防串改、跨模型无缝热切换，走到哪都能在手机上点一下“批准”。
 
 全书共 **5 个部分、15 篇高密度实战正文**，零代码大白话拆解，每章都配备 Mermaid 架构流程图或选型对比表、分步实操指南、可直接复制的中文任务指令卡、人工核验与安全闸门、常见翻车急救表以及实操清单，拒绝概念炒作，只给当天就能落地的生产级用法：
 
-1. **2026 顶配 AI Agent 与 Bot 全景选型（第 1 部分）**：用一张分工地图彻底理清“本地动手、复杂并行、云端常驻、手机远控”四层架构；提供不花冤枉钱的零基础选型决策树，覆盖个人提效、一人公司与小团队三套黄金套餐；并先立好统一安全护栏——权限分级、预算限额与强制人工审批点，让你敢放手让 AI 动手而不怕翻车。
+1. **新一代 AI Agent 与 Bot 全景选型（第 1 部分）**：用一张分工地图彻底理清“本地动手、复杂并行、云端常驻、手机远控”四层架构；提供不花冤枉钱的零基础选型决策树，覆盖个人提效、一人公司与小团队三套黄金套餐；并先立好统一安全护栏——权限分级、预算限额与强制人工审批点，让你敢放手让 AI 动手而不怕翻车。
 2. **Codex 与 Skydive：实时操作电脑与控制浏览器（第 2 部分）**：手把手看懂 Codex 内置浏览器（含批注模式抓图与页面元素）、后台 Computer Use 以及基于 Sky 桌面交互技术的 **Skydive** 实时操控（注：不少玩家口头上会顺口叫它“Skydrive”或“Sky”，官方正式名称为 Skydive）；实战演练语音与指令跨软件填表搬运、视觉高亮监督，以及批量查资料留证与页面自动验收，并结合 CC Switch 接入 HackStart API（`https://ip2.hackstart.org`，不带 `/v1`）稳定控本。
 3. **Gemini（Antigravity）：Agent-First 多代理工作台（第 3 部分）**：零基础上手 Google Antigravity 的 Agent Manager 任务指挥中心与 Orchestrator Mode；拆解规划型模型（如 Gemini 4 Neon）与高速执行型模型（如 Gemini 4 Hydrogen）的双模型配合、并行子代理与 `/swarm` 团队协同；重点实操任务级 Artifact 产物审阅与内置浏览器验收，用大白话行内批注精准改稿。
-4. **云端常驻 Bot 双雄：Meta Muse 与 xAI Grok Bot（第 4 部分）**：深度实战 Meta 2026 年 9 月推出的个人自治代理 **Muse Bot**（Muse Spark 驱动、独立 Muse Secure VM 隔离账号凭证、WhatsApp/Messenger 随身派活与 Sentinel 敏感审批系统），以及 **xAI Grok Bot**（持久化云端 Linux 电脑不断电、定时与事件驱动 Routines、Bot 间任务交接、参会与社区模板库）；最后给出两款工具的深度横评以及国内职场人的合规衔接方案。
+4. **云端常驻 Bot 双雄：Meta Muse 与 xAI Grok Bot（第 4 部分）**：深度实战 Meta 推出的个人自治代理 **Muse Bot**（Muse Spark 驱动、独立 Muse Secure VM 隔离账号凭证、WhatsApp/Messenger 随身派活与 Sentinel 敏感审批系统），以及 **xAI Grok Bot**（持久化云端 Linux 电脑不断电、定时与事件驱动 Routines、Bot 间任务交接、参会与社区模板库）；最后给出两款工具的深度横评以及国内职场人的合规衔接方案。
 5. **Orca 与 T3 Code 桌面/手机远控与多工具联动（第 5 部分）**：彻底治好“同时开好几个 AI 窗口乱成一锅粥”的痛点——用 **Orca** 工作树隔离防串文件、可视化差异比对与 **Orca Mobile** 端到端加密手机审批；用轻量级 **T3 Code** 在同一对话线程里无缝热切换不同模型/代理并实现手机远程指挥家里电脑；最终打通一人公司周报与业务交付的全链路闭环实战。
 
 ## 适合谁阅读

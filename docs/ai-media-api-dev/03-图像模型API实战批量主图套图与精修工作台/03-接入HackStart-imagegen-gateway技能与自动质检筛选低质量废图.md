@@ -1,11 +1,11 @@
 ---
-title: "接入 HackStart imagegen-gateway 技能与自动质检：筛选低质量废图"
+title: "生图网关接入与自动质检"
 description: "手把手用一行提示词在 Codex 中一键安装 HackStart 官方 imagegen-gateway 技能调用 gpt-image-2.5-flare，并搭建多模态视觉自动质检闸门剔除残次废图。"
 displayed_sidebar: ai-media-api-devSidebar
 sidebar_position: 3
 ---
 
-# 接入 HackStart imagegen-gateway 技能与自动质检：筛选低质量废图
+# 生图网关接入与自动质检
 
 前两章跑通批量生图后，你很快会遇到两个真实痛点：第一个是**配置门槛**——每次新建一个生图项目，都要重新写一遍 API 鉴权、处理 Python 依赖冲突、反复调测模型名，稍不留神还担心弄漏本机密钥；第二个是**审图疲劳**——一口气生成 60 张配图，里面总夹着 8 到 10 张“人物多了一根手指、文字拼写变形、主体被裁半边、构图发灰糊成一片”的低质量废图，靠肉眼一张张放大排查，眼睛酸得流泪还容易漏网。
 

@@ -1,11 +1,11 @@
 ---
-title: "可编辑 PPT 与高颜值幻灯片三剑客：ppt-master、guizang-ppt-skill 与 Kami 实战"
+title: "高颜值可编辑 PPT 三剑客"
 description: "手把手对比并落地 GitHub 三大高赞演示 Skill：用 ppt-master 输出原生可编辑 PPTX，用 guizang-ppt-skill 打造杂志/瑞士风 HTML 幻灯片，用 Kami 统一 PDF/PNG/PPTX 高质感版式。"
 displayed_sidebar: github-skills-mcp-officeSidebar
 sidebar_position: 1
 ---
 
-# 可编辑 PPT 与高颜值幻灯片三剑客：ppt-master、guizang-ppt-skill 与 Kami 实战
+# 高颜值可编辑 PPT 三剑客
 
 周四晚上八点，项目经理小周盯着屏幕欲哭无泪。老板临时要求明天早会交一份 15 页的季度复盘 PPT，他试了市面上三款网页一键生成 PPT 工具：第一款套的模板像十年前的乡村晚会，字体全挤成一团；第二款视觉稍微像样点，导出后整页竟然是一张死图片，连“28%”改成“29%”都改不了；第三款倒是可以改字，却要先把公司内部季度财报上传到陌生网页云端，法务合规直接红牌警告。
 

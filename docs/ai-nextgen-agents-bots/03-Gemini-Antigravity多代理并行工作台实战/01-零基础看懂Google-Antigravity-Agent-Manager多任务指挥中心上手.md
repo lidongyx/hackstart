@@ -1,15 +1,15 @@
 ---
-title: "零基础看懂 Google Antigravity：Agent Manager 多任务指挥中心上手"
+title: "Antigravity 指挥中心"
 description: "打破非技术职场人对 IDE 的畏惧，大白话讲透 Google Antigravity 的 Agent-First 理念、Agent Manager 总控视图以及编辑器、终端与内置浏览器三界面自主贯通实操。"
 displayed_sidebar: ai-nextgen-agents-botsSidebar
 sidebar_position: 1
 ---
 
-# 零基础看懂 Google Antigravity：Agent Manager 多任务指挥中心上手
+# Antigravity 指挥中心
 
 第一次听说 Google Antigravity 时，做品牌策划的林薇差点直接关掉介绍页：“里面写着 IDE 和 CLI，这不是给程序员写代码用的软件吗？我连命令行长什么样都没见过，肯定用不来。”结果她在同事工位旁看了五分钟就彻底改变了想法：同事全程根本没碰代码编辑区，只是像逛项目管理看板一样，在 **Agent Manager（代理指挥中心）** 里同时开了三个任务卡片——一个整理季度竞品报告，一个把杂乱的 CSV 清洗成图表，还有一个自己打开内置浏览器验收刚做好的活动展示页。
 
-这就是 2026 年 **Agent-First（代理优先）** 软件与传统工具最本质的区别：**以前是人坐在编辑器里逐行敲字、AI 在边栏当小跟班；在 Google Antigravity 里，你是站在指挥室俯瞰全局的项目总监，多个 AI 代理才是真正去操作文档编辑器、跑命令终端和点开内置浏览器的全能执行团队。** 无论你通过独立桌面应用、集成开发环境还是 CLI 启动它，零基础职场人只需要盯紧 Agent Manager 这一块大屏就够了。
+这就是新一代 **Agent-First（代理优先）** 软件与传统工具最本质的区别：**以前是人坐在编辑器里逐行敲字、AI 在边栏当小跟班；在 Google Antigravity 里，你是站在指挥室俯瞰全局的项目总监，多个 AI 代理才是真正去操作文档编辑器、跑命令终端和点开内置浏览器的全能执行团队。** 无论你通过独立桌面应用、集成开发环境还是 CLI 启动它，零基础职场人只需要盯紧 Agent Manager 这一块大屏就够了。
 
 ## 一张图看懂：Antigravity 如何为你贯通“三界面”自主交付
 

@@ -1,12 +1,12 @@
 ---
-title: "一张图分清 Skill 与 MCP：为什么装对 5 个高赞开源包比背 100 条提示词管用"
+title: "一图分清 Skill 与 MCP"
 description: "用大白话和一张架构图彻底分清 Skill、MCP 与普通提示词的本质区别，盘点 GitHub 高赞开源底座仓库与 HackStart 技能库，帮你 10 分钟搭建第一套零基础办公扩展组合。"
 displayed_sidebar: github-skills-mcp-officeSidebar
 sidebar_position: 1
 preview: true
 ---
 
-# 一张图分清 Skill 与 MCP：为什么装对 5 个高赞开源包比背 100 条提示词管用
+# 一图分清 Skill 与 MCP
 
 周一早上九点半，市场部小陈对着 AI 对话框叹了口气。他电脑里收藏了足足 120 条“神级办公提示词”：写周报的、做 PPT 大纲的、改写公众号的、分析 Excel 数据的……可每次开工还是手忙脚乱——先翻笔记找提示词，粘贴进去，AI 吐出一大段纯文字；接着手动复制到 PowerPoint 里一页页调字体，再去浏览器一家家查竞品网页，最后改完发现文章里全是“综上所述”“赋能抓手”的浓重机器味。
 

@@ -1,11 +1,11 @@
 ---
-title: "高质量公开资料采集与最新文档防幻觉：firecrawl、OpenCLI 与 context7 实战"
+title: "网页采集与最新文档防幻觉"
 description: "拒绝 AI 瞎编过时教程和乱抓广告碎片！手把手落地 firecrawl/firecrawl 结构化网页提取、jackwener/OpenCLI 把网站变成命令行与 upstash/context7 查最新官方文档防幻觉。"
 displayed_sidebar: github-skills-mcp-officeSidebar
 sidebar_position: 2
 ---
 
-# 高质量公开资料采集与最新文档防幻觉：firecrawl、OpenCLI 与 context7 实战
+# 网页采集与最新文档防幻觉
 
 负责搭建公司内部效率工具的小马最近被 AI 坑惨了：他想照着某软件的最新功能做一份全员培训手册，顺手让 AI 直接写操作步骤。结果 AI 自信满满地给出一套“两年前旧版本”的菜单路径，害得同事全按图索骥找不到按钮；另一边，他想把 30 篇公开行业研报网页转成结构化表格做对比，用普通浏览器一页页复制下来全是侧边栏广告、推荐阅读和评论区垃圾文字，清洗半天还没真正开始分析。
 

@@ -1,15 +1,15 @@
 ---
-title: "把电子书与公司手册变成技能包：book-to-skill、Skill_Seekers 与 mem0 长记忆"
+title: "手册蒸馏技能包与长记忆"
 description: "手把手教你用 book-to-skill、Skill_Seekers 与 distilly 把电子书、产品文档网站和公司 SOP 手册蒸馏成可复用 Skill，并用 mem0 / claude-mem 给 AI 装上跨会话持久化长记忆。"
 displayed_sidebar: github-skills-mcp-officeSidebar
 sidebar_position: 3
 ---
 
-# 把电子书与公司手册变成技能包：book-to-skill、Skill_Seekers 与 mem0 长记忆
+# 手册蒸馏技能包与长记忆
 
 做企业内训与流程管理的宋总监最近发现一个怪现象：公司花大价钱买了一堆行业方法论电子书，还花半年写了一套 180 页的《客户成功与售后 SOP 手册》，结果新员工根本懒得翻；她试着把手册全塞给 AI 当背景资料，可每次新开一个对话窗口，AI 就把手册条款和上次强调过的“大客户报价审批红线”忘得一干二净，团队每天都在重复教 AI 同样的规矩。
 
-2026 年最硬核的职场 AI 降维打击，不是每次临时把厚重文档粘贴进聊天框，而是做好**两件资产化升级**：第一，把沉淀好的电子书、官方文档站和公司手册**直接蒸馏成标准可复用的 Skill 技能包**；第二，给你的桌面 Agent 装上**跨会话持久化记忆层**，让它越用越懂你的业务规则、客户禁忌和个人偏好。GitHub 上的 `virgiliojr94/book-to-skill`、`yusufkaraaslan/Skill_Seekers`、`titanwings/distilly` 与 `mem0ai/mem0`、`thedotmack/claude-mem`，正好为你补齐这最后一块拼图。
+当下最硬核的职场 AI 降维打击，不是每次临时把厚重文档粘贴进聊天框，而是做好**两件资产化升级**：第一，把沉淀好的电子书、官方文档站和公司手册**直接蒸馏成标准可复用的 Skill 技能包**；第二，给你的桌面 Agent 装上**跨会话持久化记忆层**，让它越用越懂你的业务规则、客户禁忌和个人偏好。GitHub 上的 `virgiliojr94/book-to-skill`、`yusufkaraaslan/Skill_Seekers`、`titanwings/distilly` 与 `mem0ai/mem0`、`thedotmack/claude-mem`，正好为你补齐这最后一块拼图。
 
 ## 一张图看懂：“静态死文档 → 活技能 Skill + 跨会话长记忆”进化路径
 
@@ -71,7 +71,7 @@ flowchart LR
 
 - **长记忆“零凭据”红线审计**：每月让 Agent 导出或列出 `mem0` / `claude-mem` 中保存的记忆条目抽查一次，一旦发现里面误存了 API Key、临时验证码、客户私人联系方式或已作废的老规矩，立刻指令删除清理。
 - **版权与商业秘密边界**：用 `book-to-skill` 提炼书籍框架时，保留的是提炼后的步骤结构与自建检查清单，切忌大段照搬原书受版权保护的文本用于公开分享；公司内部 SOP 蒸馏出的 Skill 只存放在本机或企业私有仓库，绝不推送到公开 GitHub。
-- **版本生效日期标注**：在每份自制 `SKILL.md` 顶部写上 `updated: 2026-XX-XX` 与适用版本（例如“适用于 2026 Q2 报价口径”），公司政策一改就同步更新，防止 AI 拿着去年的旧 SOP 给你出方案。
+- **版本生效日期标注**：在每份自制 `SKILL.md` 顶部写上 `updated: YYYY-MM-DD` 与适用版本（例如“适用于 Q2 报价口径”），公司政策一改就同步更新，防止 AI 拿着去年的旧 SOP 给你出方案。
 - **盲测验真**：每个蒸馏出来的新 Skill，必须拿 2 个真实历史业务案例（1 个正常案例 + 1 个边缘踩坑案例）做盲测，确认 AI 真的能踩中关键红线再投入日常使用。
 
 ## 常见翻车急救表

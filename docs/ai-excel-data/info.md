@@ -1,5 +1,5 @@
 ---
-title: "AI 表格与职场数据分析 · 小册信息"
+title: "AI 表格与数据分析 · 小册信息"
 description: "面向零公式基础与不懂代码的职场人士，系统掌握 AI 洗表、跨表对账、大白话写公式、可视化简报与销售/HR/财务/市场四大岗位实战。"
 sidebar_label: 小册信息
 displayed_sidebar: ai-excel-dataSidebar
@@ -7,7 +7,7 @@ sidebar_position: 0
 hide_table_of_contents: true
 ---
 
-# AI 表格与职场数据分析
+# AI 表格与数据分析
 
 这本小册专为**看到 `VLOOKUP`、`SUMIFS` 和数据透视表就头大、完全不懂 Python 代码、但每周都要被成堆 Excel 表格折磨**的职场人士而写。
 

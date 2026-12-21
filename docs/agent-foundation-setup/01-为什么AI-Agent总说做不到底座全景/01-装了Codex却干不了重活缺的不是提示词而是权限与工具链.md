@@ -1,12 +1,12 @@
 ---
-title: "装了 Codex 却干不了重活：缺的不是提示词，而是权限与工具链"
+title: "权限与工具链决定动手能力"
 description: "用大白话拆解为什么装了 Codex、Antigravity 等 AI Agent 后依然无法整理本地文件、批转 PDF 与压制视频，建立“先配权限与工具箱，再谈高阶提示词”的底层认知。"
 displayed_sidebar: agent-foundation-setupSidebar
 sidebar_position: 1
 preview: true
 ---
 
-# 装了 Codex 却干不了重活：缺的不是提示词，而是权限与工具链
+# 权限与工具链决定动手能力
 
 周二下午两点，你照着爆款教程把 Codex（或 Gemini Antigravity、Claude Code）装上了电脑，满怀期待地准备让 AI 帮你干一票大的：把文件夹里 60 份扫描版 PDF 合同拆出甲方和金额做成 Excel，顺便把昨晚 1.8GB 的部门会议录像压缩成 30MB 发群里。你精心复制了网上收藏的“神级长提示词”发出去，结果等来的不是成品，而是三连暴击：
 

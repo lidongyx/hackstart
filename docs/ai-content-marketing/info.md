@@ -1,5 +1,5 @@
 ---
-title: "AI 内容营销、小红书/公众号爆款与私域转化 · 小册信息"
+title: "AI 内容营销与私域 · 小册信息"
 description: "面向零技术新媒体运营、市场专员、个体创业者与本地商家，打通全网爆款选题雷达、去 AI 味小红书图文与公众号长文排版、高价值引流钩子制作，以及企微/微信私域 SOP 与 AI 线索跟进成交闭环。"
 sidebar_label: 小册信息
 displayed_sidebar: ai-content-marketingSidebar
@@ -7,7 +7,7 @@ sidebar_position: 0
 hide_table_of_contents: true
 ---
 
-# AI 内容营销、小红书/公众号爆款与私域转化
+# AI 内容营销与私域
 
 这本小册专为**不想再靠灵感硬憋文案、不再被“AI 味太重没人看、笔记发完被限流、点赞几百却零咨询、加到微信就死在通讯录”反复折磨的新媒体运营、市场专员、个体创业者与本地实体商家**而写。
 

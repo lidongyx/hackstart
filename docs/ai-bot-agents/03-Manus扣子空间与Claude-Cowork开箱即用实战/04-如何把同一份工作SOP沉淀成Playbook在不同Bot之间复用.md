@@ -1,11 +1,11 @@
 ---
-title: "如何把同一份工作 SOP 沉淀成 Playbook，在不同 Bot 之间复用"
+title: "SOP 沉淀跨 Bot 剧本"
 description: "工具半年一换代，标准工作流才是带得走的复利资产！教你用“黄金 6 板块”通用 Playbook 结构，让同一套 SOP 在四大主流 Bot 间 10 分钟无缝复用。"
 displayed_sidebar: ai-bot-agentsSidebar
 sidebar_position: 4
 ---
 
-# 如何把同一份工作 SOP 沉淀成 Playbook，在不同 Bot 之间复用
+# SOP 沉淀跨 Bot 剧本
 
 学完 OpenClaw、Manus、扣子空间和 Claude Cowork 之后，很多读者都会冒出一个非常清醒且现实的担忧：
 

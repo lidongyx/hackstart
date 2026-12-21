@@ -1,9 +1,10 @@
 import React, {useEffect, useRef, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import {useLocation} from '@docusaurus/router';
-import {ChevronDown, CircleUserRound, LogIn, LogOut, UserRound, Wrench} from 'lucide-react';
+import {ChevronDown, CircleUserRound, KeyRound, LogIn, LogOut, UserRound, Wrench} from 'lucide-react';
 
 import CommunityAvatar, {communityDisplayName} from '@site/src/components/community/CommunityAvatar';
+import {API_CONSOLE_LOGIN_URL} from '@site/src/components/WorkspaceNavigation';
 import {fetchCurrentSub2ApiUser, getStoredSub2ApiUser, subscribeToSub2ApiAuth, type Sub2ApiUser} from '@site/src/lib/sub2api-auth';
 import {logoutRemote} from '@site/src/lib/api';
 import styles from './SidebarAccount.module.css';
@@ -75,8 +76,12 @@ export default function SidebarAccount() {
         <div className={styles.accountIdentity}><CircleUserRound /><span><strong>{communityDisplayName(user)}</strong><small>{user.email || '已登录'}</small></span></div>
         <Link to="/profile/" role="menuitem" onClick={() => setOpen(false)}><UserRound />个人资料</Link>
         <Link to="/account/" role="menuitem" onClick={() => setOpen(false)}><Wrench />会员中心</Link>
+        <a href={API_CONSOLE_LOGIN_URL} target="_blank" rel="noreferrer" role="menuitem" onClick={() => setOpen(false)}><KeyRound />登录 API 控制台</a>
         <button type="button" role="menuitem" onClick={() => void signOut()}><LogOut />退出登录</button>
-      </> : <Link to={`/login/?redirect=${encodeURIComponent(pathname + search)}`} role="menuitem" onClick={() => setOpen(false)}><LogIn />登录 / 注册</Link>}
+      </> : <>
+        <Link to={`/login/?redirect=${encodeURIComponent(pathname + search)}`} role="menuitem" onClick={() => setOpen(false)}><LogIn />登录 / 注册</Link>
+        <a href={API_CONSOLE_LOGIN_URL} target="_blank" rel="noreferrer" role="menuitem" onClick={() => setOpen(false)}><KeyRound />登录 API 控制台</a>
+      </>}
     </div>}
   </div>;
 }

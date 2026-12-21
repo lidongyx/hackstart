@@ -2,7 +2,8 @@ import React, {useEffect, useState, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import {useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
-import {LoaderCircle, LogOut} from 'lucide-react';
+import {ExternalLink, KeyRound, LoaderCircle, LogOut} from 'lucide-react';
+import {API_CONSOLE_LOGIN_URL} from '@site/src/components/WorkspaceNavigation';
 import {getMe, logoutRemote} from '@site/src/lib/api';
 import {getSub2ApiToken, subscribeToSub2ApiAuth} from '@site/src/lib/sub2api-auth';
 import type {User} from '@site/src/lib/types';
@@ -39,10 +40,13 @@ export default function AccountShell({title, children}: Props): ReactNode {
         <Link to="/account/" data-active={pathname.startsWith('/account') ? 'true' : undefined}>会员中心</Link>
         <Link to="/profile/" data-active={pathname.startsWith('/profile') ? 'true' : undefined}>个人资料</Link>
         <Link to="/membership/" data-active={pathname.startsWith('/membership') ? 'true' : undefined}>永久会员</Link>
+        <a href={API_CONSOLE_LOGIN_URL} target="_blank" rel="noreferrer" style={{display: 'inline-flex', alignItems: 'center', gap: '4px'}}>
+          登录 API 控制台 <ExternalLink size={13} aria-hidden="true" />
+        </a>
       </nav>
       {loading ? <div className={styles.state}><LoaderCircle className={styles.spin} />正在读取账户</div>
         : error ? <div className={styles.state} role="alert"><p>{error}</p><button className={styles.secondary} onClick={() => setRevision(value => value + 1)}>重试</button><Link to={loginURL}>重新登录</Link></div>
-        : user ? children(user, setUser) : <div className={styles.state}><h2>登录 HackStart</h2><p>登录后管理你的永久会员、学习记录和个人资料。</p><Link className={styles.primary} to={loginURL}>登录并继续</Link></div>}
+        : user ? children(user, setUser) : <div className={styles.state}><h2>登录 HackStart</h2><p>登录后管理你的永久会员、学习记录和个人资料。</p><div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px'}}><Link className={styles.primary} to={loginURL}>登录并继续</Link><a className={styles.secondary} href={API_CONSOLE_LOGIN_URL} target="_blank" rel="noreferrer"><KeyRound size={15} aria-hidden="true" />登录 API 控制台<ExternalLink size={14} aria-hidden="true" /></a></div></div>}
     </main>
   </div></Layout>;
 }

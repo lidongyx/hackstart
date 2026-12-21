@@ -1,11 +1,11 @@
 ---
-title: "心跳机制与定时巡检：让 OpenClaw 每天早 8 点主动给你交日报"
+title: "心跳机制与定时交日报"
 description: "彻底分清 OpenClaw 的 Heartbeat（智能心跳巡检）与 Cron（精准定时任务）适用边界，手把手配好夜间免打扰与早 8 点自动晨报，附 3 套高价值定时任务模板。"
 displayed_sidebar: ai-bot-agentsSidebar
 sidebar_position: 4
 ---
 
-# 心跳机制与定时巡检：让 OpenClaw 每天早 8 点主动给你交日报
+# 心跳机制与定时交日报
 
 很多人千辛万苦把 OpenClaw 装好了、HackStart API 也接通了，结果用了一周发现：自己还是只有在想起来的时候才去对话框里敲两句——**这样用，跟以前打开网页版 ChatGPT 有什么区别？**
 

@@ -1,11 +1,11 @@
 ---
-title: "xAI Grok Bot 实战：持久化云电脑、定时 Routines、多应用联动与 Bot 交接"
+title: "Grok Bot 定时值守与联动"
 description: "零代码上手 xAI Grok Bot，在永不断电的持久化云端 Linux 电脑里养出命名数字同事，跑通事件与定时 Routines、参会纪要、Bot-to-Bot 接力交接与对话直接发布轻量应用。"
 displayed_sidebar: ai-nextgen-agents-botsSidebar
 sidebar_position: 2
 ---
 
-# xAI Grok Bot 实战：持久化云电脑、定时 Routines、多应用联动与 Bot 交接
+# Grok Bot 定时值守与联动
 
 做海外增长与产品运营的陈默，过去最怕跨时区协作和突发异动：北美大客户习惯在北京时间凌晨两点发来需求变更邮件；供应商的热门配件经常在半夜三点悄悄补货、十分钟内就被抢空；每周四凌晨的跨国项目同步会，熬夜参加第二天全天废掉，不参加又怕漏掉关键排期调整。传统本机代理只要他合上笔记本电脑睡觉就立刻离线，普通聊天 Bot 又只会在每次对话时“失忆重启”。
 

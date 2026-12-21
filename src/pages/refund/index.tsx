@@ -2,6 +2,7 @@ import React, {type ReactNode} from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 
+import {TOTAL_PREVIEW_COUNT} from '@site/src/lib/bookCatalog';
 import {BRAND_NAME, SITE_DOMAIN, SUPPORT_EMAIL, SUPPORT_HOURS, SUPPORT_WECHAT} from '@site/src/config/site-legal';
 import styles from '@site/src/styles/legal-page.module.css';
 
@@ -16,7 +17,7 @@ export default function RefundPage(): ReactNode {
         </header>
 
         <div className={styles.highlight}>
-          HackStart 永久会员属于<strong>在线数字化虚拟教程服务</strong>，开通或核销兑换码后全站系列小册正文与 Workshop 指南即刻全量解锁。请在支付前先体验公开免费的选型地图、接入指南与 37 节免费试读章节，确认符合您的需求后再下单。
+          HackStart 永久会员属于<strong>在线数字化虚拟教程服务</strong>，开通或核销兑换码后全站系列小册正文与 Workshop 指南即刻全量解锁。请在支付前先体验公开免费的 API 接入教程与 {TOTAL_PREVIEW_COUNT} 节免费试读章节，确认符合您的需求后再下单。
         </div>
 
         <section className={styles.section}>

@@ -1,5 +1,5 @@
 ---
-title: "AI 文档、会议与汇报提效 · 小册信息"
+title: "AI 文档与汇报提效 · 小册信息"
 description: "面向零编程基础的职场人士、项目经理、运营、行政、HR 与管理者，系统掌握去 AI 味写作、会议纪要闭环、高分周报述职、长文档与合同速读、高情商沟通及个人办公 SOP 沉淀。"
 sidebar_label: 小册信息
 displayed_sidebar: codex-officeSidebar
@@ -7,7 +7,7 @@ sidebar_position: 0
 hide_table_of_contents: true
 ---
 
-# AI 文档、会议与汇报提效
+# AI 文档与汇报提效
 
 这本小册专为**每天被写不完的周报、开不完的会、看不完的 PDF 与合同、回不完的邮件折磨，但完全不需要学编程**的职场打工人、项目经理与团队管理者而写。
 

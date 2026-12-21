@@ -4,7 +4,7 @@ sidebar_position: 1
 description: 用生活化比喻讲透什么是 GitHub 上的 PPT Agent Skill（SKILL.md），揭秘“视觉自检闭环”为什么能让 AI 生成的 PPT 远胜普通聊天。
 ---
 
-# 小白也能懂：什么是 PPT Skill，为什么它比直接聊天强十倍
+# 看懂 PPT Skill 技能包
 
 很多同学读到这里可能会好奇：“我在网页上跟 ChatGPT、豆包或者 Kimi 聊天也能让它帮我写 PPT，为什么这本小册还专门花整个第 5 部分讲 **GitHub 上的 PPT Skill**？我不会写代码，真的用得上吗？”
 

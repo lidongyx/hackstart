@@ -4,7 +4,7 @@ sidebar_position: 4
 description: 面向有内网隐私需求、团队共建或想让 AI 直接操作本机 PowerPoint 的进阶选择，客观对比 Presenton、LandPPT、PPTAgent、banana-slides 与 Office-PowerPoint-MCP-Server 的适用边界。
 ---
 
-# 私有化与进阶自动化：Presenton、PPTAgent 与 PPT MCP 怎么选
+# 私有化与 PPT MCP 自动化
 
 前面三章介绍的在线工具和轻量级 PPT Skill，已经能够覆盖 95% 职场人士和老师的日常需求。但在调研 GitHub 生态时，还有 5 个非常热门的进阶开源项目经常被大家问到：
 

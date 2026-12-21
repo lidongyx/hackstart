@@ -4,7 +4,7 @@ sidebar_position: 5
 description: 彻底攻克 NotebookLM Slide Deck“每页一张死图”和 PDF 扫描课件改不了字的难题，详解 OCR + LaMa 无痕擦除技术原理，以及零代码网页与 GitHub 开源实操方案。
 ---
 
-# 图片与 NotebookLM 幻灯片救星：OCR 加无痕擦除逆向转可编辑
+# 图片幻灯片 OCR 转可编辑
 
 最近半年，几乎所有用过 **Google NotebookLM Slide Deck（幻灯片生成功能）** 的老师和职场人，心情都是“先狂喜，再崩溃”：
 
@@ -13,7 +13,7 @@ description: 彻底攻克 NotebookLM Slide Deck“每页一张死图”和 PDF �
 
 同样令人抓狂的，还有网上下载的 **PDF 精品课件**、别人发来的 **长图/截图版 PPT**。
 
-好消息是：2025–2026 年，围绕“把图片版 PPT / NotebookLM 幻灯片救活成真正可编辑 `.pptx`”，无论是在线零代码工具还是 GitHub 开源社区，都已经跑出了非常成熟的神器！
+好消息是：如今围绕“把图片版 PPT / NotebookLM 幻灯片救活成真正可编辑 `.pptx`”，无论是在线零代码工具还是 GitHub 开源社区，都已经跑出了非常成熟的神器！
 
 ## 一、先花 1 分钟看懂黑科技原理：为什么新神器改字不留“重影”？
 

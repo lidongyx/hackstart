@@ -1,11 +1,11 @@
 ---
-title: "营销 SEO 与电商洞察组合拳：marketingskills、claude-seo 与 review-analyzer-skill"
+title: "营销 SEO 与电商差评洞察"
 description: "零代码武装市场增长、跨境电商与个人求职三大高变现场景：落地 marketingskills、claude-seo、claude-ads、eCommerce-Skills、review-analyzer-skill 及 career-ops 与 Resume-Matcher。"
 displayed_sidebar: github-skills-mcp-officeSidebar
 sidebar_position: 2
 ---
 
-# 营销 SEO 与电商洞察组合拳：marketingskills、claude-seo 与 review-analyzer-skill
+# 营销 SEO 与电商差评洞察
 
 跨境电商与增长负责人老陈最近陷入两头焦灼：一边是独立站投流成本越来越高，广告账户里几十组素材和关键词不知道怎么系统排查浪费、SEO 和新冒出来的 GEO（AI 搜索引用优化）又完全摸不着门道；另一边，公司刚上架一款新品，竞品链接下面攒了 2,000 多条中英文用户真实差评，运营团队手工看了两天只总结出“质量一般、物流慢”这种老板听了直摇头的废话，根本挖不出能直接用来改详情页和拍广告脚本的黄金痛点。
 

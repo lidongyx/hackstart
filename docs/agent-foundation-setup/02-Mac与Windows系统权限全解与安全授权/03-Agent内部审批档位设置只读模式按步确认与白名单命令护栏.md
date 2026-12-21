@@ -1,11 +1,11 @@
 ---
-title: "Agent 内部审批档位设置：只读模式、按步确认与白名单命令护栏"
+title: "Agent 审批档位与命令护栏"
 description: "讲透 Codex、Antigravity、Claude Code 等桌面 AI Agent 内部的三档审批权限怎么选，教你用“读放行、写确认、删拦截”的白名单护栏实现又快又稳的自动化体验。"
 displayed_sidebar: agent-foundation-setupSidebar
 sidebar_position: 3
 ---
 
-# Agent 内部审批档位设置：只读模式、按步确认与白名单命令护栏
+# Agent 审批档位与命令护栏
 
 配好了操作系统权限，很多零基础同学马上会遇到第二个纠结的问题——**Agent 自己里面的审批开关到底该怎么调？**
 

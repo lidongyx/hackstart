@@ -1,11 +1,11 @@
 ---
-title: "ComfyUI 与 Flux 图像工作流一键部署：模型目录规范、LoRA 加载与批量跑图"
+title: "ComfyUI 图像一键部署"
 description: "零基础用 Codex / Antigravity 一键部署 ComfyUI 与 Flux FP8 / Flux Kontext / Qwen-Image 图像栈，彻底搞懂模型目录规范、LoRA 挂载与批量跑图。"
 displayed_sidebar: ai-gpu-model-deploySidebar
 sidebar_position: 1
 ---
 
-# ComfyUI 与 Flux 图像工作流一键部署：模型目录规范、LoRA 加载与批量跑图
+# ComfyUI 图像一键部署
 
 当你终于租好云端 RTX 4090 或点亮本地工作站，满怀期待打开 **ComfyUI** 时，90% 的新手会在前 15 分钟迎来当头一棒：满屏密密麻麻的连线框像电路图一样吓人；好不容易下载完 20GB 的 Flux 权重，往目录里一扔，刷新网页下拉菜单里却空空如也；再从社区拖进来一个别人分享的工作流文件，画布瞬间炸出一大片刺眼的红色报错框！
 
@@ -22,13 +22,13 @@ flowchart LR
     E --> F["从单张抽卡升级为 读取提示词清单 自动化批量出图"]
 ```
 
-记住这个核心优势：**2026 年的 ComfyUI 早就不只是画图工具，而是图像（Flux / Qwen-Image）、视频（Wan 2.x）与音频节点共用的统一可视化中枢。** 今天把它的目录规范和 Manager 总管一次搭好，后面学视频和私有 API 全部直接复用！
+记住这个核心优势：**如今的 ComfyUI 早就不只是画图工具，而是图像（Flux / Qwen-Image）、视频（Wan 2.x）与音频节点共用的统一可视化中枢。** 今天把它的目录规范和 Manager 总管一次搭好，后面学视频和私有 API 全部直接复用！
 
 ## 新手最易放错的 ComfyUI 模型目录规范速查表
 
 80% 的“下载了模型却找不到”问题，全是因为把文件扔进了错的文件夹。收藏下面这张精确映射表（以 ComfyUI 根目录为例）：
 
-| 模型组件类型 | 代表文件示例（2026 主力） | 必须存放的精确目录路径 | 常见体积参考 | 零基础最常踩的坑 |
+| 模型组件类型 | 代表文件示例（当前主力） | 必须存放的精确目录路径 | 常见体积参考 | 零基础最常踩的坑 |
 | --- | --- | --- | --- | --- |
 | **主扩散权重（UNet / DiT）** | `flux1-dev-fp8.safetensors`、`flux1-schnell-fp8.safetensors`、`qwen_image_fp8.safetensors` | `models/diffusion_models/`（旧版兼容 `models/unet/`） | 11GB ~ 23GB | **头号大坑**：错放进 `checkpoints/` 导致 Flux 专用加载节点完全搜不到 |
 | **文本编码器（Text Encoders）** | `t5xxl_fp8_e4m3fn.safetensors`、`clip_l.safetensors` | `models/text_encoders/`（旧版兼容 `models/clip/`） | 5GB ~ 10GB | 漏下 T5 编码器，或者在 24G 卡上误下 10GB 的 FP16 版挤爆显存 |

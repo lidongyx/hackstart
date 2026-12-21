@@ -1,5 +1,5 @@
 ---
-title: "老板与管理者的 AI 销售、招聘与日常管理 · 小册信息"
+title: "AI 团队管理与 SOP · 小册信息"
 description: "面向中小企业老板、业务主管、销售总监与 HR/行政负责人，零代码落地销售背调与销冠陪练、简历初筛与结构化面试、SOP 沉淀、日报自动汇总、现金流回款预警及 90 天团队提效激励体系。"
 sidebar_label: 小册信息
 displayed_sidebar: ai-business-managementSidebar
@@ -7,7 +7,7 @@ sidebar_position: 0
 hide_table_of_contents: true
 ---
 
-# 老板与管理者的 AI 销售、招聘与日常管理
+# AI 团队管理与 SOP
 
 这本小册专为**每天忙着救火、催进度、盯回款、招不到人又留不住销冠经验的中小企业老板、业务主管、销售总监与 HR/行政负责人**而写。
 

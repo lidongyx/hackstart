@@ -1,7 +1,8 @@
 import React, {useEffect, useState} from 'react';
 import Link from '@docusaurus/Link';
-import {ArrowUpRight, LoaderCircle} from 'lucide-react';
+import {ArrowUpRight, ExternalLink, KeyRound, LoaderCircle} from 'lucide-react';
 import AccountShell from '@site/src/components/account/AccountShell';
+import {API_CONSOLE_LOGIN_URL} from '@site/src/components/WorkspaceNavigation';
 import styles from '@site/src/components/account/styles.module.css';
 import {getCourses, getLearningHistory, getMembership} from '@site/src/lib/api';
 import {bookCatalog, RETIRED_COURSE_CODES, TOTAL_BOOK_COUNT} from '@site/src/lib/bookCatalog';
@@ -78,6 +79,7 @@ function Overview() {
     </div>
     {memberCourses.length === 0 && <p className={styles.notice}>暂无已上架的会员课程。</p>}
     <div style={{display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '14px'}}>
+      <a className={styles.secondary} href={API_CONSOLE_LOGIN_URL} target="_blank" rel="noreferrer"><KeyRound size={15} aria-hidden="true" />登录 API 控制台 <ExternalLink size={14} aria-hidden="true" /></a>
       <Link className={styles.secondary} to="/book/">全部系列小册 <ArrowUpRight size={15} /></Link>
       <Link className={styles.secondary} to="/integration/">API 接入教程 <ArrowUpRight size={15} /></Link>
       <Link className={styles.secondary} to="/qrcode">技术交流群 <ArrowUpRight size={15} /></Link>

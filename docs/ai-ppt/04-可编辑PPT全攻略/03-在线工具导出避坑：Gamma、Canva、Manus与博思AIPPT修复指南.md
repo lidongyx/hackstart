@@ -4,7 +4,7 @@ sidebar_position: 3
 description: 全面盘点 Gamma、Canva、Manus、Skywork、博思 AIPPT 导出 .pptx 后最常见的 6 大变形坑，并提供 5 分钟批量修复秘籍。
 ---
 
-# 在线工具导出避坑：Gamma、Canva、Manus 与博思 AIPPT 修复指南
+# 主流在线工具导出修复指南
 
 很多人非常喜欢 **Gamma、Canva、Manus Slides、Skywork、博思 AIPPT** 的现代颜值，在线看的时候惊为天人，但一点「导出为 PowerPoint（`.pptx`）」，在本地 WPS 或微软 PowerPoint 里打开一看，血压瞬间升高：
 

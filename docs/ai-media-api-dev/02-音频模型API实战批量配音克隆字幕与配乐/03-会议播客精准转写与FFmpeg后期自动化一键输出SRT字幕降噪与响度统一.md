@@ -1,15 +1,15 @@
 ---
-title: "会议播客精准转写与 FFmpeg 后期自动化：一键输出 SRT 字幕、降噪与响度统一"
+title: "语音转写与 FFmpeg 后期"
 description: "零代码打通 Whisper、FunASR、Deepgram 语音转写 API、配乐音效 API 与 FFmpeg 自动化后期流水线，一键交付精准双语 SRT 字幕、干净人声与合规响度混音。"
 displayed_sidebar: ai-media-api-devSidebar
 sidebar_position: 3
 ---
 
-# 会议播客精准转写与 FFmpeg 后期自动化：一键输出 SRT 字幕、降噪与响度统一
+# 语音转写与 FFmpeg 后期
 
 批量配音只是上半场，真正让自媒体和播客团队掉头发的往往是后期琐事：刚录完 20 条客户访谈和口播音频，每一条音量忽大忽小（放到抖音上有的震耳欲聋、有的像蚊子叫）；导入剪映逐条识别字幕，满屏都是“一句话 28 个字挡住半张脸”的丑断行，还得手动把错别字和停顿切齐；想配一段不侵权的背景音乐（BGM）和转场音效，又要反复手拉音量包络线，生怕音乐盖过人声。
 
-其实音频后期界有一把全球通用的免费神器叫 **FFmpeg**，但过去它满屏密密麻麻的命令行参数把非技术人员挡在了门外。到了 2026 年，你根本不用记任何一条 FFmpeg 参数——**把转写 API（Whisper / FunASR / Deepgram）、配乐音效 API（Suno / ElevenLabs SFX / MiniMax Music）和 FFmpeg 全部交给 Codex / Antigravity 串联起来**，只要把原始音频拖进文件夹，一杯水没喝完，精准断行的 `.srt/.vtt` 字幕、降噪归一化人声和“人声一响 BGM 自动压低”的成品混音全部自动交卷！
+其实音频后期界有一把全球通用的免费神器叫 **FFmpeg**，但过去它满屏密密麻麻的命令行参数把非技术人员挡在了门外。如今，你根本不用记任何一条 FFmpeg 参数——**把转写 API（Whisper / FunASR / Deepgram）、配乐音效 API（Suno / ElevenLabs SFX / MiniMax Music）和 FFmpeg 全部交给 Codex / Antigravity 串联起来**，只要把原始音频拖进文件夹，一杯水没喝完，精准断行的 `.srt/.vtt` 字幕、降噪归一化人声和“人声一响 BGM 自动压低”的成品混音全部自动交卷！
 
 ## 音频转写字幕与 FFmpeg 自动母带处理流水线
 

@@ -1,11 +1,11 @@
 ---
-title: "让 Agent 直接读写 Office 全家桶：OfficeCLI 与 anydoc 无损转 Markdown 实战"
+title: "Office 读写与文档无损转换"
 description: "零代码打通 Word、Excel、PPT 与 PDF 的双向自动化处理：用 firecrawl/anydoc 把杂乱多格式文档一键转为整洁 Markdown，用 iOfficeAI/OfficeCLI 让 Agent 直接无损编辑本地 Office 文件。"
 displayed_sidebar: github-skills-mcp-officeSidebar
 sidebar_position: 2
 ---
 
-# 让 Agent 直接读写 Office 全家桶：OfficeCLI 与 anydoc 无损转 Markdown 实战
+# Office 读写与文档无损转换
 
 行政主管阿琳每到月底都要面对一场“格式噩梦”：12 个业务部门交上来的月度总结五花八门——3 份是带复杂合并单元格的 Word（`.docx`），4 份是几十页的供应商 PDF 报价单，3 份是多工作表 Excel（`.xlsx`），还有 2 份历史方案 PPT（`.pptx`）。她以前想让 AI 帮忙汇总成一份统一格式的 Word 总结和 Excel 预算核对表，结果光把这些文件一个个点开、全选复制粘贴进对话框就折腾了两个小时，贴进去后表格全散架，AI 输出的新内容她还得再手工贴回公司 Word 模板和 Excel 里，一不小心还把财务原有的求和公式给覆盖坏了。
 

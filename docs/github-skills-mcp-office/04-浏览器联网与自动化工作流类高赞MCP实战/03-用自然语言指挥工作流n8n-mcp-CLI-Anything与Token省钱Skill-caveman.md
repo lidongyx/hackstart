@@ -1,15 +1,15 @@
 ---
-title: "用自然语言指挥工作流：n8n-mcp、CLI-Anything 与 Token 省钱 Skill caveman"
+title: "自然语言工作流与省钱技巧"
 description: "不会连线拖拽也能搭自动工作流！手把手用 czlonkowski/n8n-mcp 说话搭 n8n 流程、用 HKUDS/CLI-Anything 赋予传统软件 Agent 能力，并用爆款 JuliusBrussee/caveman 狠省一半以上 Token。"
 displayed_sidebar: github-skills-mcp-officeSidebar
 sidebar_position: 3
 ---
 
-# 用自然语言指挥工作流：n8n-mcp、CLI-Anything 与 Token 省钱 Skill caveman
+# 自然语言工作流与省钱技巧
 
 运营负责人小赵早就听说 n8n 自动化工作流很神——每天早上自动抓行业资讯、AI 总结完发到飞书群、有新客户表单就自动写入多维表格。可真点开 n8n 画布，面对几百个全英文节点、密密麻麻的连线、还有看着就头晕的 Webhook 表达式，折腾了一周末还是连第一个定时推送都没跑通；更心疼的是，最近给 Agent 装了好几个 MCP 之后，每次让它帮着改流程、跑多步工具调用，对话里动不动吐出几千字礼貌废话，月底一看模型账单直接飙升了一倍。
 
-好消息是，2026 年你完全不用再手动画连线，也不用白白给 AI 的“客套话”买单。GitHub 上这三款直击痛点的高赞仓库——**`czlonkowski/n8n-mcp`（用中文自然语言帮你拼装和校验 n8n 工作流）**、**`HKUDS/CLI-Anything`（把传统没有接口的软件封装成 Agent 能指挥的命令行）**，以及**爆火省钱神技 `JuliusBrussee/caveman`（极简“穴居人”输出模式，大幅削减无用 Token 消耗）**，能直接帮你把跨软件自动化跑起来、还能把账单打下来。
+好消息是，如今你完全不用再手动画连线，也不用白白给 AI 的“客套话”买单。GitHub 上这三款直击痛点的高赞仓库——**`czlonkowski/n8n-mcp`（用中文自然语言帮你拼装和校验 n8n 工作流）**、**`HKUDS/CLI-Anything`（把传统没有接口的软件封装成 Agent 能指挥的命令行）**，以及**爆火省钱神技 `JuliusBrussee/caveman`（极简“穴居人”输出模式，大幅削减无用 Token 消耗）**，能直接帮你把跨软件自动化跑起来、还能把账单打下来。
 
 ## 一张图看懂：三款提效与省钱神器如何串联你的自动化中枢
 

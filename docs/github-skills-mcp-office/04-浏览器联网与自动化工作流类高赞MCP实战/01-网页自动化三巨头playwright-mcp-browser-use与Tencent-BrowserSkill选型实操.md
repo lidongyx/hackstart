@@ -1,11 +1,11 @@
 ---
-title: "网页自动化三巨头：playwright-mcp、browser-use 与 Tencent/BrowserSkill 选型实操"
+title: "网页自动化三大 MCP 选型"
 description: "零代码选对并上手 GitHub 三大高赞浏览器自动化方案：微软官方 playwright-mcp、视觉代理 browser-use / browser-harness 与腾讯不打扰桌面工作的 BrowserSkill。"
 displayed_sidebar: github-skills-mcp-officeSidebar
 sidebar_position: 1
 ---
 
-# 网页自动化三巨头：playwright-mcp、browser-use 与 Tencent/BrowserSkill 选型实操
+# 网页自动化三大 MCP 选型
 
 采购专员小李每周一都要做一件极其折磨人的机械活：逐个打开 15 家供应商的公开产品目录页，点开筛选框、翻三页查规格参数和起订量、截图存证，再手工填进公司询价对比表；而运营同学则天天要在后台系统里批量查看板截图、导报表、填重复的表单字段。普通 AI 聊天窗口根本摸不到你的浏览器，只能干瞪眼说“请把网页文字复制粘贴给我”。
 

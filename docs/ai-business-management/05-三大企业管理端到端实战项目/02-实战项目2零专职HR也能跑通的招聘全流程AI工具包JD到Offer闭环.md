@@ -1,11 +1,11 @@
 ---
-title: "实战项目 2：零专职 HR 也能跑通的招聘全流程 AI 工具包（JD 到 Offer 闭环）"
+title: "零专职 HR 招聘全流程闭环"
 description: "专为没有专职 HR 部门的中小企业打造，将胜任力模型、简历批筛、面试深挖、谈薪发 Offer 与新人 7 天上手串成一张多维表格全流程闭环工具包，让老板或行政 1 人顶半个招聘部。"
 displayed_sidebar: ai-business-managementSidebar
 sidebar_position: 2
 ---
 
-# 实战项目 2：零专职 HR 也能跑通的招聘全流程 AI 工具包（JD 到 Offer 闭环）
+# 零专职 HR 招聘全流程闭环
 
 很多 10 到 50 人的初创与成长期企业，压根养不起专门的招聘经理、HRBP 和培训主管——往往是**老板自己扛大旗，行政小姐姐兼着在 BOSS 直聘上发发消息、约约时间，业务主管抽空面一下**。
 

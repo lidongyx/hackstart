@@ -1,11 +1,11 @@
 ---
-title: "文档、表格、PDF 批处理工具链：LibreOffice、Pandoc、Poppler 与 OCR 引擎"
+title: "文档与 PDF 批处理工具链"
 description: "讲清为什么职场高频办公必须给 AI 配齐 LibreOffice、Pandoc、Poppler 与 OCR 四件套，实现百份 Word/PPT/PDF 批量互转、无损排版导出与扫描件文字提取。"
 displayed_sidebar: agent-foundation-setupSidebar
 sidebar_position: 2
 ---
 
-# 文档、表格、PDF 批处理工具链：LibreOffice、Pandoc、Poppler 与 OCR 引擎
+# 文档与 PDF 批处理工具链
 
 配齐了 Node.js 和 Python，你兴冲冲地让 AI Agent 帮你处理本周最折磨人的三件事：把文件夹里 45 份供应商 Word 报价单批量转成统一 PDF 归档；把你刚和 AI 一起写好的 8000 字 Markdown 季度总结按公司模板导出成漂亮的 Word；再从 20 份扫描版纸质合同 PDF 里抽出甲方名称和金额做成 Excel。
 

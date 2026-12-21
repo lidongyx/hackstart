@@ -1,11 +1,11 @@
 ---
-title: "Orca 桌面工作台与 Orca Mobile 实战：多任务隔离防串文件与手机随时审批"
+title: "Orca 多任务隔离与手机审批"
 description: "零代码上手开源桌面多代理环境 Orca 与端到端加密手机端 Orca Mobile，用工作区隔离彻底根治多代理同时改文件互踩的顽疾，搭配可视化差异比对与手机推送审批，离开工位也稳控全局。"
 displayed_sidebar: ai-nextgen-agents-botsSidebar
 sidebar_position: 1
 ---
 
-# Orca 桌面工作台与 Orca Mobile 实战：多任务隔离防串文件与手机随时审批
+# Orca 多任务隔离与手机审批
 
 当你同时学会了 Codex、Claude Code 和 Google Antigravity 之后，一个甜蜜的新烦恼很快就会找上门——**“多代理失控症（Multi-Agent Sprawl）”**。周二上午，增长负责人林夕同时开了三个窗口推进同一个项目目录：窗口 A 让 Codex 改活动落地页文案，窗口 B 让 Antigravity 清洗数据生成图表，窗口 C 让另一位代理重构导航栏。结果半小时后三边全报错——A 和 C 同时改了同一个页面文件互相覆盖；更崩溃的是，林夕下楼买杯咖啡回来才发现，代理 B 早在二十分钟前就停在一个确认弹窗前干等，白白浪费了一整个午休窗口。
 

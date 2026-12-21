@@ -1,11 +1,11 @@
 ---
-title: "Windows 权限与环境避坑：用户目录、执行策略、杀毒白名单与 WSL 选择指南"
+title: "Windows 权限与环境避坑"
 description: "专为 Windows 10/11 职场办公电脑编写的零踩坑权限指南：彻底讲清中文用户目录雷区、PowerShell 执行策略拦截、杀毒软件误杀白名单配置，以及到底该不该装 WSL。"
 displayed_sidebar: agent-foundation-setupSidebar
 sidebar_position: 2
 ---
 
-# Windows 权限与环境避坑：用户目录、执行策略、杀毒白名单与 WSL 选择指南
+# Windows 权限与环境避坑
 
 相比 Mac，Windows 电脑在跑 AI Agent 时踩坑率要高出一倍——倒不是 Windows 性能不行，而是它出厂自带“四大隐藏路障”。很多职场同学刚在 Windows 11 上装好 Codex 或桌面助手，兴冲冲跑第一条命令就被迎头痛击：
 

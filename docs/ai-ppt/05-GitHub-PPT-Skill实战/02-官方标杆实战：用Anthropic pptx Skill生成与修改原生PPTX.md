@@ -4,7 +4,7 @@ sidebar_position: 2
 description: 手把手带零基础读者启用 GitHub 行业标杆 anthropics/skills 官方 pptx 技能，实战完成从零制作原生 PPTX、精准修改单位模板与提取讲稿三大任务。
 ---
 
-# 官方标杆实战：用 Anthropic pptx Skill 生成与修改原生 PPTX
+# 官方 pptx 技能生成与改稿
 
 在 GitHub 上所有做 PPT 的开源技能里，**Anthropic 官方开源仓库 `anthropics/skills` 里的 `skills/pptx`** 是公认的行业标杆——几乎后来所有优秀的 PPT Skill 都借鉴了它的设计思想。
 
@@ -67,12 +67,12 @@ npx skills i anthropics/skills/skills/pptx
 
 这才是官方 `pptx` Skill 碾压几乎所有在线网站的地方！
 
-假设单位发了一套 2025 年的《年度工作总结模板.pptx》，要求 2026 年必须一模一样保持校徽/公司 Logo、页眉线条和品牌色。你把 `old-template.pptx` 和你的新内容 `2026-notes.md` 放进同一个文件夹，对 AI 说：
+假设单位发了一套去年的《年度工作总结模板.pptx》，要求今年必须一模一样保持校徽/公司 Logo、页眉线条和品牌色。你把 `old-template.pptx` 和你的新内容 `new-notes.md` 放进同一个文件夹，对 AI 说：
 
 ```text
 请使用 pptx 技能，先读取并分析当前文件夹里的 `old-template.pptx`（生成缩略图网格查看每页版式，并提取现有文字结构）。
 
-在确认完模板结构后，请完全保留原模板的封面样式、Logo、页脚、配色和字体规范，帮我基于 `2026-notes.md` 制作新文件 `2026-summary.pptx`：
+在确认完模板结构后，请完全保留原模板的封面样式、Logo、页脚、配色和字体规范，帮我基于 `new-notes.md` 制作新文件 `annual-summary.pptx`：
 1. 根据每页内容挑选原模板里最匹配的页型进行克隆复用，不要从头胡乱重画新样式。
 2. 严禁修改未涉及页面上的公司徽标与页脚声明。
 3. 替换文字后请执行截图视觉自检，确保新中文文本没有超出原模板文本框边界。

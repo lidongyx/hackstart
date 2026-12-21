@@ -224,42 +224,42 @@ const FEATURED_WORKSHOPS = [
   {
     category: 'Office 与 PDF',
     minutes: 60,
-    title: '60 分钟用 AI 做出可编辑汇报 PPT',
+    title: 'AI 做可编辑汇报 PPT',
     output: '交付成果：结论先行大纲 + 10–12 页可直接修改字体的专业 PPTX 汇报稿。',
     to: '/docs/workshops/ai-ppt-pitch-deck/intro/',
   },
   {
     category: 'Office 与 PDF',
     minutes: 45,
-    title: '10 分钟批量提取 50 份 PDF 发票与回单入 Excel',
+    title: 'PDF 发票批量提取入表',
     output: '交付成果：标准报销台账 Excel + 金额总量守恒校验与重号异常标记。',
     to: '/docs/workshops/ai-pdf-invoice-batch/intro/',
   },
   {
     category: 'Agent 底座与 Skill/MCP',
     minutes: 60,
-    title: '用 Codex + Skydive 接管电脑桌面与浏览器完成跨软件日报',
+    title: 'Codex 桌面操控做日报',
     output: '交付成果：划定安全审批边界，跑通跨网页采集并生成本地工作日报。',
     to: '/docs/workshops/codex-skydive-desktop-browser/intro/',
   },
   {
     category: '模型 API 与 GPU 算力',
     minutes: 60,
-    title: '30 分钟用 AI 调外部 API 做一个批量生图与图生视频工作台',
+    title: '搭批量生图与视频工作台',
     output: '交付成果：支持 CSV 批量上传、预算熔断与费用台账的本地网页工具台。',
     to: '/docs/workshops/ai-media-api-batch-studio/intro/',
   },
   {
     category: '工作流与 Bot',
     minutes: 60,
-    title: '30 分钟搭一个 7×24 微信 / 飞书每日情报 Bot',
+    title: '搭每日行业情报早报 Bot',
     output: '交付成果：自动抓取行业与竞品动态、每日定时推送低噪群卡片的数字助理。',
     to: '/docs/workshops/bot-daily-radar/intro/',
   },
   {
     category: '电商、营销与团队管理',
     minutes: 60,
-    title: '用指纹浏览器 + AI MCP 搭一套多店铺隔离与每日合规巡检流程',
+    title: '指纹浏览器合规巡店',
     output: '交付成果：多环境隔离配置 + 公开页巡检汇总与人工放行审批闸门。',
     to: '/docs/workshops/fingerprint-browser-mcp-audit/intro/',
   },
@@ -429,7 +429,7 @@ export default function HomePage(): ReactNode {
             <div className={styles.heroCopy}>
               <div className={styles.eyebrowPill}>
                 <span className={styles.liveDot} aria-hidden="true" />
-                <span>2026 职场 AI 实战体系 · HackStart 永久会员</span>
+                <span>职场 AI 实战体系 · HackStart 永久会员</span>
               </div>
 
               <h1>

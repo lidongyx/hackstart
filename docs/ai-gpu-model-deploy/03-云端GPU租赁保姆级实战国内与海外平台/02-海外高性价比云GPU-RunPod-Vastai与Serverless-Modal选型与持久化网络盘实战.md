@@ -1,11 +1,11 @@
 ---
-title: "海外高性价比云 GPU：RunPod、Vast.ai 与 Serverless Modal 选型与持久化网络盘实战"
+title: "海外云 GPU 与网络盘"
 description: "拆解海外三大云 GPU 平台 RunPod、Vast.ai 与 Serverless 平台 Modal 的选型差异，手把手落地 RunPod 持久化 Network Volume 与按秒计费思路。"
 displayed_sidebar: ai-gpu-model-deploySidebar
 sidebar_position: 2
 ---
 
-# 海外高性价比云 GPU：RunPod、Vast.ai 与 Serverless Modal 选型与持久化网络盘实战
+# 海外云 GPU 与网络盘
 
 如果你做跨境电商、海外自媒体，或者受够了每次下载海外 HuggingFace、Civitai 新模型都要折腾代理镜像，海外云 GPU 平台会让你瞬间体会到什么叫“算力自由”——机房自带千兆甚至万兆直连带宽，下载一个 18GB 的 Wan 视频权重往往只需要 **20 秒**，而且高端卡型（RTX 4090、RTX 5090、RTX 6000 Ada 48G、A100、H100）随叫随到。
 
@@ -26,7 +26,7 @@ flowchart TD
     E --> H["无人调用时 0 显卡费用 彻底根治忘关机烧钱"]
 ```
 
-## 2026 海外主流云 GPU 与 Serverless 平台横评
+## 海外主流云 GPU 与 Serverless 平台横评
 
 | 平台名称 | 计费模式与 RTX 4090 参考价 | 一键模板与易用度 | 数据持久化与可靠性 | 最大亮点 | 新手必避的坑 |
 | --- | --- | --- | --- | --- | --- |

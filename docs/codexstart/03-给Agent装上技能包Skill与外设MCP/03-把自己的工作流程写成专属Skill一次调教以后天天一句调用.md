@@ -1,11 +1,11 @@
 ---
-title: "把自己的工作流程写成专属 Skill：一次调教，以后天天一句调用"
+title: "把工作流程写成专属 Skill"
 description: "教你零基础把每周重复的岗位工作流沉淀为专属 SKILL.md 技能包，附可直接复制的《高管周报专属 Skill》完整模板与“反向提炼法”懒人神技，实现一次调教终身复用。"
 displayed_sidebar: codexstartSidebar
 sidebar_position: 3
 ---
 
-# 把自己的工作流程写成专属 Skill：一次调教，以后天天一句调用
+# 把工作流程写成专属 Skill
 
 装上社区现成的 `pdf`、`xlsx`、`pptx` 技能包后，你的数字员工已经是个通用全才了。但很快你会发现一个新痛点：
 

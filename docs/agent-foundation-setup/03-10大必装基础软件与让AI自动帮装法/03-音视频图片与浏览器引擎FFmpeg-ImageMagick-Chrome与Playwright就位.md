@@ -1,11 +1,11 @@
 ---
-title: "音视频、图片与浏览器引擎：FFmpeg、ImageMagick、Chrome 与 Playwright 就位"
+title: "音视频与浏览器自动化引擎"
 description: "补齐 AI Agent 10 大必装基础软件的最后三块重磅拼图：用 FFmpeg 轻松压视频抽音频，用 ImageMagick 批量修图加水印，用 Chrome 加 Playwright 让 AI 真正替你打开网页干活。"
 displayed_sidebar: agent-foundation-setupSidebar
 sidebar_position: 3
 ---
 
-# 音视频、图片与浏览器引擎：FFmpeg、ImageMagick、Chrome 与 Playwright 就位
+# 音视频与浏览器自动化引擎
 
 市场部周五下午急着要交三份物料：把 1.6GB 的客户专访录像压成小于 50MB 的微信转发版并抽出一份纯 MP3 音频做逐字稿；把摄影师发来的 180 张产品原图统一裁成 16:9 尺寸、压到 300KB 以内并打上右下角品牌水印；最后去 15 个公开电商或资讯页面核对最新活动价格，并逐页截长图留证。
 

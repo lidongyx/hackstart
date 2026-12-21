@@ -1,11 +1,11 @@
 ---
-title: "让 Agent 替你操作浏览器：自动查资料、填表单、截图留证与巡检网页"
+title: "浏览器自动查资料与填表单"
 description: "结合 Playwright / Chrome 浏览器 MCP，手把手教零基础职场人用 AI Agent 自动完成多站点巡检、竞品信息采集、营销页双端质检截图以及安全可控的半自动表单预填。"
 displayed_sidebar: codexstartSidebar
 sidebar_position: 4
 ---
 
-# 让 Agent 替你操作浏览器：自动查资料、填表单、截图留证与巡检网页
+# 浏览器自动查资料与填表单
 
 电脑里还有一大类极其折磨人的重复劳动，它们根本不在你的本地文件夹里，而是死死锁在**网页浏览器**中：
 
