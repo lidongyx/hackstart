@@ -61,7 +61,7 @@ export default function ContentComments({
   targetTitle = '',
   targetUrl = '',
   heading = '章节评论与笔记',
-  subtitle = '记录本章收获、提出疑问或补充实战经验——评论会同步呈现在 HackStart 社区。',
+  subtitle = '记录本章收获、提出疑问或补充实战经验。',
 }: Props): ReactNode {
   const {siteConfig} = useDocusaurusContext();
   const location = useLocation();
@@ -341,7 +341,7 @@ export default function ContentComments({
             placeholder="写下你的学习笔记、踩坑经验或疑问（支持 Markdown）…"
           />
           <div className={styles.composerFooter}>
-            <span className={styles.composerHint}>支持 Markdown · 评论会同步展示在社区动态流中</span>
+            <span className={styles.composerHint}>支持 Markdown</span>
             <button type="submit" className={styles.submitBtn} disabled={submitting || !draft.trim()}>
               {submitting ? <LoaderCircle size={14} className={styles.spin} /> : <Send size={14} />}
               {submitting ? '发布中…' : '发表评论'}
@@ -350,7 +350,7 @@ export default function ContentComments({
         </form>
       ) : (
         <div className={styles.loginPrompt}>
-          <p>登录后即可在本章节发表笔记、提问或参与回复，并自动同步至 HackStart 社区。</p>
+          <p>登录后即可在本章节发表笔记、提问或参与回复。</p>
           <Link to={loginHref} className={styles.loginBtn}>登录参与讨论</Link>
         </div>
       )}
